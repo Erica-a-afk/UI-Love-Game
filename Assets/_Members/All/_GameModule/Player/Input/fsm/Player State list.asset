@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc6384b8cb604e3381a74572bf7b9c2a, type: 3}
+  m_Name: Player State list
+  m_EditorClassIdentifier: FsmSystem_assembly::DevLib.FsmSystem.Runtime.StateListSO
+  generatePath: C:/suds/UI Love Game/Assets/_Members/LYG/Scripts/Agent/Player/FSM
+  enumName: PlayerState
+  states:
+  - {fileID: 11400000, guid: 4ab9fcbb865faba4ba87f4b2a12eca89, type: 2}
+  - {fileID: 11400000, guid: 6b5aca32df4ccee4c88b534273b2bd84, type: 2}
+  - {fileID: 11400000, guid: 3555dd2979d75814ea05cf1dd1f323a0, type: 2}
+  - {fileID: 11400000, guid: 86099952a6f8d564c9a192f197618dda, type: 2}
+  - {fileID: 11400000, guid: c06c4b936f0aaad45bd167505c94fc9e, type: 2}
+  - {fileID: 11400000, guid: deec5f26d46f6ae468eafd225af8c42e, type: 2}

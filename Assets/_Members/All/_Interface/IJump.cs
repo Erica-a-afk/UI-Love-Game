@@ -1,0 +1,12 @@
+﻿namespace _Members.All._Interface
+{
+        public interface IJump
+        {
+                float JumpStrength { get; }
+                int MaxJumpCount { get; }
+                
+                void Jump();
+                void SetMaxJumpCount(int value);
+                void TryResetJumpCount(bool canReset);
+        }
+}
