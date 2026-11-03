@@ -20,17 +20,14 @@ namespace _Members.LYG.Scripts.Agent.Player
                 public IGroundChecker GroundChecker { get; private set; }
                 public IRenderer Renderer { get; private set; }
                 public PlayerSkillModule Skill { get; private set; }
+                public PlayerAttackModule Attack { get; private set; }
+                public PlayerHealthModule Health { get; private set; }
 
                 private bool _isInvincible;
 
                 protected override void InitializeModules()
                 {
                         base.InitializeModules();
-
-                        Input.SetEnable();
-
-                        if (StateMachine == null)
-                                StateMachine = new StateMachine(gameObject, StateList.states);
                         
                         Mover = GetModule<IMover>();
                         Dash = GetModule<IDash>();
@@ -38,6 +35,10 @@ namespace _Members.LYG.Scripts.Agent.Player
                         GroundChecker = GetModule<IGroundChecker>();
                         Renderer = GetModule<IRenderer>();
                         Skill = GetModule<PlayerSkillModule>();
+                        Attack = GetModule<PlayerAttackModule>();
+                        Health = GetModule<PlayerHealthModule>();
+                        
+                        Input.SetEnable();
 
                         Mover.SetCanMove(true);
                         Dash.SetCanDash(true);
@@ -48,6 +49,9 @@ namespace _Members.LYG.Scripts.Agent.Player
                         base.AfterInitializeModules();
                         
                         Skill.ResetSkill();
+
+                        if (StateMachine == null)
+                                StateMachine = new StateMachine(gameObject, StateList.states);
 
                         Input.StartOnQSkillHandled -= Skill.UseQSkill;
                         Input.StartOnESkillHandled -= Skill.UseESkill;
@@ -72,6 +76,11 @@ namespace _Members.LYG.Scripts.Agent.Player
                 {
                         StateMachine?.UpdateMachine();
                         Debug.Log(StateMachine?.CurrentState);
+
+                        if (!Mathf.Approximately(Mover.Rigidbody.linearVelocityX, 0))
+                                Renderer.SetParam("MoveX", Mover.Rigidbody.linearVelocityX);
+                        if (!Mathf.Approximately(Mover.Rigidbody.linearVelocityY, 0))
+                                Renderer.SetParam("MoveY", Mover.Rigidbody.linearVelocityY);
                 }
 
                 public void ChangeState(PlayerState newState) => StateMachine?.ChangeState((int)newState);
@@ -80,6 +89,7 @@ namespace _Members.LYG.Scripts.Agent.Player
                 {
                         Mover.Move();
                         Jump.TryResetJumpCount(GroundChecker.CheckGround());
+                        Jump.SetCanJump(!GroundChecker.CheckGround());
                 }
 
                 private void OnDestroy()
@@ -90,6 +100,8 @@ namespace _Members.LYG.Scripts.Agent.Player
                 public void ApplyDamage(DamageData damageData)
                 {
                         if (_isInvincible) return;
+                        Debug.Log(damageData.Attacker.name);
+                        Health.GetDamage(damageData.Damage);
                 }
         }
 }

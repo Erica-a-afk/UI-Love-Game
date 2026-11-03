@@ -12,7 +12,8 @@ namespace _Members.LYG.Scripts.Agent.Player
                 [Header("Jump Settings")]
                 [Min(0)] [field:SerializeField] public float JumpStrength { get; private set; }
                 [Min(0)] [field:SerializeField] public int MaxJumpCount { get; private set; }
-                [SerializeField]private AnimationCurve gravityCurve = new();
+                [SerializeField] private AnimationCurve gravityCurve = new();
+                private bool _canResetJump;
                 
                 [Header("Dash Settings")]
                 [Min(0)] [field:SerializeField] public float DashSpeed { get; private set; }
@@ -49,6 +50,12 @@ namespace _Members.LYG.Scripts.Agent.Player
                 {
                         SetDashSpeed();
                         SetGravity();
+                        DashCooldown = PlayerStatManager.GetStat(StatType.DashCooldown);
+                        DashSpeed = PlayerStatManager.GetStat(StatType.DashStrength);
+                        JumpStrength = PlayerStatManager.GetStat(StatType.JumpStrength);
+                        Speed = PlayerStatManager.GetStat(StatType.Speed);
+                        
+                        Debug.Log($"{DashCooldown}, {DashSpeed}, {JumpStrength}, {Speed}");
                 }
                 
                  #region Move
@@ -98,9 +105,15 @@ namespace _Members.LYG.Scripts.Agent.Player
                         MaxJumpCount = value;
                 }
 
+                public void SetCanJump(bool canReset)
+                {
+                        if (canReset)
+                                _canResetJump = true;
+                }
+
                 public void TryResetJumpCount(bool canReset)
                 {
-                        if(!canReset) return;
+                        if(!canReset || !_canResetJump) return;
 
                         _leftJumpCount = MaxJumpCount;
                 }
@@ -135,8 +148,6 @@ namespace _Members.LYG.Scripts.Agent.Player
                         _dashCooldown = DashCooldown;
                         _dashDuration = DashDuration;
                         IsDashing = true;
-                        
-                        Rigidbody.linearVelocityY = 0f;
 
                         _currentDashSpeed = GetSpeed(dashCurve, 0f, DashSpeed);
                         Rigidbody.linearVelocityX = _dashDir.x * _currentDashSpeed;
@@ -145,7 +156,6 @@ namespace _Members.LYG.Scripts.Agent.Player
 
                         _dashDuration = 0f;
                         _currentDashSpeed = 0f;
-                        Rigidbody.linearVelocityX = 0f;
 
                         Rigidbody.gravityScale = gravityScale;
                         IsDashing = false;
@@ -163,6 +173,8 @@ namespace _Members.LYG.Scripts.Agent.Player
 
                                 _currentDashSpeed = GetSpeed(dashCurve, nTime, DashSpeed);
                                 Rigidbody.linearVelocityX = _dashDir.x * _currentDashSpeed;
+                                
+                                Rigidbody.linearVelocityY = 0f;
                         }
                         else
                         {

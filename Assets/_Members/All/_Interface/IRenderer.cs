@@ -9,6 +9,10 @@ namespace _Members.All._Interface
 
                 public event Action OnAnimationEndHandled;
 
+                public void SetParam(string param, float value);
+                public void SetParam(string param, bool value);
+                public void SetParam(string param);
+
                 public void PlayAnimation(int animHash);
 
                 public void OnAnimationEnd();

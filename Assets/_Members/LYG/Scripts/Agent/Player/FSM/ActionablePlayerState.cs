@@ -19,16 +19,22 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                         Player.Input.StartOnQSkillHandled += HandleQSkill;
                         Player.Input.StartOnESkillHandled += HandleESkill;
                         Player.Input.OnRotateHandled += HandleRotateSkill;
+                        Player.Input.OnAttackHandled += HandleAttack;
+                }
+
+                private void HandleAttack()
+                {
+                        Player.ChangeState(PlayerState.ATTACK);
                 }
 
                 public void HandleQSkill()
                 {
-                        Player.ChangeState(PlayerState.QSkill);
+                        Player.ChangeState(PlayerState.QSKILL);
                 }
 
                 public void HandleESkill()
                 {
-                        Player.ChangeState(PlayerState.ESkill);
+                        Player.ChangeState(PlayerState.ESKILL);
                 }
 
                 public void HandleRotateSkill()
@@ -55,6 +61,7 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                         Player.Input.StartOnQSkillHandled -= HandleQSkill;
                         Player.Input.StartOnESkillHandled -= HandleESkill;
                         Player.Input.OnRotateHandled -= HandleRotateSkill;
+                        Player.Input.OnAttackHandled -= HandleAttack;
                 }
         }
 }

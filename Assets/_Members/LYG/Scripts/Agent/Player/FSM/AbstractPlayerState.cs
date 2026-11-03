@@ -19,15 +19,15 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
 
                 public override void Enter()
                 {
-                        //Player.Renderer.PlayAnimation(StateSO.animHash.HashValue);
-                        //Player.Renderer.OnAnimationEndHandled += OnAnimationEnd;
+                        Player.Renderer.PlayAnimation(StateSO.animHash?.HashValue ?? 0);
+                        Player.Renderer.OnAnimationEndHandled += OnAnimationEnd;
                         isAnimationEnd = false;
                 }
 
                 public override void Exit()
                 {
                         base.Exit();
-                        //Player.Renderer.OnAnimationEndHandled -= OnAnimationEnd;
+                        Player.Renderer.OnAnimationEndHandled -= OnAnimationEnd;
                 }
 
                 public virtual void OnAnimationEnd()

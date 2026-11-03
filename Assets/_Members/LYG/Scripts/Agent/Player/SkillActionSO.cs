@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 namespace _Members.LYG.Scripts.Agent.Player
 {
@@ -7,9 +8,11 @@ namespace _Members.LYG.Scripts.Agent.Player
                 [field:SerializeField] public float Cooldown { get; private set; }
                 [field:SerializeField] public Sprite Icon { get; private set; }
                 
-                public bool IsUsing { get; private set; }
+                public event Action SkillEndHandled;
 
                 private float _cooldown;
+
+                public virtual bool IsUsing { get; protected set; }
 
                 public virtual void OnUpdate()
                 {
@@ -19,5 +22,11 @@ namespace _Members.LYG.Scripts.Agent.Player
                 public abstract bool CanExecute();
                 public abstract void Execute();
                 public abstract void StopImmediately();
+
+                public void SkillEnd()
+                {
+                        IsUsing = false;
+                         SkillEndHandled?.Invoke();
+                }
         }
 }

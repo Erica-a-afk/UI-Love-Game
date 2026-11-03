@@ -7,7 +7,7 @@ namespace _Members.LYG.Scripts.Agent.Player
         public class PlayerSkillModule : MonoModule
         {
                 [field:SerializeField] public List<SkillSetSO> SkillSets { get; private set; }
-                private SkillSetSO CurrentSkillSet { get; set; }
+                public SkillSetSO CurrentSkillSet { get; private set; }
 
                 private int _skillIndex;
 

@@ -7,6 +7,7 @@
                 
                 void Jump();
                 void SetMaxJumpCount(int value);
+                void SetCanJump(bool canReset);
                 void TryResetJumpCount(bool canReset);
         }
 }

@@ -11,9 +11,30 @@ namespace _Members.LYG.Scripts.Agent
 
                 public event Action OnAnimationEndHandled;
 
+                public override void Initialize(ModuleOwner owner)
+                {
+                        base.Initialize(owner);
+                        Animator = GetComponent<Animator>();
+                }
+
+                public void SetParam(string param, float value)
+                {
+                        Animator.SetFloat(param, value);
+                }
+
+                public void SetParam(string param, bool value)
+                {
+                        Animator.SetBool(param, value);
+                }
+
+                public void SetParam(string param)
+                {
+                        Animator.SetTrigger(param);
+                }
+
                 public virtual void PlayAnimation(int animHash)
                 {
-                        Animator.Play(animHash);
+                        Animator?.Play(animHash);
                 }
 
                 public virtual void OnAnimationEnd()

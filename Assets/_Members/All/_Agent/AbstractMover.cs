@@ -7,10 +7,10 @@ namespace _Members.All._Agent
         public abstract class AbstractMover:MonoModule, IMover
         {
                 [Header("Move Settings")]
-                [Min(0)] [field:SerializeField] public float Speed { get; private set; }
-                public bool CanMove { get; private set; }
-                public Vector2 MoveDir { get; private set; }
-                public Rigidbody2D Rigidbody { get; private set; }
+                [Min(0)] [field:SerializeField] public float Speed { get; protected set; }
+                public bool CanMove { get; protected set; }
+                public Vector2 MoveDir { get; protected set; }
+                public Rigidbody2D Rigidbody { get; protected set; }
                 
                 public override void Initialize(ModuleOwner owner)
                 {
