@@ -6,25 +6,25 @@ namespace _Members.LYG.Scripts.Agent.Player
 {
         public class PlayerHealthModule: MonoModule
         {
-                private float _health;
+                private int _health;
 
                 public event Action<bool> OnHealthChanged;
                 
-                [field: SerializeField] public float MaxHealth { get; private set; }
+                [field: SerializeField] public int MaxHealth { get; private set; }
 
                 public override void Initialize(ModuleOwner owner)
                 {
                         base.Initialize(owner);
-                        MaxHealth = PlayerStatManager.GetStat(StatType.Health);
+                        MaxHealth = Mathf.RoundToInt(PlayerStatManager.GetStat(StatType.Health));
                 }
 
-                public float Health
+                public int Health
                 {
                         get => _health;
                         private set
                         {
                                 float before = _health;
-                                _health = Mathf.Clamp(value, 0f, MaxHealth);
+                                _health = Mathf.Clamp(value, 0, MaxHealth);
                                 float after = _health;
                                 
                                 if (Mathf.Approximately(before, after))
@@ -32,14 +32,14 @@ namespace _Members.LYG.Scripts.Agent.Player
                         }
                 }
 
-                public float NormalizedHealth => Mathf.Clamp01(Health / MaxHealth);
+                public float NormalizedHealth => Mathf.Clamp01((float)Health / MaxHealth);
 
-                public void GetDamage(float damage)
+                public void GetDamage(int damage)
                 {
                         Health -= damage;
                 }
 
-                public void Heal(float healAmount)
+                public void Heal(int healAmount)
                 {
                         Health += healAmount;
                 }

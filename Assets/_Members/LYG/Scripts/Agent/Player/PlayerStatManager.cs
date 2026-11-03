@@ -23,7 +23,7 @@ namespace _Members.LYG.Scripts.Agent.Player
                 public static void AddBuff(BuffStatData buffData)
                         => Stat.AddBuff(buffData);
 
-                public static void Heal(float amount)
+                public static void Heal(int amount)
                         => HealthModule.Heal(amount);
         }
 }

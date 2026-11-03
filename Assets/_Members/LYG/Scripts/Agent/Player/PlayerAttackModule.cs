@@ -39,7 +39,7 @@ namespace _Members.LYG.Scripts.Agent.Player
                                                 {
                                                         damage.ApplyDamage(new DamageData(
                                                                 Owner.gameObject,
-                                                                10f));
+                                                                10));
                                                 }
                                         }
                                         _canAttack = false;
