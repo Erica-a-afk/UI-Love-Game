@@ -1,4 +1,5 @@
-﻿using _Members.All._Interface;
+﻿using System.Collections;
+using _Members.All._Interface;
 using DevLib.ModuleSystem;
 using UnityEngine;
 
@@ -17,7 +18,23 @@ namespace _Members.All._Agent
                         base.Initialize(owner);
                         Rigidbody = owner.GetComponent<Rigidbody2D>();
                 }
-                
+
+                public void AddForce(Vector2 forceDIr, float power, float cantMoveTime)
+                {
+                        StartCoroutine(AddForceCoroutine(forceDIr, power, cantMoveTime));
+                }
+
+                protected virtual IEnumerator AddForceCoroutine(Vector2 forceDIr, float power, float cantMoveTime)
+                {
+                        Rigidbody.AddForce(forceDIr.normalized * power, ForceMode2D.Impulse);
+
+                        CanMove = false;
+                        
+                        yield return new WaitForSeconds(cantMoveTime);
+
+                        CanMove = true;
+                }
+
                 public void SetCanMove(bool value)
                 {
                         CanMove = value;

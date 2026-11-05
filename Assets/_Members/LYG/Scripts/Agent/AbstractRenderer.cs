@@ -7,6 +7,7 @@ namespace _Members.LYG.Scripts.Agent
 {
         public abstract class AbstractRenderer : MonoModule, IRenderer
         {
+                public SpriteRenderer SRenderer { get; protected set; }
                 public Animator Animator { get; protected set; }
 
                 public event Action OnAnimationEndHandled;
@@ -14,6 +15,7 @@ namespace _Members.LYG.Scripts.Agent
                 public override void Initialize(ModuleOwner owner)
                 {
                         base.Initialize(owner);
+                        SRenderer = GetComponent<SpriteRenderer>();
                         Animator = GetComponent<Animator>();
                 }
 

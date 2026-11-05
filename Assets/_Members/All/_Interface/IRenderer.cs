@@ -5,6 +5,7 @@ namespace _Members.All._Interface
 {
         public interface IRenderer
         {
+                public SpriteRenderer SRenderer { get; }
                 public Animator Animator { get; }
 
                 public event Action OnAnimationEndHandled;

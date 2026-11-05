@@ -1,12 +1,14 @@
 ﻿using System;
 using UnityEngine;
 
+
 namespace _Members.LYG.Scripts.Agent.Player
 {
+        [DefaultExecutionOrder(-300)]
         public class PlayerStatManager: MonoBehaviour
         {
-                [field: SerializeField] public static AgentStatModule Stat { get; private set; }
-                [field: SerializeField] public static PlayerHealthModule HealthModule { get; private set; }
+                private static AgentStatModule Stat { get; set; }
+                private static PlayerHealthModule HealthModule { get; set; }
 
                 private void Awake()
                 {

@@ -4,6 +4,7 @@ using _Members.All._Interface;
 using _Members.LYG.Scripts.Agent.Player.FSM;
 using DevLib.FsmSystem.Runtime;
 using DevLib.ModuleSystem;
+using Unity.Cinemachine;
 using UnityEngine;
 
 namespace _Members.LYG.Scripts.Agent.Player
@@ -22,8 +23,20 @@ namespace _Members.LYG.Scripts.Agent.Player
                 public PlayerSkillModule Skill { get; private set; }
                 public PlayerAttackModule Attack { get; private set; }
                 public PlayerHealthModule Health { get; private set; }
+                public CinemachineImpulseSource CameraMove { get; private set; }
+                
+                [Header("HitState")]
+                [SerializeField] private Material hitMaterial;
+                [SerializeField] private float invincibleTimeWhenTakeDamage;
+                [SerializeField] private float kbForce;
+                [SerializeField] private float cantMoveTimeAfterTakeDamage; 
 
                 private bool _isInvincible;
+                private bool InvincibleTimeLeft => _invincibleTime > 0f;
+                private float _invincibleTime;
+
+                private Material _originMaterial;
+                private Material _myMaterial;
 
                 protected override void InitializeModules()
                 {
@@ -37,16 +50,19 @@ namespace _Members.LYG.Scripts.Agent.Player
                         Skill = GetModule<PlayerSkillModule>();
                         Attack = GetModule<PlayerAttackModule>();
                         Health = GetModule<PlayerHealthModule>();
+                        CameraMove = GetComponent<CinemachineImpulseSource>();
                         
                         Input.SetEnable();
-
-                        Mover.SetCanMove(true);
-                        Dash.SetCanDash(true);
                 }
 
                 protected override void AfterInitializeModules()
                 {
                         base.AfterInitializeModules();
+
+                        Mover.SetCanMove(true);
+                        Dash.SetCanDash(true);
+
+                        _originMaterial = Renderer.SRenderer.material;
                         
                         Skill.ResetSkill();
 
@@ -76,11 +92,15 @@ namespace _Members.LYG.Scripts.Agent.Player
                 {
                         StateMachine?.UpdateMachine();
                         Debug.Log(StateMachine?.CurrentState);
+                        _invincibleTime = Mathf.Max(_invincibleTime - Time.deltaTime, 0f);
 
-                        if (!Mathf.Approximately(Mover.Rigidbody.linearVelocityX, 0))
+                        if (!Mathf.Approximately(Mover.Rigidbody.linearVelocityX, 0f))
                                 Renderer.SetParam("MoveX", Mover.Rigidbody.linearVelocityX);
-                        if (!Mathf.Approximately(Mover.Rigidbody.linearVelocityY, 0))
-                                Renderer.SetParam("MoveY", Mover.Rigidbody.linearVelocityY);
+                        Renderer.SetParam("MoveY", Mover.Rigidbody.linearVelocityY);
+
+                        Material material = InvincibleTimeLeft ? hitMaterial : _originMaterial;
+                        if (Renderer.SRenderer.material != material)
+                                Renderer.SRenderer.material = material;
                 }
 
                 public void ChangeState(PlayerState newState) => StateMachine?.ChangeState((int)newState);
@@ -99,8 +119,13 @@ namespace _Members.LYG.Scripts.Agent.Player
 
                 public void ApplyDamage(DamageData damageData)
                 {
-                        if (_isInvincible) return;
+                        if (_isInvincible || InvincibleTimeLeft) return;
+                        CameraMove.Invoke("GenerateImpulse", 0f);
+                        int dir = (damageData.Attacker.transform.position - transform.position).x >= 0.0001f ? 1 : -1;
+                        Mover.AddForce(Vector2.right * dir, kbForce, cantMoveTimeAfterTakeDamage);
+                        _invincibleTime = invincibleTimeWhenTakeDamage;
                         Debug.Log(damageData.Attacker.name);
+                        
                         Health.GetDamage(damageData.Damage);
                 }
         }

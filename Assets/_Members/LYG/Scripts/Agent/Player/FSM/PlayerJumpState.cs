@@ -50,7 +50,6 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
 
                 public override void Exit()
                 {
-                        Player.Mover.StopImmediately();
                         base.Exit();
                 }
         }

@@ -21,16 +21,24 @@ namespace _Members.LYG.Scripts.Agent.Player
                 [Min(0)] [field:SerializeField] public float DashDuration { get; private set; }
                 [SerializeField]private AnimationCurve dashCurve = new();    
                 
+                [Header("ForceSetting")]
+                [SerializeField]private float kbDuration;    
+                [SerializeField]private AnimationCurve kbCurve = new();    
+                
+                
+                private int _leftJumpCount;
+                private float _originGravityScale;
+                private float _gravityTime;
                 
                 private float _dashCooldown;
                 private float _dashDuration;
                 private bool _canDash;
                 private Vector2 _dashDir;
                 private float _currentDashSpeed;
-                
-                private int _leftJumpCount;
-                private float _originGravityScale;
-                private float _gravityTime;
+
+                private float _kbForce;
+                private float _kbTime;
+                private bool _isKb;
                 
                 public Action OnDashEnd { get; set; }
                 public bool CanDash
@@ -48,20 +56,53 @@ namespace _Members.LYG.Scripts.Agent.Player
 
                 private void Update()
                 {
+                        _kbTime = Mathf.Min(_kbTime + Time.deltaTime, kbDuration);
+                                
                         SetDashSpeed();
                         SetGravity();
+                        
                         DashCooldown = PlayerStatManager.GetStat(StatType.DashCooldown);
                         DashSpeed = PlayerStatManager.GetStat(StatType.DashStrength);
                         JumpStrength = PlayerStatManager.GetStat(StatType.JumpStrength);
                         Speed = PlayerStatManager.GetStat(StatType.Speed);
+
                         
                         Debug.Log($"{DashCooldown}, {DashSpeed}, {JumpStrength}, {Speed}");
+                        
+                        if (_isKb)
+                        {
+                                Rigidbody.linearVelocityX = kbCurve.Evaluate(_kbTime) * _kbForce;
+                                Debug.Log("ASD");
+                                if (_kbTime >= kbDuration)
+                                {
+                                        Debug.Log("ASDASD");
+                                        _isKb = false;
+                                }
+                        }
+                        
                 }
                 
                  #region Move
+                 
+                 protected override IEnumerator AddForceCoroutine(Vector2 forceDIr, float power, float cantMoveTime)
+                 {
+                         Debug.Log("ASDASDASD");
+                         _kbTime = 0f;
+                         _kbForce = power;
+                         _isKb = true;
+
+                         CanMove = false;
+                        
+                         yield return new WaitForSeconds(cantMoveTime);
+
+                         CanMove = true;
+                 }
 
                 public override void Move()
                 {
+                        if (_isKb && Mathf.Approximately(MoveDir.x, 0f))
+                                return;
+                        
                         if (!CanMove || IsDashing) return;
                         
                         if (Mathf.Approximately(MoveDir.x, 0f))
