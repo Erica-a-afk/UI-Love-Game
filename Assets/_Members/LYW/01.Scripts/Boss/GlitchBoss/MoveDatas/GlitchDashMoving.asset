@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af7a80d8d9574fd58a6bebd798e1a032, type: 3}
+  m_Name: GlitchDashMoving
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.LYW._01.Scripts.SO.MoveDataSO
+  moveType: 1
+  rigidbody2DForceType: 0
+  forceMode: 1
+  force: 20
+  speed: 0
+  duration: 0.85
+  DOTweenEaseType: 1
+  ease: 7
+  easeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.25053588
+      value: 0.66614974
+      inSlope: 1.0322607
+      outSlope: 1.0322607
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.75928277
+      value: 0.85962176
+      inSlope: 0.041252874
+      outSlope: 0.041252874
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.10665597
+      outWeight: 0.45167264
+    - serializedVersion: 3
+      time: 0.992687
+      value: 0.8658689
+      inSlope: 0.07699278
+      outSlope: 0.07699278
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.25618094
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  chaseType: 1
+  nothingN: 0
+  nothingT: 0
+  dirVec: {x: 0, y: 0}
+  offset: {x: 5, y: 0}
+  normalize: 1

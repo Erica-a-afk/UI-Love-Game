@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03809bcaa1cf4c34a0f7365ee9a2ce8f, type: 3}
+  m_Name: GroundWave
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.LYW._01.Scripts.SO.ProjectileDataSO
+  <projectile>k__BackingField: {fileID: 1439945047566793479, guid: 394c329f56c11564bbade12b148f41e8, type: 3}
+  <offset>k__BackingField: {x: 0, y: 0, z: 0}
+  <rotation>k__BackingField: {x: 0, y: 0, z: 0, w: 0}
+  <position>k__BackingField: {x: 0, y: 0, z: 0}
+  <moveDir>k__BackingField: {x: 1, y: 0}
+  <speed>k__BackingField: 5
