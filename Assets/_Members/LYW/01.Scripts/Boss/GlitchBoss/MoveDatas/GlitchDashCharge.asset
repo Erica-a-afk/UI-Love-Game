@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af7a80d8d9574fd58a6bebd798e1a032, type: 3}
+  m_Name: GlitchDashCharge
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.LYW._01.Scripts.SO.MoveDataSO
+  moveType: 0
+  rigidbody2DForceType: 0
+  forceMode: 1
+  force: 2
+  speed: 0
+  duration: 0.1
+  DOTweenEaseType: 1
+  ease: 0
+  easeCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: -0.03453064
+      value: 1.0653076
+      inSlope: -0.06867172
+      outSlope: -0.06867172
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.16281682
+      value: 1.0517554
+      inSlope: -0.071107775
+      outSlope: -0.071107775
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.28961027
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.7356158
+      value: 0.84308076
+      inSlope: -0.6701765
+      outSlope: -0.6701765
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.09907209
+      outWeight: 0.32111922
+    - serializedVersion: 3
+      time: 0.86390865
+      value: 0.6593245
+      inSlope: -1.919202
+      outSlope: -1.919202
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.2562774
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.9504531
+      value: 0.3612216
+      inSlope: -5.932473
+      outSlope: -5.932473
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.9937744
+      value: -0.0035629272
+      inSlope: -8.420441
+      outSlope: -8.420441
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  chaseType: 0
+  nothingN: 0
+  nothingT: 0
+  dirVec: {x: 0, y: 0}
+  offset: {x: -2, y: 0.25}
+  normalize: 1
