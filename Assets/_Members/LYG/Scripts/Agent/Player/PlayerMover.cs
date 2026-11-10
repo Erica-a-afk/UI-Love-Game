@@ -23,8 +23,9 @@ namespace _Members.LYG.Scripts.Agent.Player
                 
                 [Header("ForceSetting")]
                 [SerializeField]private float kbDuration;    
-                [SerializeField]private AnimationCurve kbCurve = new();    
-                
+                [SerializeField]private AnimationCurve kbCurve = new();
+
+                public bool  InvincibleTimeLeft { get; set; }
                 
                 private int _leftJumpCount;
                 private float _originGravityScale;
@@ -48,10 +49,13 @@ namespace _Members.LYG.Scripts.Agent.Player
                 }
                 public bool IsDashing { get; private set; }
 
+                private IRenderer Renderer { get; set; }
+                
 
                 public void AfterInit()
                 {
                         _originGravityScale = Rigidbody.gravityScale;
+                        Renderer = Owner.GetModule<IRenderer>();
                 }
 
                 private void Update()
@@ -65,6 +69,7 @@ namespace _Members.LYG.Scripts.Agent.Player
                         DashSpeed = PlayerStatManager.GetStat(StatType.DashStrength);
                         JumpStrength = PlayerStatManager.GetStat(StatType.JumpStrength);
                         Speed = PlayerStatManager.GetStat(StatType.Speed);
+                        Renderer.SetParam("MoveY", Rigidbody.linearVelocityY);
 
                         
                         Debug.Log($"{DashCooldown}, {DashSpeed}, {JumpStrength}, {Speed}");
@@ -72,10 +77,8 @@ namespace _Members.LYG.Scripts.Agent.Player
                         if (_isKb)
                         {
                                 Rigidbody.linearVelocityX = kbCurve.Evaluate(_kbTime) * _kbForce;
-                                Debug.Log("ASD");
                                 if (_kbTime >= kbDuration)
                                 {
-                                        Debug.Log("ASDASD");
                                         _isKb = false;
                                 }
                         }
@@ -86,7 +89,6 @@ namespace _Members.LYG.Scripts.Agent.Player
                  
                  protected override IEnumerator AddForceCoroutine(Vector2 forceDIr, float power, float cantMoveTime)
                  {
-                         Debug.Log("ASDASDASD");
                          _kbTime = 0f;
                          _kbForce = power;
                          _isKb = true;
@@ -111,6 +113,8 @@ namespace _Members.LYG.Scripts.Agent.Player
                                 return;
                         }
 
+                        Renderer.SetParam("MoveX", Rigidbody.linearVelocityX);
+
                         Rigidbody.linearVelocityX = Speed * MoveDir.x;
                 }
                 
@@ -123,7 +127,7 @@ namespace _Members.LYG.Scripts.Agent.Player
                         if (_leftJumpCount <= 0) return;
 
                         _leftJumpCount--;
-                        
+                        Rigidbody.linearVelocityY = 0;
                         Rigidbody.AddForce(Vector2.up * JumpStrength, ForceMode2D.Impulse);
                 }
 

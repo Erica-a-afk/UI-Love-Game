@@ -22,7 +22,7 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                                 Player.Dash.OnDashEnd -= SetEndDash;
                                 Player.Dash.OnDashEnd += SetEndDash;
 
-                                Player.SetInvincible(true);
+                                Player.Health.SetInvincible(true);
                                 Player.Mover.SetCanMove(false);
                                 Player.Dash.Dash(Player.Input.LastMoveDir);
                         }
@@ -43,7 +43,7 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                         public override void Exit()
                         {
                                 Player.Dash.OnDashEnd -= SetEndDash;
-                                Player.SetInvincible(false);
+                                Player.Health.SetInvincible(false);
                                 Player.Mover.SetCanMove(true);
 
                                 base.Exit();
