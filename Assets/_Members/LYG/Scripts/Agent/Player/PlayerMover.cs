@@ -60,6 +60,7 @@ namespace _Members.LYG.Scripts.Agent.Player
 
                 private void Update()
                 {
+                        Renderer.SetParam("MoveY", Rigidbody.linearVelocityY);
                         _kbTime = Mathf.Min(_kbTime + Time.deltaTime, kbDuration);
                                 
                         SetDashSpeed();
@@ -69,7 +70,7 @@ namespace _Members.LYG.Scripts.Agent.Player
                         DashSpeed = PlayerStatManager.GetStat(StatType.DashStrength);
                         JumpStrength = PlayerStatManager.GetStat(StatType.JumpStrength);
                         Speed = PlayerStatManager.GetStat(StatType.Speed);
-                        Renderer.SetParam("MoveY", Rigidbody.linearVelocityY);
+
 
                         
                         Debug.Log($"{DashCooldown}, {DashSpeed}, {JumpStrength}, {Speed}");
@@ -113,7 +114,6 @@ namespace _Members.LYG.Scripts.Agent.Player
                                 return;
                         }
 
-                        Renderer.SetParam("MoveX", Rigidbody.linearVelocityX);
 
                         Rigidbody.linearVelocityX = Speed * MoveDir.x;
                 }

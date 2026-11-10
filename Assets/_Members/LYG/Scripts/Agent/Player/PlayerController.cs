@@ -74,6 +74,7 @@ namespace _Members.LYG.Scripts.Agent.Player
 
                 private void Update()
                 {
+                        Renderer.SetParam("MoveX", Input.LastMoveDir.x);
                         StateMachine?.UpdateMachine();
                         Debug.Log(StateMachine?.CurrentState);
                         
