@@ -17,8 +17,9 @@
         Glitch_Error_DoubleSmash_Skill,
         
         //G_Projectile
-        Projectile_Glitch_Wave
+        Projectile_Glitch_Wave,
         
-        //
+        //Trojan Horse Boss
+        Trojan_Horce_
     }
 }
