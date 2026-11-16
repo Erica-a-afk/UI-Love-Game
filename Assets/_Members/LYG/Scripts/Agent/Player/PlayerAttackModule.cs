@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
 using _Members.All._GameModule;
 using _Members.All._Interface;
 using DevLib.ModuleSystem;
@@ -20,9 +19,18 @@ namespace _Members.LYG.Scripts.Agent.Player
                 private bool _canAttack;
                 private float _cooldown;
                 private Coroutine _co;
-                
+
+                private int _curAttackNum;
+
                 public bool IsEnd { get; set; }
-                
+
+                public AgentRenderer Renderer { get; set; }
+
+                public override void Initialize(ModuleOwner owner)
+                {
+                        base.Initialize(owner);
+                        Renderer = Owner.GetModule<AgentRenderer>();
+                }
 
                 private void Update()
                 {
@@ -49,21 +57,27 @@ namespace _Members.LYG.Scripts.Agent.Player
 
                 public void Attack()
                 {
-                        if (_isAttack || _cooldown > 0f)
+                        if (_isAttack)
+                                return;
+                        
+                        if ( _cooldown > 0f)
                         {
                                 IsEnd = true;
                                 return;
                         }
+
                         StopAttack();
                         _co = StartCoroutine(AttackCoroutine());
                 }
 
                 private IEnumerator AttackCoroutine()
                 {
+                        Renderer.SetParam("AttackNum", _curAttackNum);
                         _isAttack = true;
                         yield return new WaitForSeconds(attackDelay);
                         _canAttack = true;
                         yield return new WaitForSeconds(attackTime);
+                        _curAttackNum = (_curAttackNum + 1) % 3;
                         _canAttack = false;
                         _cooldown = attackCooldown;
                         _isAttack = false;
