@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e1000f9e47744f0bbc50ae1016cf350, type: 3}
+  m_Name: Yachiyo
+  m_EditorClassIdentifier: Assembly-CSharp::_01._Scripts.TextBoxScripts.SO.CharacterSO
+  textBox: {fileID: -8829503319273756246, guid: 7bbc3a4b4242c9f4ba17d8b60f543368, type: 3}
+  characterName: "\uC57C\uCE58\uC694"
+  emotionCount: 4
+  characterEmotions: 01000000020000000300000000000000
+  characterEmotionSprites:
+  - {fileID: -3084667389435923962, guid: 2c27c7a6d4265c44b974c86ec83bc8c1, type: 3}
+  - {fileID: -3084667389435923962, guid: 2c27c7a6d4265c44b974c86ec83bc8c1, type: 3}
+  - {fileID: -3084667389435923962, guid: 2c27c7a6d4265c44b974c86ec83bc8c1, type: 3}
+  - {fileID: -3084667389435923962, guid: 2c27c7a6d4265c44b974c86ec83bc8c1, type: 3}
