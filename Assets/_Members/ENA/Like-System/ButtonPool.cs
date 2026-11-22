@@ -7,38 +7,61 @@ namespace _Members.ENA.Like_System
 {
     public class ButtonPool : MonoBehaviour
     {
-        public void Awake()
+        
+        public GameObject[] Buttons;
+        [SerializeField] public Present[] PresentSO;
+        public static ButtonPool Instance;
+
+        private void Awake()
         {
-            instance = this;
+            Instance = this;
         }
 
-        public static ButtonPool instance;
+        public void Start()
+        {
+            Instance = this;
+            InitButtons(Buttons,PresentSO);
+        }
+
         public Dictionary<string, LikeButton> ButtonPooling = new Dictionary<string, LikeButton>();
 
-        public void Count(int count, string present)
+        public void InitButtons(GameObject[] buttons, Present[] presents)
         {
-            LikeButton button = ButtonPooling[present];
-            button.count += count;
-            if (button.count <= 0)
+            for (int i = 0; i < buttons.Length; i++)
             {
-                button.gameObject.SetActive(false);
-            }
-            else if (button.count > 0)
-            {
-                button.gameObject.SetActive(true);
+                MakeButton(buttons[i].GetComponent<LikeButton>(), presents[i]);
             }
         }
-        public void MakeButton(GameObject go,Present[] present,GameObject parent)
+        public void Count(int count, Present present)
         {
-            foreach (var i in present)
+            LikeButton button = ButtonPooling[present.Name];
+            MakeButton(button, present);
+            button.SetCount(count);
+            if (button.count > 0)
             {
-                GameObject button = Instantiate(go, parent.transform);
-                LikeButton data = button.GetComponent<LikeButton>();
-                Button _event = button.GetComponent<Button>();
-                data.presentData = i;
-                data.presentData.Count = 1;
-                button.name = data.presentData.Name;
-                ButtonPooling.Add(data.presentData.Name, data);
+                button.Enable();
+                button.GetComponent<CanvasGroup>().blocksRaycasts = true;
+            }
+            else
+            {
+                button.Disable();
+                button.GetComponent<CanvasGroup>().blocksRaycasts = false;
+            }
+        }
+        public void MakeButton(LikeButton go,Present present)
+        {
+            go.presentData = present;
+            go.sprite.sprite = present.Icon;
+            go.name = go.presentData.Name;
+            try
+            {
+                ButtonPooling[go.presentData.Name] = go;
+                go.Disable();
+            }
+            catch (KeyNotFoundException)
+            {
+                ButtonPooling.Add(go.presentData.Name, go);
+                go.Disable();
             }
         }
     }

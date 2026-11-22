@@ -6,7 +6,8 @@ namespace _Members.ENA.Like_System
 {
     public class LikeManage : MonoBehaviour
     {
-        private int setting;
+        public UIType currentUI;
+        public int setting;
         public int Setting
         {
             get => setting;
@@ -19,7 +20,7 @@ namespace _Members.ENA.Like_System
             }
         }
 
-        private int main;
+        public int main;
         public int Main
         {
             get => main;
@@ -32,7 +33,7 @@ namespace _Members.ENA.Like_System
             }
         }
 
-        private int scene;
+        public int scene;
         public int Scene
         {
             get => scene;
@@ -45,7 +46,7 @@ namespace _Members.ENA.Like_System
             }
         }
 
-        private int info;
+        public int info;
         public int Info
         {
             get => info;
@@ -57,7 +58,6 @@ namespace _Members.ENA.Like_System
                     info = 100;
             }
         }
-        public UIType currentUI;
 
         public void AddLike(LikeType? likeType,Present present)
         {

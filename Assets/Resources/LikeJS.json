@@ -3,7 +3,7 @@
     {
       "Favorite" : ["Deco","Setting"],
       "Like" : ["PC","Memory"],
-      "Normal": ["Music","Record"],
+      "Normal": ["Music","Record","Info","Main","Scene"],
       "Hate": ["Game"]
     }
   ],
@@ -11,7 +11,7 @@
     {
       "Favorite": ["Record","Info"],
       "Like": ["PC","Memory"],
-      "Normal": ["Deco","Game"],
+      "Normal": ["Deco","Game","Setting","Main","Scene"],
       "Hate": ["Music"]
     }
   ],
@@ -19,7 +19,7 @@
     {
       "Favorite": ["Game","Main"],
       "Like": ["Deco","Memory"],
-      "Normal": ["Music","PC"],
+      "Normal": ["Music","PC","Setting","Info","Scene"],
       "Hate": ["Record"]
     }
   ],
@@ -27,7 +27,7 @@
     {
       "Favorite": ["Music","Memory","Scene"],
       "Like": ["Deco"],
-      "Normal": ["Record","Game"],
+      "Normal": ["Record","Game","Setting","Info","Main"],
       "Hate": ["PC"]
     }
   ]

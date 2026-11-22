@@ -21,18 +21,11 @@ namespace _Members.ENA.Like_System
         [SerializeField] private List<Likeablity> ScenePool = new();
             
         [Header("-------------Present Data")]
-        [SerializeField] private Present[] PresentSO;
-        private Dictionary<UIType, List<Likeablity>> giftPool;
-        [Header("-------------Button")] 
-        public GameObject ButtonPrefab;
-
-        public GameObject ButtonParent;
-        public ButtonPool pool;
+        public Dictionary<UIType, List<Likeablity>> giftPool;
 
         private void Awake()
         {
             ReadJson();
-            pool = ButtonPool.instance;
             giftPool = new()
             {
                 { UIType.Setting, SettingPool },
@@ -44,11 +37,10 @@ namespace _Members.ENA.Like_System
 
         private void Start()
         {
-            AddItem(UIType.Setting);
-            AddItem(UIType.Info);
-            AddItem(UIType.Main);
-            AddItem(UIType.Scene);
-            pool.MakeButton(ButtonPrefab, PresentSO, ButtonParent);
+            InitItem(UIType.Setting);
+            InitItem(UIType.Info);
+            InitItem(UIType.Main);
+            InitItem(UIType.Scene);
         }
 
         private void ReadJson()
@@ -56,34 +48,35 @@ namespace _Members.ENA.Like_System
             TextAsset likeAsset = Resources.Load<TextAsset>("LikeJS");
             uiData = JsonUtility.FromJson<UIData>(likeAsset.text);
         }
-        public void AddItem(UIType type)
+        public void InitItem(UIType type)
         {
             UILikeData[] e;
-            List<Likeablity> pool;
+            List<Likeablity> list;
             switch (type)
             {
                 case UIType.Setting:
                     e = uiData.Settings;
-                    pool = giftPool[UIType.Setting];
+                    list = giftPool[UIType.Setting];
                     break;
                 case UIType.Info:
                     e=uiData.Info;
-                    pool = giftPool[UIType.Info];
+                    list = giftPool[UIType.Info];
                     break;
                 case UIType.Scene:
                     e=uiData.Scene;
-                    pool = giftPool[UIType.Scene];
+                    list = giftPool[UIType.Scene];
                     break;
                 case UIType.Main:
                     e=uiData.Main;
-                    pool = giftPool[UIType.Main];
+                    list = giftPool[UIType.Main];
                     break;
                 default:
-                    e =uiData.Settings;
-                    pool = giftPool[UIType.Setting];
+                    e =null;
+                    list = null;
                     Debug.Log("UIType이 잘못 들어갔어요");
                     break;
             }
+            if (e == null) return;
             foreach (UILikeData a in e)
             {
                 Likeablity item = new  Likeablity();
@@ -91,25 +84,25 @@ namespace _Members.ENA.Like_System
                 {
                     item.likeType = LikeType.Favorite;
                     item.presentType = Enum.Parse<PresentType>(t);
-                    pool.Add(item);
+                    list?.Add(item);
                 }
                 foreach (var t in a.Like)
                 {
                     item.likeType = LikeType.Like;
                     item.presentType = Enum.Parse<PresentType>(t);
-                    pool.Add(item);
+                    list?.Add(item);
                 }
                 foreach (var t in a.Normal)
                 {
                     item.likeType = LikeType.Normal;
                     item.presentType = Enum.Parse<PresentType>(t);
-                    pool.Add(item);
+                    list?.Add(item);
                 }
                 foreach (var t in a.Hate)
                 {
                     item.likeType = LikeType.Hate;
                     item.presentType = Enum.Parse<PresentType>(t);
-                    pool.Add(item);
+                    list?.Add(item);
                 }
             }
         }
@@ -120,7 +113,6 @@ namespace _Members.ENA.Like_System
             {
                 return null;
             }
-            like = giftPool[uiType];
             int index = like.FindIndex(x=> x.presentType == presentType);
             if (index == -1) return null;
             return like[index].likeType;

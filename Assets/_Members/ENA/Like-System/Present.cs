@@ -14,11 +14,11 @@ namespace _Members.ENA.Like_System
         [field: SerializeField]
         public string Desc { get;private set; }
         [field: SerializeField]
-        public Image Icon { get;private set; }
+        public Sprite Icon { get;private set; }
         [field: SerializeField]
         public int Price { get;private set; }
         [field: SerializeField]
-        public int Count { get; set; }
+        public GameObject Count { get; set; }
         [field: SerializeField]
         public int DefaultLike { get; private set; }
     }
@@ -31,9 +31,9 @@ namespace _Members.ENA.Like_System
         public PresentType Type { get;}
         public string Name { get;}
         public string Desc { get;}
-        public Image Icon { get;}
+        public Sprite Icon { get;}
         public int Price { get; }
-        public int Count { get; }
+        public GameObject Count { get; }
         public int DefaultLike { get; }
     }
     

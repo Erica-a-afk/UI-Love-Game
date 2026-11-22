@@ -1,5 +1,6 @@
 ﻿using System;
 using DG.Tweening;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -17,29 +18,40 @@ namespace _Members.ENA.Like_System
         CanvasGroup canvasGroup;
         private new Camera camera;
         public int count;
+        public TextMeshProUGUI countText;
         public Vector2 StartPos;
         private Vector2 offset;
-
-        public void OnValidate()
+        public bool isDisabled;
+        public void Enable()
         {
-            sprite = presentData?.Icon;
+            isDisabled = false;
+            gameObject.GetComponent<Image>().DOFade(1f, 0.1f);
+            sprite.DOFade(1f, 0.1f);
+            sprite.sprite = presentData.Icon;
         }
-
+        public void Disable()
+        {
+            isDisabled = true;
+            gameObject.GetComponent<Image>().DOFade(0.3f, 0.1f);
+            sprite.DOFade(0f, 0.1f);
+        }
         public void OnDrag(PointerEventData eventData)
         {
+            if (isDisabled) return;
             Vector2 mousePos = Mouse.current.position.ReadValue();
             camera.ScreenToWorldPoint(mousePos);
             transform.position = mousePos-offset;
         }
         private void Start()
         {
-            Parent = FindFirstObjectByType<HorizontalLayoutGroup>().transform.GetComponent<RectTransform>();
+            sprite = GetComponentsInChildren<Image>()[1];
+            Parent = FindFirstObjectByType<GridLayoutGroup>().transform.GetComponent<RectTransform>();
             canvasGroup = GetComponent<CanvasGroup>();
-            count = presentData.Count;
             camera = Camera.main;
         }
         public void OnEndDrag(PointerEventData eventData)
         {
+            if (isDisabled) return;
             transform.DOKill();
             LayoutRebuilder.ForceRebuildLayoutImmediate(Parent);
             canvasGroup.blocksRaycasts = true;
@@ -50,6 +62,8 @@ namespace _Members.ENA.Like_System
         }
         public void OnPointerDown(PointerEventData eventData)
         {
+            if (isDisabled) return;
+            canvasGroup.blocksRaycasts = true;
             Vector2 mousePos = Mouse.current.position.ReadValue();
             StartPos = transform.position;
             camera.ScreenToWorldPoint(mousePos);
@@ -58,8 +72,15 @@ namespace _Members.ENA.Like_System
         }
         public void OnPointerUp(PointerEventData eventData)
         {
+            if (isDisabled) return;
             transform.DOKill();
             LayoutRebuilder.ForceRebuildLayoutImmediate(Parent);
+        }
+
+        public void SetCount(int i)
+        {
+            count += i;
+            countText.text = count.ToString();
         }
     }
 }
