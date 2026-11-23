@@ -1,33 +1,32 @@
-﻿using System;
-using UnityEngine;
-using Random = UnityEngine.Random;
+﻿using UnityEngine;
 
 namespace _Members.LYG.Scripts.Agent.Player.SkillActions
 {
         [CreateAssetMenu(fileName = "Info E", menuName = "Eric/Skill/Info E", order = 4)]
-        public class InfoE: SkillActionSO
+        public class InfoE : SkillActionSO
         {
                 public string buffName = "Info E";
+
                 public override bool CanExecute()
                 {
                         return true;
                 }
 
-                public override void Execute()
+                public override void Execute(GameObject owner)
                 {
-                        Debug.Log($"Info E skill used");
-                        
+                        Debug.Log("Info E skill used");
+
                         IsUsing = true;
 
                         PlayerStatManager.Heal(12);
-                        
-                        Debug.Log($"Info E skill used safely");
+
+                        Debug.Log("Info E skill used safely");
                 }
 
                 public override void StopImmediately()
                 {
                         IsUsing = false;
-                        
+
                         PlayerStatManager.RemoveBuff(buffName);
                 }
         }

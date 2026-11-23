@@ -13,7 +13,6 @@ namespace _Members.All._Agent
                 public bool CheckGround()
                 {
                         var ground = Physics2D.OverlapBox(transform.position, CheckSize, 0f, WhatIsGround);
-                        Debug.Log(ground != null);
                         return ground != null;
                 }
 

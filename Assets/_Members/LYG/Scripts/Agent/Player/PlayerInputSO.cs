@@ -12,96 +12,6 @@ namespace _Members.LYG.Scripts.Agent.Player
                 public Vector2 LastMoveDir { get; private set; }
                 public Camera Cam { get; private set; }
 
-                
-                #region Event Region
-                
-                public event Action OnMoveHandled;
-                
-                public event Action OnAttackHandled;
-                
-                public event Action StartOnLookHandled;
-                public event Action EndOnLookHandled;
-                
-                public event Action OnInteractHandled;
-                
-                public event Action OnJumpHandled;
-                
-                public event Action OnDashHandled;
-                
-                public event Action StartOnQSkillHandled;
-                public event Action EndOnQSkillHandled;
-                
-                public event Action StartOnESkillHandled;
-                public event Action EndOnESkillHandled;
-                
-                public event Action OnRotateHandled;
-                
-                #endregion
-                
-                public void SetEnable()
-                {
-                        ClearSubscription();
-                        
-                        if(Controls == null)
-                        {
-                                Controls = new Controls();
-                                Controls.Player.SetCallbacks(this);
-                        }
-
-                        if (Cam == null)
-                                Cam = Camera.main;
-                        
-                        Controls.Player.Enable();
-                }
-
-                public void SetDisable()
-                {
-                        ClearSubscription();
-                        
-                        if (Controls == null)
-                                return;
-                        
-                        Controls.Player.Disable();
-                }
-
-                private void ClearSubscription()
-                {
-                        OnMoveHandled = null;
-      
-                        OnAttackHandled = null;
-    
-                        StartOnLookHandled = null;
- 
-                        EndOnLookHandled = null;
-   
-                        OnInteractHandled = null;
-  
-                        OnJumpHandled = null;
-      
-                        OnDashHandled = null;
-      
-                        StartOnQSkillHandled = null;
-                        EndOnQSkillHandled = null;
- 
-                        StartOnESkillHandled = null;
-                        EndOnESkillHandled = null;
-                        
-                        OnRotateHandled = null;
-                }
-
-                public Vector2 GetWorldMousePosition()
-                {
-                        if (Cam == null)
-                                Cam = Camera.main;
-
-                        if (Cam == null)
-                                return Vector2.zero;
-                        
-                        Vector2 mousePos = Cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-
-                        return mousePos;
-                }
-
                 public void OnMove(InputAction.CallbackContext context)
                 {
                         MoveDir = context.ReadValue<Vector2>();
@@ -162,5 +72,95 @@ namespace _Members.LYG.Scripts.Agent.Player
                         if (context.started)
                                 OnRotateHandled?.Invoke();
                 }
+
+                public void SetEnable()
+                {
+                        ClearSubscription();
+
+                        if (Controls == null)
+                        {
+                                Controls = new Controls();
+                                Controls.Player.SetCallbacks(this);
+                        }
+
+                        if (Cam == null)
+                                Cam = Camera.main;
+
+                        Controls.Player.Enable();
+                }
+
+                public void SetDisable()
+                {
+                        ClearSubscription();
+
+                        if (Controls == null)
+                                return;
+
+                        Controls.Player.Disable();
+                }
+
+                private void ClearSubscription()
+                {
+                        OnMoveHandled = null;
+
+                        OnAttackHandled = null;
+
+                        StartOnLookHandled = null;
+
+                        EndOnLookHandled = null;
+
+                        OnInteractHandled = null;
+
+                        OnJumpHandled = null;
+
+                        OnDashHandled = null;
+
+                        StartOnQSkillHandled = null;
+                        EndOnQSkillHandled = null;
+
+                        StartOnESkillHandled = null;
+                        EndOnESkillHandled = null;
+
+                        OnRotateHandled = null;
+                }
+
+                public Vector2 GetWorldMousePosition()
+                {
+                        if (Cam == null)
+                                Cam = Camera.main;
+
+                        if (Cam == null)
+                                return Vector2.zero;
+
+                        Vector2 mousePos = Cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+
+                        return mousePos;
+                }
+
+
+                #region Event Region
+
+                public event Action OnMoveHandled;
+
+                public event Action OnAttackHandled;
+
+                public event Action StartOnLookHandled;
+                public event Action EndOnLookHandled;
+
+                public event Action OnInteractHandled;
+
+                public event Action OnJumpHandled;
+
+                public event Action OnDashHandled;
+
+                public event Action StartOnQSkillHandled;
+                public event Action EndOnQSkillHandled;
+
+                public event Action StartOnESkillHandled;
+                public event Action EndOnESkillHandled;
+
+                public event Action OnRotateHandled;
+
+                #endregion
         }
 }

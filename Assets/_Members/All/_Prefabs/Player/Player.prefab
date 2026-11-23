@@ -232,7 +232,7 @@ GameObject:
   - component: {fileID: 3176142078529377364}
   - component: {fileID: 5804895356628315915}
   - component: {fileID: 7006001894957488005}
-  - component: {fileID: 5333399832970335985}
+  - component: {fileID: 1247936552303328025}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -336,7 +336,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &5333399832970335985
+--- !u!114 &1247936552303328025
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -345,9 +345,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 1073129322470356188}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e139aad74e0a476e963f323124408152, type: 3}
+  m_Script: {fileID: 11500000, guid: f29a4a393c28445f82c25db320d5722d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.Agent.AgentRenderer
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.Agent.Player.Module.PlayerRenderer
 --- !u!1 &2373625541164664645
 GameObject:
   m_ObjectHideFlags: 0
@@ -439,8 +439,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.Agent.Player.PlayerMover
   <Speed>k__BackingField: 5
-  <JumpStrength>k__BackingField: 7
-  <MaxJumpCount>k__BackingField: 1
   gravityCurve:
     serializedVersion: 2
     m_Curve:
@@ -465,9 +463,6 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  <DashSpeed>k__BackingField: 31.2
-  <DashCooldown>k__BackingField: 0.2
-  <DashDuration>k__BackingField: 0.22
   dashCurve:
     serializedVersion: 2
     m_Curve:
@@ -598,6 +593,11 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  <DashSpeed>k__BackingField: 31.2
+  <DashCooldown>k__BackingField: 0.2
+  <DashDuration>k__BackingField: 0.22
+  <JumpStrength>k__BackingField: 7
+  <MaxJumpCount>k__BackingField: 1
 --- !u!1 &4494746500387265578
 GameObject:
   m_ObjectHideFlags: 0
@@ -704,8 +704,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.Agent.Player.PlayerSkillModule
   <SkillSets>k__BackingField:
-  - {fileID: 11400000, guid: 33bbddc56b1b72044bec27d5381082fd, type: 2}
-  - {fileID: 11400000, guid: e7794c529c0710a4d85a0fedb66d4e4f, type: 2}
+  - {fileID: 11400000, guid: 9ecf8077a1556d44db08c848ecc7b19c, type: 2}
 --- !u!1 &7711149166127518690
 GameObject:
   m_ObjectHideFlags: 0
@@ -753,6 +752,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.Agent.Player.PlayerEffectModule
   <EffectActions>k__BackingField:
   - {fileID: 11400000, guid: a7f80cef7b6b5884db69b8a1ed12c9f4, type: 2}
+  - {fileID: 11400000, guid: 6641b19238e4f984998f083e7a8fb190, type: 2}
   globalVolume: {fileID: 0}
   chromaticAberration: {fileID: 0}
 --- !u!114 &8084395167726921068

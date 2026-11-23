@@ -1,9 +1,0 @@
-﻿namespace _Members.LYG.Scripts.Agent.Player
-{
-        public struct SkillDataStruct
-        {
-                public string Name;
-                public string Description;
-                public float Cooldown;
-        }
-}

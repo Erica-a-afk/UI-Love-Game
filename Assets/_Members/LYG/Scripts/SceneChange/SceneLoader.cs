@@ -13,14 +13,19 @@ namespace _Members.LYG.Scripts.SceneChange
                 public SceneType sceneType;
                 public string sceneName;
         }
-        
-        public class SceneLoader: MonoBehaviour, ISceneLoader
+
+        public class SceneLoader : MonoBehaviour, ISceneLoader
         {
                 [SerializeField] private List<SceneStruct> _sceneList = new();
-                
+
                 private void Awake()
                 {
                         ServiceLocator.Register<ISceneLoader>(this);
+                }
+
+                private void OnDestroy()
+                {
+                        ServiceLocator.Unregister<ISceneLoader>();
                 }
 
                 public void LoadScene(SceneType type)
@@ -30,12 +35,8 @@ namespace _Members.LYG.Scripts.SceneChange
 
                 private string GetSceneName(SceneType type)
                 {
-                        return (from scene in _sceneList where scene.sceneType == type select scene.sceneName).FirstOrDefault();
-                }
-
-                private void OnDestroy()
-                {
-                        ServiceLocator.Unregister<ISceneLoader>();
+                        return (from scene in _sceneList where scene.sceneType == type select scene.sceneName)
+                                .FirstOrDefault();
                 }
         }
 }

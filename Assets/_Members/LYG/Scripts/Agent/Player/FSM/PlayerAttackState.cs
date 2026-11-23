@@ -24,14 +24,14 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                         {
                                 Player.ChangeState(PlayerState.MOVE);
                                 return false;
-
                         }
-                        else if ((isAnimationEnd || Player.Attack.IsEnd) && Player.Input.MoveDir.x < MOVE_THRESHOLD)
+
+                        if ((isAnimationEnd || Player.Attack.IsEnd) && Player.Input.MoveDir.x < MOVE_THRESHOLD)
                         {
                                 Player.ChangeState(PlayerState.IDLE);
                                 return false;
                         }
-                        
+
                         return true;
                 }
         }
