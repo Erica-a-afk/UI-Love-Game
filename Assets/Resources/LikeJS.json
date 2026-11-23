@@ -1,0 +1,34 @@
+﻿{
+  "Settings" : [
+    {
+      "Favorite" : ["Deco","Setting"],
+      "Like" : ["PC","Memory"],
+      "Normal": ["Music","Record","Info","Main","Scene"],
+      "Hate": ["Game"]
+    }
+  ],
+  "Info": [
+    {
+      "Favorite": ["Record","Info"],
+      "Like": ["PC","Memory"],
+      "Normal": ["Deco","Game","Setting","Main","Scene"],
+      "Hate": ["Music"]
+    }
+  ],
+  "Main": [
+    {
+      "Favorite": ["Game","Main"],
+      "Like": ["Deco","Memory"],
+      "Normal": ["Music","PC","Setting","Info","Scene"],
+      "Hate": ["Record"]
+    }
+  ],
+  "Scene": [
+    {
+      "Favorite": ["Music","Memory","Scene"],
+      "Like": ["Deco"],
+      "Normal": ["Record","Game","Setting","Info","Main"],
+      "Hate": ["PC"]
+    }
+  ]
+}
