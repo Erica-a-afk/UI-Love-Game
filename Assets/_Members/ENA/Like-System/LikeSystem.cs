@@ -12,12 +12,12 @@ namespace _Members.ENA.Like_System
 {
     public enum UIType
     {
-        Setting,Info,Main,Scene
+        Setting,Info,Main,Scene,None
     }
 
     public enum LikeType
     {
-        Favorite,Like,Normal,Hate
+        Favorite,Like,Normal,Hate,None
     }
     public class LikeSystem : MonoBehaviour
     {
