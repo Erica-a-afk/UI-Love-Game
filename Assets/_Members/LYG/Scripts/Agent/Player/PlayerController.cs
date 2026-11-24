@@ -63,7 +63,7 @@ namespace _Members.LYG.Scripts.Agent.Player
 
                         ChangeState(PlayerState.HIT);
                         Effecter.Attacker = damageData.Attacker;
-                        Effecter.Execute(0);
+                        Effecter.Execute(PlayerEffectType.Hit);
                         Debug.Log(damageData.Attacker.name);
                         Health.GetDamage(damageData.Damage);
                 }

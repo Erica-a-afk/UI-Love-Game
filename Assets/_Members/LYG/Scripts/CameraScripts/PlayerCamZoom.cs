@@ -25,7 +25,7 @@ namespace _Members.LYG.Scripts.CameraScripts
                         _zoomCamera = GetComponent<CinemachineCamera>();
                 }
 
-                private void LateUpdate()
+                public void ScreenZoom()
                 {
                         if (!player || !boss)
                                 return;
@@ -39,11 +39,8 @@ namespace _Members.LYG.Scripts.CameraScripts
                                 _zoomTween = DOTween.To(
                                                 () => _zoomCamera.Lens.OrthographicSize,
                                                 size => _zoomCamera.Lens.OrthographicSize = size,
-                                                targetSize,
-                                                zoomDuration)
-                                        .SetEase(Ease.OutQuad)
-                                        .SetAutoKill(false)
-                                        .SetRecyclable(false);
+                                                targetSize, zoomDuration)
+                                        .SetEase(Ease.OutQuad).SetAutoKill(false).SetRecyclable(false);
                         }
                         else
                         {

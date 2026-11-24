@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f26baeef9c8049fda074412fff1bbb2e, type: 3}
+  m_Name: PlayerWalkEffectAction
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.Agent.Player.EffectActions.PlayerWalkEffectAction
+  walkParticle: {fileID: 4766336630492292090, guid: 5b3d3a77e52a46540a78e89c3de9c446, type: 3}
+  summonOffset: {x: 0, y: -0.8}

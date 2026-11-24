@@ -12,6 +12,8 @@ namespace _Members.LYG.Scripts.Agent.Player.EffectActions
                 [SerializeField] private float _zoomInHoldingTime;
                 [SerializeField] private float _zoomOutDuration;
 
+                private Sequence seq;
+                
                 public override void Execute(IEffectModule module)
                 {
                         base.Execute(module);
@@ -21,7 +23,11 @@ namespace _Members.LYG.Scripts.Agent.Player.EffectActions
 
                 private void Effect()
                 {
-                        Sequence seq = DOTween.Sequence();
+                        if (seq != null || seq.IsActive())
+                                return;
+                        
+                        seq = DOTween.Sequence();
+                        
                         seq.Append(playerEffect.MainCam.DOOrthoSize(playerEffect.CamSize - _zoomInAmount, _zoomInDuration));
                         seq.AppendInterval(_zoomInHoldingTime);
                         seq.Append(playerEffect.MainCam.DOOrthoSize(playerEffect.CamSize, _zoomOutDuration));

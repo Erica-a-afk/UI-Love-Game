@@ -2,6 +2,7 @@
 using System.Collections;
 using _Members.All._Agent;
 using _Members.All._Interface;
+using _Members.LYG.Scripts.Agent.Module;
 using DevLib.ModuleSystem;
 using UnityEngine;
 
@@ -34,6 +35,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 public bool InvincibleTimeLeft { get; set; }
 
                 private IRenderer Renderer { get; set; }
+                private IEffectModule Effect { get; set; } 
 
                 [Header("Dash Settings")]
                 [Min(0)] [field: SerializeField] public float DashSpeed { get; private set; }
@@ -79,6 +81,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 {
                         _originGravityScale = Rigidbody.gravityScale;
                         Renderer = Owner.GetModule<IRenderer>();
+                        Effect = Owner.GetModule<IEffectModule>();
                 }
 
                 #region Move
@@ -98,6 +101,12 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 public override void Move()
                 {
+                        if ((_isKb && Mathf.Approximately(MoveDir.x, 0f)) || !CanMove || IsDashing ||
+                            (!Mathf.Approximately(Rigidbody.linearVelocityY, 0f)) ||   (Mathf.Approximately(Rigidbody.linearVelocityX, 0f)))
+                        {
+                                Effect.EndEffect(PlayerEffectType.Walk);
+                        }
+                        
                         if (_isKb && Mathf.Approximately(MoveDir.x, 0f))
                                 return;
 
@@ -108,7 +117,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                                 Rigidbody.linearVelocityX = 0f;
                                 return;
                         }
-
+                        Effect.Execute(PlayerEffectType.Walk);  
 
                         Rigidbody.linearVelocityX = Speed * MoveDir.x;
                 }

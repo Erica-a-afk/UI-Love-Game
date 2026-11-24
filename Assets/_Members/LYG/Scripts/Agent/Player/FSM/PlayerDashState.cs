@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace _Members.LYG.Scripts.Agent.Player.FSM
 {
-        public class PlayerDashState : ActionablePlayerState
+        public class PlayerDashState : AbstractPlayerState
         {
                 private Vector2 _direction;
                 private bool _endDash;
@@ -29,10 +29,10 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
 
                 protected override bool OnUpdate()
                 {
-                        if (!_endDash)
+                        if (_endDash )
+                                Player.Mover.SetCanMove(true);
+                        if (!isAnimationEnd)
                                 return true;
-
-                        Player.Mover.StopImmediately();
 
                         var nextState = Player.Input.MoveDir.sqrMagnitude < MOVE_THRESHOLD
                                 ? PlayerState.IDLE

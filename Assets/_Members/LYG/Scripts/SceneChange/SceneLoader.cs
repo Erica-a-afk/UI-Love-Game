@@ -20,7 +20,15 @@ namespace _Members.LYG.Scripts.SceneChange
 
                 private void Awake()
                 {
-                        ServiceLocator.Register<ISceneLoader>(this);
+                        if (ServiceLocator.Get<ISceneLoader>() != null) 
+                        {
+                                Destroy(this);
+                        }
+                        else
+                        {
+                                ServiceLocator.Register<ISceneLoader>(this);
+                                DontDestroyOnLoad(this);
+                        }
                 }
 
                 private void OnDestroy()

@@ -14,7 +14,15 @@ namespace _Members.LYG.Scripts.SaveSystem
                 private void Awake()
                 {
                         _savePath = Application.persistentDataPath;
-                        ServiceLocator.Register(this);
+                        if (ServiceLocator.Get<SaveManager>() != null) 
+                        {
+                                Destroy(this);
+                        }
+                        else
+                        {
+                                ServiceLocator.Register<SaveManager>(this);
+                                DontDestroyOnLoad(this);
+                        }
                 }
                 
                 public void Save<T>(T st, string name) where T : struct
@@ -36,6 +44,28 @@ namespace _Members.LYG.Scripts.SaveSystem
                         }
                 }
 
+                public bool CanLoad<T>(string name) where T : struct
+                {
+                        try
+                        {
+                                if (string.IsNullOrWhiteSpace(name))
+                                        throw new ArgumentException("불러오던 중 파일 이름이 비었음.", nameof(name));
+                                
+                                string path = Path.Combine(_savePath, name + ".json");
+
+                                if (!File.Exists(path) || !Directory.Exists(path))
+                                        return false;
+
+                                return true;
+                        }
+                        catch (Exception e)
+                        {
+                                Debug.LogError($"불러오던 중 오류: {e.Message}");
+                                return false;
+                        }
+                }
+                
+
                 public T Load<T>(string name) where T : struct
                 {
                         try
@@ -52,7 +82,7 @@ namespace _Members.LYG.Scripts.SaveSystem
                         catch (Exception e)
                         {
                                 Debug.LogError($"불러오던 중 오류: {e.Message}");
-                                return default;
+                                return new T();
                         }
                 }
 

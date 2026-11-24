@@ -78,7 +78,21 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 private IEnumerator AttackCoroutine()
                 {
-                        Owner.GetModule<IEffectModule>().Execute(1);
+                        Renderer.SetParam("AttackNum", _curAttackNum);
+                        _isAttack = true;
+                        yield return new WaitForSeconds(attackDelay);
+                        _canAttack = true;
+                        yield return new WaitForSeconds(attackTime);
+                        _curAttackNum = (_curAttackNum + 1) % 3;
+                        _canAttack = false;
+                        _cooldown = attackCooldown;
+                        _isAttack = false;
+                        IsEnd = true;
+                }
+
+                private IEnumerator WeaknessSlashCoroutine()
+                {
+                        Owner.GetModule<IEffectModule>().Execute(PlayerEffectType.WeaknessSlash);
                         Renderer.SetParam("AttackNum", _curAttackNum);
                         _isAttack = true;
                         yield return new WaitForSeconds(attackDelay);

@@ -1,5 +1,7 @@
-﻿using _Members.All._Interface;
+﻿using System;
+using _Members.All._Interface;
 using _Members.LYG.Scripts.Agent.Module;
+using _Members.LYG.Scripts.CameraScripts;
 using DevLib.ModuleSystem;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -10,8 +12,8 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 {
         public class PlayerEffectModule : AbstractEffectModule
         {
-                [Header("Volume")] 
                 [SerializeField] private Volume globalVolume;
+                [SerializeField] private PlayerCamZoom playerCamZoom;
 
                 [HideInInspector] public ChromaticAberration chromaticAberration;
 
@@ -51,6 +53,8 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                         _mainCam = Camera.main;
                         CamSize = MainCam.orthographicSize;
+
+                        if(playerCamZoom == null) FindAnyObjectByType<PlayerCamZoom>();
                 }
 
                 protected override void Update()
@@ -59,6 +63,13 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                         if (Renderer.SRenderer.material != CurMaterial && CurMaterial is not null)
                                 Renderer.SRenderer.material = CurMaterial;
+                        
+                        Debug.Log(transform.lossyScale.z);
+                }
+
+                private void LateUpdate()
+                {
+                        playerCamZoom?.ScreenZoom();
                 }
         }
 }
