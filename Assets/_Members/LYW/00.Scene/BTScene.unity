@@ -231,19 +231,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
-  m_Graph: {fileID: 0}
+  m_Graph: {fileID: -3940585411639382690, guid: d59196f0d499c324e9aabe42cc0bc1ff, type: 2}
   m_BlackboardVariableOverridesList:
-  - rid: 5207656597790916683
-  - rid: 5207656597790916934
-  - rid: 5207656597790916935
-  - rid: 5207656597790916936
-  m_OriginalGraph: {fileID: 0}
+  - rid: 5207656896605193158
+  - rid: 5207656896605193159
+  - rid: 5207656896605193160
+  - rid: 5207656896711361057
+  m_OriginalGraph: {fileID: -3940585411639382690, guid: d59196f0d499c324e9aabe42cc0bc1ff, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
   references:
     version: 2
     RefIds:
-    - rid: 5207656597790916683
+    - rid: 5207656896605193158
       type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
@@ -251,30 +251,30 @@ MonoBehaviour:
           m_Value1: 0
         Name: Self
         m_Value: {fileID: 101781001}
-    - rid: 5207656597790916934
-      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 14452447150617790594
-          m_Value1: 11536639864240162573
-        Name: Target
-        m_Value: {fileID: 0}
-    - rid: 5207656597790916935
+    - rid: 5207656896605193159
       type: {class: 'BlackboardVariable`1[[_Members.LYW._01.Scripts.Boss.BossController, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
-          m_Value0: 736412370852873123
-          m_Value1: 15117147045785745202
+          m_Value0: 17617804089197447421
+          m_Value1: 6249362493080265637
         Name: BossController
-        m_Value: {fileID: 398855097}
-    - rid: 5207656597790916936
+        m_Value: {fileID: 1683351986}
+    - rid: 5207656896605193160
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 3209115841845699756
+          m_Value1: 5269552338622383203
+        Name: Target
+        m_Value: {fileID: 209603374}
+    - rid: 5207656896711361057
       type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         GUID:
-          m_Value0: 7707440295254241192
-          m_Value1: 10377971970584323800
+          m_Value0: 11615625109624601683
+          m_Value1: 874308758787185846
         Name: MeleeAttackDistance
-        m_Value: 4.25
+        m_Value: 5
 --- !u!1 &117549378
 GameObject:
   m_ObjectHideFlags: 0
@@ -542,17 +542,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a1abe6bba7de2f14abf65af8b93a9a07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageDummy
---- !u!114 &398855097 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3023431684446870727, guid: 4d3b3fc7e388e9041a3b61d05862ef00, type: 3}
-  m_PrefabInstance: {fileID: 6063620748793964284}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f0a14e51360b412d859c4bcfe8357c98, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_Members.LYW._01.Scripts.Boss.GlitchBoss.GlitchBossController
 --- !u!4 &398855100 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9183030709419351634, guid: 4d3b3fc7e388e9041a3b61d05862ef00, type: 3}
@@ -1253,7 +1242,7 @@ Rigidbody2D:
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 1e0d3c2ee8c59b8429a6e83bf6f4d636, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -1263,7 +1252,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!1 &1689681392
 GameObject:
   m_ObjectHideFlags: 0
@@ -1640,11 +1629,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 800857dddbdb4876843e752fd632ccc6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYW._01.Scripts.AgentParts.AgentActionHandler
-  actionType: 010000000300000004000000
+  actionType: 000000000000000000000000
   actionDatas:
-  - {fileID: 11400000, guid: a02a457f0b6d8024abc487c1919d2f3d, type: 2}
   - {fileID: 11400000, guid: c4ab37da80070db41a1bb80f813f38e6, type: 2}
-  - {fileID: 11400000, guid: 861ee593bdb30b840bb23f4377dd5721, type: 2}
+  - {fileID: 11400000, guid: c4ab37da80070db41a1bb80f813f38e6, type: 2}
+  - {fileID: 11400000, guid: c4ab37da80070db41a1bb80f813f38e6, type: 2}
   target: {fileID: 209603376}
 --- !u!1 &1975128709
 GameObject:
