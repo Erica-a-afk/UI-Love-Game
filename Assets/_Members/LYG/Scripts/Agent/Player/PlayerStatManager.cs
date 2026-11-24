@@ -1,11 +1,11 @@
-﻿using System;
+﻿using _Members.LYG.Scripts.Agent.Module;
+using _Members.LYG.Scripts.Agent.Player.Module;
 using UnityEngine;
-
 
 namespace _Members.LYG.Scripts.Agent.Player
 {
         [DefaultExecutionOrder(-300)]
-        public class PlayerStatManager: MonoBehaviour
+        public class PlayerStatManager : MonoBehaviour
         {
                 private static AgentStatModule Stat { get; set; }
                 private static PlayerHealthModule HealthModule { get; set; }
@@ -17,15 +17,23 @@ namespace _Members.LYG.Scripts.Agent.Player
                 }
 
                 public static float GetStat(StatType statType)
-                        => Stat.GetStat(statType);
+                {
+                        return Stat.GetStat(statType);
+                }
 
                 public static void RemoveBuff(string name)
-                        => Stat.RemoveBuff(name);
+                {
+                        Stat.RemoveBuff(name);
+                }
 
                 public static void AddBuff(BuffStatData buffData)
-                        => Stat.AddBuff(buffData);
+                {
+                        Stat.AddBuff(buffData);
+                }
 
                 public static void Heal(int amount)
-                        => HealthModule.Heal(amount);
+                {
+                        HealthModule.Heal(amount);
+                }
         }
 }

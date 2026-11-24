@@ -3,11 +3,10 @@ using UnityEngine;
 
 namespace _Members.LYG.Scripts.Agent.Player.FSM
 {
-        public class MoveablePlayerState: AbstractPlayerState
+        public class MoveablePlayerState : AbstractPlayerState
         {
                 public MoveablePlayerState(GameObject owner, StateSO stateData) : base(owner, stateData)
                 {
-
                 }
 
                 public override void Enter()
@@ -19,11 +18,11 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
 
                 protected override bool OnUpdate()
                 {
-                        Vector2 inputDirection = Player.Input.MoveDir;
+                        var inputDirection = Player.Input.MoveDir;
                         Player.Mover.SetDirection(inputDirection);
                         return true;
                 }
-                
+
 
                 public void HandleDash()
                 {

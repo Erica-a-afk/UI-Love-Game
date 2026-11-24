@@ -4,6 +4,6 @@
         {
                 MainMenu,
                 Lobby,
-                Battle,
+                Battle
         }
 }

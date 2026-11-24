@@ -3,11 +3,10 @@ using UnityEngine;
 
 namespace _Members.LYG.Scripts.Agent.Player.FSM
 {
-        public class ActionablePlayerState: AbstractPlayerState
+        public class ActionablePlayerState : AbstractPlayerState
         {
                 public ActionablePlayerState(GameObject owner, StateSO stateData) : base(owner, stateData)
                 {
-
                 }
 
                 public override void Enter()
@@ -57,7 +56,7 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                         base.Exit();
                         Player.Input.OnDashHandled -= HandleDash;
                         Player.Input.OnJumpHandled -= HandleJump;
-                        
+
                         Player.Input.StartOnQSkillHandled -= HandleQSkill;
                         Player.Input.StartOnESkillHandled -= HandleESkill;
                         Player.Input.OnRotateHandled -= HandleRotateSkill;

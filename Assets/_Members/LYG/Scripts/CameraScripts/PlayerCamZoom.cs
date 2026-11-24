@@ -6,6 +6,7 @@ namespace _Members.LYG.Scripts.CameraScripts
 {
         public class PlayerCamZoom : MonoBehaviour
         {
+                private const float SizeThreshold = 0.02f;
                 [SerializeField] private Transform player;
                 [SerializeField] private Transform boss;
 
@@ -14,12 +15,10 @@ namespace _Members.LYG.Scripts.CameraScripts
                 [SerializeField] private float minSize = 5f;
                 [SerializeField] private float maxSize = 9f;
                 [SerializeField] private float zoomDuration = 0.25f;
-
-                private const float SizeThreshold = 0.02f;
+                private float _lastTargetSize;
 
                 private CinemachineCamera _zoomCamera;
                 private Tweener _zoomTween;
-                private float _lastTargetSize;
 
                 private void Awake()
                 {
@@ -31,14 +30,14 @@ namespace _Members.LYG.Scripts.CameraScripts
                         if (!player || !boss)
                                 return;
 
-                        float distance = Vector2.Distance(player.position, boss.position);
-                        float distanceRatio = Mathf.InverseLerp(nearDistance, farDistance, distance);
-                        float targetSize = Mathf.Lerp(minSize, maxSize, distanceRatio);
+                        var distance = Vector2.Distance(player.position, boss.position);
+                        var distanceRatio = Mathf.InverseLerp(nearDistance, farDistance, distance);
+                        var targetSize = Mathf.Lerp(minSize, maxSize, distanceRatio);
 
                         if (_zoomTween == null || !_zoomTween.IsActive())
                         {
                                 _zoomTween = DOTween.To(
-                                                () => _zoomCamera.Lens.OrthographicSize, 
+                                                () => _zoomCamera.Lens.OrthographicSize,
                                                 size => _zoomCamera.Lens.OrthographicSize = size,
                                                 targetSize,
                                                 zoomDuration)
@@ -51,7 +50,7 @@ namespace _Members.LYG.Scripts.CameraScripts
                                 if (Mathf.Abs(targetSize - _lastTargetSize) < SizeThreshold)
                                         return;
 
-                                _zoomTween.ChangeEndValue(targetSize, snapStartValue: true);
+                                _zoomTween.ChangeEndValue(targetSize, true);
                         }
 
                         _zoomTween.Play();
@@ -59,14 +58,14 @@ namespace _Members.LYG.Scripts.CameraScripts
                         _lastTargetSize = targetSize;
                 }
 
-                public void SetBoss(Transform newBoss)
+                private void OnDisable()
                 {
-                        boss = newBoss;
                         ClearZoomTween();
                 }
 
-                private void OnDisable()
+                public void SetBoss(Transform newBoss)
                 {
+                        boss = newBoss;
                         ClearZoomTween();
                 }
 

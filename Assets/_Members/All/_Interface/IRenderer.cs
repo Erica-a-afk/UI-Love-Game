@@ -9,6 +9,7 @@ namespace _Members.All._Interface
                 public Animator Animator { get; }
 
                 public event Action OnAnimationEndHandled;
+                public int Dir { get;  }
 
                 public void SetParam(string param, float value);
                 public void SetParam(string param, bool value);
@@ -17,5 +18,7 @@ namespace _Members.All._Interface
                 public void PlayAnimation(int animHash);
 
                 public void OnAnimationEnd();
+
+                public void SetDir(float dir);
         }
 }

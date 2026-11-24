@@ -1,5 +1,4 @@
 ﻿using DevLib.FsmSystem.Runtime;
-using DevLib.ServiceLocator;
 using UnityEngine;
 
 namespace _Members.LYG.Scripts.Agent.Player.FSM
@@ -12,17 +11,17 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
 
                 protected override bool OnUpdate()
                 {
-                        Vector2 inputDirection = Player.Input.MoveDir;
+                        var inputDirection = Player.Input.MoveDir;
                         if (inputDirection.sqrMagnitude < MOVE_THRESHOLD)
                         {
                                 Player.ChangeState(PlayerState.IDLE);
                                 return false;
                         }
-            
+
                         Player.Mover.SetDirection(inputDirection);
-                        
+
                         Vector3 mouseWorldPosition = Player.Input.GetWorldMousePosition();
-                        Vector2 direction = ((Vector2)(mouseWorldPosition - Player.transform.position)).normalized;
+                        var direction = ((Vector2)(mouseWorldPosition - Player.transform.position)).normalized;
 
                         return true;
                 }

@@ -1,6 +1,5 @@
-﻿using System.Collections;
-using _Members.All._GameModule;
-using _Members.All._Interface;
+﻿using _Members.All._Interface;
+using _Members.LYG.Scripts.Agent.Module;
 using UnityEngine;
 
 namespace _Members.LYG.Scripts.Agent.Player.EffectActions
@@ -16,11 +15,11 @@ namespace _Members.LYG.Scripts.Agent.Player.EffectActions
 
                 private float _hitMaterialTime;
                 private float _vIntensityTime;
-                
+
                 public override void Execute(IEffectModule module)
                 {
                         base.Execute(module);
-                        
+
                         HitEffect();
                 }
 
@@ -28,12 +27,12 @@ namespace _Members.LYG.Scripts.Agent.Player.EffectActions
                 {
                         if (playerEffect == null || hitMaterial == null)
                                 return;
-                        
+
                         _vIntensityTime += Time.deltaTime;
                         _hitMaterialTime -= Time.deltaTime;
                         if (_hitMaterialTime <= 0f && playerEffect.CurMaterial == hitMaterial)
                                 playerEffect.CurMaterial = playerEffect.OriginMaterial;
-                                
+
                         playerEffect.chromaticAberration.intensity.value = vIntensityCurve.Evaluate(_vIntensityTime);
                 }
 
@@ -43,11 +42,10 @@ namespace _Members.LYG.Scripts.Agent.Player.EffectActions
                         _hitMaterialTime = invincibleTimeWhenTakeDamage;
                         playerEffect.CurMaterial = hitMaterial;
                         playerEffect.CameraMove.Invoke("GenerateImpulse", 0f);
-                        int dir = (playerEffect.Attacker.transform.position - playerEffect.transform.position).x >= 0.0001f ? 1 : -1;
+                        var dir = (playerEffect.Attacker.transform.position - playerEffect.transform.position).x >= 0.0001f ? 1 : -1;
                         playerEffect.Renderer.SetParam("MoveX", dir);
                         playerEffect.Owner.GetModule<IMover>().AddForce(Vector2.right * dir, kbForce, cantMoveTimeAfterTakeDamage);
                         _vIntensityTime = 0f;
                 }
-
         }
 }

@@ -1,5 +1,4 @@
-﻿using System;
-using DevLib.FsmSystem.Runtime;
+﻿using DevLib.FsmSystem.Runtime;
 using UnityEngine;
 
 namespace _Members.LYG.Scripts.Agent.Player.FSM
@@ -7,7 +6,7 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
         public class PlayerQSkillState : AbstractPlayerState
         {
                 private bool _isEnd;
-                
+
                 public PlayerQSkillState(GameObject owner, StateSO stateData) : base(owner, stateData)
                 {
                 }
@@ -27,12 +26,13 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                                 Player.ChangeState(PlayerState.MOVE);
                                 return false;
                         }
-                        else if (_isEnd && Player.Input.MoveDir.x < MOVE_THRESHOLD)
+
+                        if (_isEnd && Player.Input.MoveDir.x < MOVE_THRESHOLD)
                         {
                                 Player.ChangeState(PlayerState.IDLE);
                                 return false;
                         }
-                        
+
                         return true;
                 }
 

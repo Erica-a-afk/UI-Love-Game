@@ -3,12 +3,12 @@ using UnityEngine;
 
 namespace _Members.LYG.Scripts.Agent.Player.FSM
 {
-        public class PlayerJumpState: ActionablePlayerState
+        public class PlayerJumpState : ActionablePlayerState
         {
-                private bool _isJumped;
                 private bool _canEndJump;
                 private bool _endJump;
-                
+                private bool _isJumped;
+
                 public PlayerJumpState(GameObject owner, StateSO stateData) : base(owner, stateData)
                 {
                 }
@@ -28,22 +28,23 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                                 _canEndJump = true;
                         if (_canEndJump)
                                 _endJump = !_isJumped;
-                        Vector2 inputDirection = Player.Input.MoveDir;
+                        var inputDirection = Player.Input.MoveDir;
                         if (_endJump && inputDirection.sqrMagnitude < MOVE_THRESHOLD)
                         {
                                 Player.ChangeState(PlayerState.IDLE);
                                 return false;
-                        }                
+                        }
+
                         if (_endJump && inputDirection.sqrMagnitude > MOVE_THRESHOLD)
                         {
                                 Player.ChangeState(PlayerState.MOVE);
                                 return false;
                         }
-            
+
                         Player.Mover.SetDirection(inputDirection);
-                        
+
                         Vector3 mouseWorldPosition = Player.Input.GetWorldMousePosition();
-                        Vector2 direction = ((Vector2)(mouseWorldPosition - Player.transform.position)).normalized;
+                        var direction = ((Vector2)(mouseWorldPosition - Player.transform.position)).normalized;
 
                         return true;
                 }

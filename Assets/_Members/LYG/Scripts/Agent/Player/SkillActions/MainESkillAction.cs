@@ -1,0 +1,38 @@
+﻿using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace _Members.LYG.Scripts.Agent.Player.SkillActions
+{
+        [CreateAssetMenu(fileName = "Main E", menuName = "Eric/Skill/Main E", order = 6)]
+        public class MainESkillAction : SkillActionSO
+        {
+                [SerializeField] private GameObject _bulletPrefab;
+
+                public override bool CanExecute()
+                {
+                        return _bulletPrefab != null;
+                }
+
+                public override void Execute(GameObject owner)
+                {
+                        Debug.Log("Main E skill used");
+                        
+                        Vector2 mousePos = Mouse.current.position.ReadValue();
+                        Vector2 worldPos = Camera.main.ScreenToWorldPoint(mousePos);
+
+                        Vector2 dir = worldPos - (Vector2)owner.transform.position;
+
+                        float degree = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+                        Quaternion rotation = Quaternion.Euler(0f, 0f, degree);
+
+                        Instantiate(_bulletPrefab, owner.transform.position, rotation);
+
+                        Debug.Log("Main E skill used safely");
+                }
+
+                public override void StopImmediately()
+                {
+                        IsUsing = false;
+                }
+        }
+}
