@@ -3,7 +3,7 @@
     public enum ActionType
     {
         Default,
-        
+        Death,
         //Glitch Boss
         Glitch_Ground_Wave_Skill,
         

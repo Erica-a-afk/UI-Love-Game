@@ -12,12 +12,11 @@ namespace _Members.LYW._01.Scripts.AgentParts
         AfterImage
     }
     
-    [RequireComponent(typeof(SpriteRenderer))]
     [RequireComponent(typeof(Animator))]
     public class AgentRenderer : MonoModule
     {
         private SpriteRenderer sr;
-        private Animator anim;
+        public Animator anim { get; private set; }
         
         public event Action OnAnimationEnd;
         
@@ -36,7 +35,14 @@ namespace _Members.LYW._01.Scripts.AgentParts
 
         private void Start()
         {
-            if (sr == null) Debug.LogError(this.GetType().Name + " 의 SpriteRenderer가 null 입니다.");
+            if (sr == null)
+            {
+                sr = transform.Find("Right").GetComponentInChildren<SpriteRenderer>();
+                if (sr == null)
+                {
+                    Debug.LogError(this.GetType().Name + " 의 SpriteRenderer가 null 입니다.");
+                }
+            }
             if (anim == null) Debug.LogError(this.GetType().Name + " 의 Animator가 null 입니다.");
 
             OnAnimationEnd += StopAllSpriteEffect;
@@ -51,6 +57,11 @@ namespace _Members.LYW._01.Scripts.AgentParts
             }
         }
 
+        public void SetSpriteRenderer(SpriteRenderer Sr)
+        {
+            this.sr = Sr;
+        }
+        
         private void AfterImage()
         {
             var obj = new GameObject("AfterImage");
@@ -95,6 +106,11 @@ namespace _Members.LYW._01.Scripts.AgentParts
         private void OnDamageCastTrigger(ActionType actionT)
         {
             OnDamageCast?.Invoke(actionT);
+        }
+
+        private void OnDeathTrigger(ActionType actionT)
+        {
+            Destroy(Owner.gameObject);
         }
         
         private void OnAnimationEndTrigger()

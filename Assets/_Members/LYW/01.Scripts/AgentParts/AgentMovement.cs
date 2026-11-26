@@ -31,7 +31,6 @@ namespace _Members.LYW._01.Scripts
         {
             dir = dir.normalized;
             rb.linearVelocityX = speed * dir.x;
-            Flip(dir);
         }
 
         public void Jump(float power)
