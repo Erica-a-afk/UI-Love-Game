@@ -165,14 +165,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccb07a0f9bee4dddb3a71fb68696bd1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.Agent.Player.PlayerAttackModule
-  attackSize: {x: 3.56, y: 0.94}
-  attackOffset: {x: 1.77, y: -0.16}
-  attackDelay: 0.38
-  attackTime: 1
-  attackCooldown: 0.81
+  attackSize: {x: 0.87, y: 1.14}
+  attackOffset: {x: 0.46, y: -0.16}
+  attackDelay: 0
+  attackTime: 0.16
+  attackCooldown: 0
+  attackNumResetTime: 1
   whatIsTarget:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 0
 --- !u!1 &685299436163713724
 GameObject:
   m_ObjectHideFlags: 0
@@ -644,15 +645,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.Agent.Player.AgentStatModule
   stats:
   - name: 0
-    value: 5
+    value: 3.5
   - name: 1
     value: 0.6
   - name: 2
-    value: 7
+    value: 5
   - name: 3
-    value: 22
+    value: 15
   - name: 4
-    value: 0.2
+    value: 1.5
   - name: 5
     value: 5
   - name: 6

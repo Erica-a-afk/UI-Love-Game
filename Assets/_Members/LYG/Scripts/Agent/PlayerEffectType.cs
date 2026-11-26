@@ -6,6 +6,7 @@
                 Walk,
                 WeaknessSlash,
                 Hit,
+                Dead,
                 SettingQ,
         }
 }

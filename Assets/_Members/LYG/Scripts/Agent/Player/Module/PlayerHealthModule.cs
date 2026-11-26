@@ -11,12 +11,14 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 [field: SerializeField] public int MaxHealth { get; private set; }
 
-
                 private bool _isInvincible;
 
                 public bool IsInvincible => _isInvincible || InvincibleTime > 0f;
 
                 public float InvincibleTime { get; set; }
+                
+                public event Action<bool> OnHealthChanged;
+                public event Action OnHealthZero;
 
                 public int Health
                 {
@@ -27,19 +29,22 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                                 _health = Mathf.Clamp(value, 0, MaxHealth);
                                 float after = _health;
 
-                                if (Mathf.Approximately(before, after))
+                                if (!Mathf.Approximately(before, after))
                                         OnHealthChanged?.Invoke(before - after > 0);
+                                
+                                if(_health == 0)
+                                        OnHealthZero?.Invoke();
+                                        
                         }
                 }
 
-                public float NormalizedHealth => Mathf.Clamp01((float)Health / MaxHealth);
+                public float NormalizedHealth => Mathf.Clamp01((float)Health / (float)MaxHealth);
 
                 private void Update()
                 {
                         InvincibleTime = Mathf.Max(InvincibleTime - Time.deltaTime, 0f);
                 }
 
-                public event Action<bool> OnHealthChanged;
 
                 public override void Initialize(ModuleOwner owner)
                 {

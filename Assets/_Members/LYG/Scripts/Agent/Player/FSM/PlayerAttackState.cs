@@ -20,13 +20,13 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                 {
                         base.OnUpdate();
 
-                        if ((isAnimationEnd || Player.Attack.IsEnd) && Player.Input.MoveDir.x >= MOVE_THRESHOLD)
+                        if ((isAnimationEnd) && Player.Input.MoveDir.x >= MOVE_THRESHOLD)
                         {
                                 Player.ChangeState(PlayerState.MOVE);
                                 return false;
                         }
 
-                        if ((isAnimationEnd || Player.Attack.IsEnd) && Player.Input.MoveDir.x < MOVE_THRESHOLD)
+                        if ((isAnimationEnd) && Player.Input.MoveDir.x < MOVE_THRESHOLD)
                         {
                                 Player.ChangeState(PlayerState.IDLE);
                                 return false;

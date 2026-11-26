@@ -14,10 +14,12 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 [SerializeField] private float attackDelay;
                 [SerializeField] private float attackTime;
                 [SerializeField] private float attackCooldown;
+                [SerializeField] private float attackNumResetTime;
                 [SerializeField] private LayerMask whatIsTarget;
                 private bool _canAttack;
                 private Coroutine _co;
                 private float _cooldown;
+                private float _attackNumResetTime;
 
                 private int _curAttackNum;
 
@@ -30,20 +32,19 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 private void Update()
                 {
                         _cooldown = Mathf.Max(_cooldown - Time.deltaTime, 0f);
-
+                        _attackNumResetTime = Mathf.Max(_attackNumResetTime - Time.deltaTime, 0f);
+                        if (_attackNumResetTime <= 0f)
+                        {
+                                _curAttackNum = 0;
+                        }
                         if (_canAttack)
                         {
-                                var targets = Physics2D.OverlapBoxAll((Vector2)transform.position +
-                                                                      new Vector2(attackOffset.x * (Renderer?.Dir ?? 1), attackOffset.y),
-                                        attackSize, whatIsTarget);
+                                var targets = Physics2D.OverlapBoxAll((Vector2)transform.position + new Vector2(attackOffset.x * (Renderer?.Dir ?? 1), attackOffset.y), attackSize, 0, whatIsTarget);
                                 if (targets != null)
                                 {
                                         foreach (var target in targets)
                                                 if (target.TryGetComponent(out IDamageable damage))
-                                                        damage.ApplyDamage(new DamageData(
-                                                                Owner.gameObject,
-                                                                10));
-
+                                                        damage.ApplyDamage(new DamageData(Owner.gameObject, 10));
                                         _canAttack = false;
                                 }
                         }
@@ -78,12 +79,13 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 private IEnumerator AttackCoroutine()
                 {
-                        Renderer.SetParam("AttackNum", _curAttackNum);
+                        Renderer.SetParam("AttackNum", _curAttackNum + 1);
+                        _attackNumResetTime = attackNumResetTime;
                         _isAttack = true;
                         yield return new WaitForSeconds(attackDelay);
                         _canAttack = true;
                         yield return new WaitForSeconds(attackTime);
-                        _curAttackNum = (_curAttackNum + 1) % 3;
+                        _curAttackNum = ((_curAttackNum + 1) % 3);
                         _canAttack = false;
                         _cooldown = attackCooldown;
                         _isAttack = false;

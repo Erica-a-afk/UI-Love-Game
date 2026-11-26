@@ -101,10 +101,16 @@ namespace _Members.LYG.Scripts.Agent.Player
                         Input.StartOnQSkillHandled -= Skill.UseQSkill;
                         Input.StartOnESkillHandled -= Skill.UseESkill;
                         Input.OnRotateHandled -= Skill.ChangeSkill;
+                        Health.OnHealthZero -= Dead;
 
                         Input.StartOnQSkillHandled += Skill.UseQSkill;
                         Input.StartOnESkillHandled += Skill.UseESkill;
                         Input.OnRotateHandled += Skill.ChangeSkill;
+                        Health.OnHealthZero += Dead;
+                }
+
+                private void Dead()
+                {
                 }
 
                 public void ChangeState(PlayerState newState)

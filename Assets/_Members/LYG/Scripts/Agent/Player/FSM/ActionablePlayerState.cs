@@ -43,6 +43,7 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
 
                 public void HandleDash()
                 {
+                        if (!Player.Dash.CanDash)return;
                         Player.ChangeState(PlayerState.DASH);
                 }
 

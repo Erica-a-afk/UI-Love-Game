@@ -60,6 +60,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 {
                         Renderer.SetParam("MoveY", Rigidbody.linearVelocityY);
                         _kbTime = Mathf.Min(_kbTime + Time.deltaTime, kbDuration);
+                        _dashCooldown = Mathf.Max(_dashCooldown - Time.deltaTime, 0f);
 
                         SetDashSpeed();
                         SetGravity();
@@ -191,6 +192,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                         Rigidbody.gravityScale = 0f;
 
                         _dashDir = dashDir;
+                        _dashDir.x = dashDir.x > 0.0001f ? 1 : -1;
 
                         _dashCooldown = DashCooldown;
                         _dashDuration = DashDuration;
