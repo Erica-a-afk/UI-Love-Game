@@ -107,6 +107,11 @@ namespace _Members.LYW._01.Scripts.AgentParts
         {
             OnDamageCast?.Invoke(actionT);
         }
+
+        private void OnDeathTrigger(ActionType actionT)
+        {
+            Destroy(Owner.gameObject);
+        }
         
         private void OnAnimationEndTrigger()
         {

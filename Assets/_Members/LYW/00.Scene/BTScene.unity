@@ -416,17 +416,33 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 499649521860845295, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+      propertyPath: attackTime
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 499649521860845295, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+      propertyPath: attackDelay
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 499649521860845295, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+      propertyPath: attackCooldown
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1208906979969354608, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+      propertyPath: <CheckSize>k__BackingField.y
+      value: 0.56
+      objectReference: {fileID: 0}
     - target: {fileID: 3176142078529377364, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.105
       objectReference: {fileID: 0}
     - target: {fileID: 4997067125381614720, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.84
+      value: 0.016
       objectReference: {fileID: 0}
     - target: {fileID: 4997067125381614720, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.95
+      value: -2.963
       objectReference: {fileID: 0}
     - target: {fileID: 4997067125381614720, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -480,6 +496,10 @@ PrefabInstance:
       propertyPath: globalVolume
       value: 
       objectReference: {fileID: 1646767889}
+    - target: {fileID: 7948787602650834906, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+      propertyPath: stats.Array.data[5].value
+      value: 100
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -537,25 +557,33 @@ PrefabInstance:
       propertyPath: m_Name
       value: TrojanHorseBoss
       objectReference: {fileID: 0}
+    - target: {fileID: 3610505104719225891, guid: 0b7d5d9cf1051ee448f6f391c5c941fa, type: 3}
+      propertyPath: deathHash
+      value: 
+      objectReference: {fileID: 11400000, guid: d2928ca8d7ae99e4999cd36b88eb3544, type: 2}
+    - target: {fileID: 3614334959690407476, guid: 0b7d5d9cf1051ee448f6f391c5c941fa, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3937430582133917620, guid: 0b7d5d9cf1051ee448f6f391c5c941fa, type: 3}
       propertyPath: m_LocalScale.x
-      value: 2.17
+      value: 1.25
       objectReference: {fileID: 0}
     - target: {fileID: 3937430582133917620, guid: 0b7d5d9cf1051ee448f6f391c5c941fa, type: 3}
       propertyPath: m_LocalScale.y
-      value: 2.17
+      value: 1.25
       objectReference: {fileID: 0}
     - target: {fileID: 3937430582133917620, guid: 0b7d5d9cf1051ee448f6f391c5c941fa, type: 3}
       propertyPath: m_LocalScale.z
-      value: 2.17
+      value: 1.25
       objectReference: {fileID: 0}
     - target: {fileID: 3937430582133917620, guid: 0b7d5d9cf1051ee448f6f391c5c941fa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -12.69
+      value: -0.7
       objectReference: {fileID: 0}
     - target: {fileID: 3937430582133917620, guid: 0b7d5d9cf1051ee448f6f391c5c941fa, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.81
+      value: -3.809
       objectReference: {fileID: 0}
     - target: {fileID: 3937430582133917620, guid: 0b7d5d9cf1051ee448f6f391c5c941fa, type: 3}
       propertyPath: m_LocalPosition.z
@@ -591,6 +619,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4346140801262582592, guid: 0b7d5d9cf1051ee448f6f391c5c941fa, type: 3}
       propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8466164775128265282, guid: 0b7d5d9cf1051ee448f6f391c5c941fa, type: 3}
+      propertyPath: m_BodyType
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8528091673654787459, guid: 0b7d5d9cf1051ee448f6f391c5c941fa, type: 3}

@@ -777,6 +777,7 @@ GameObject:
   - component: {fileID: 8998461684092300152}
   - component: {fileID: 4859554693745608031}
   - component: {fileID: 5510285753812338286}
+  - component: {fileID: 1974093681536374468}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -853,3 +854,22 @@ MonoBehaviour:
   ar: {fileID: 4859554693745608031}
   right: {fileID: 6379654710322544549}
   left: {fileID: 401180035184547967}
+--- !u!114 &1974093681536374468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6909234545126514901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd850d4c041a45f428b76913c7eba2ab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.LYW.TrojanMotionPolish.TrojanSwordHitbox
+  damage: 10
+  bladeWidth: 0.08
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  hilt: {x: 0, y: 0}
+  tip: {x: 0, y: 0}
