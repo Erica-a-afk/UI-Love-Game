@@ -172,7 +172,7 @@ MonoBehaviour:
   attackCooldown: 0.81
   whatIsTarget:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 128
 --- !u!1 &685299436163713724
 GameObject:
   m_ObjectHideFlags: 0
@@ -593,9 +593,9 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  <DashSpeed>k__BackingField: 31.2
+  <DashSpeed>k__BackingField: 26
   <DashCooldown>k__BackingField: 0.2
-  <DashDuration>k__BackingField: 0.22
+  <DashDuration>k__BackingField: 0.43
   <JumpStrength>k__BackingField: 7
   <MaxJumpCount>k__BackingField: 1
 --- !u!1 &4494746500387265578
@@ -650,7 +650,7 @@ MonoBehaviour:
   - name: 2
     value: 7
   - name: 3
-    value: 31.2
+    value: 22
   - name: 4
     value: 0.2
   - name: 5
@@ -750,10 +750,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebac70c83c8d4f2abd49afbf4bb916ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.Agent.Player.PlayerEffectModule
-  <EffectActions>k__BackingField:
-  - {fileID: 11400000, guid: a7f80cef7b6b5884db69b8a1ed12c9f4, type: 2}
-  - {fileID: 11400000, guid: 6641b19238e4f984998f083e7a8fb190, type: 2}
+  <EffectStructs>k__BackingField:
+  - efEnum: 1
+    action: {fileID: 11400000, guid: e923f7f44d919e142b871cb271e83cc0, type: 2}
+  - efEnum: 2
+    action: {fileID: 11400000, guid: 6641b19238e4f984998f083e7a8fb190, type: 2}
+  - efEnum: 3
+    action: {fileID: 11400000, guid: a7f80cef7b6b5884db69b8a1ed12c9f4, type: 2}
+  - efEnum: 4
+    action: {fileID: 0}
+  - efEnum: 0
+    action: {fileID: 0}
   globalVolume: {fileID: 0}
+  playerCamZoom: {fileID: 0}
   chromaticAberration: {fileID: 0}
 --- !u!114 &8084395167726921068
 MonoBehaviour:

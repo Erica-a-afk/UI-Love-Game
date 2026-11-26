@@ -28,8 +28,8 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
-      time: 0.14511108
-      value: 0.9920616
+      time: 0.15097046
+      value: 0.59500885
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -49,3 +49,36 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   hitMaterial: {fileID: 2100000, guid: a950987f368893d40a0537a87bd7a52e, type: 2}
+  hitStopCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0.0032997131
+      value: 1.014286
+      inSlope: -2.678157
+      outSlope: -2.678157
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.0410578
+    - serializedVersion: 3
+      time: 0.16912404
+      value: 0.2934544
+      inSlope: 0.060221113
+      outSlope: 0.060221113
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.41918945
+      value: 1.0249786
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

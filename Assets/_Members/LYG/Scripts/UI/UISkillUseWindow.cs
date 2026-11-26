@@ -1,8 +1,10 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
-using DG.Tweening;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace _Members.LYG.Scripts.UI
 {
@@ -14,90 +16,92 @@ namespace _Members.LYG.Scripts.UI
                         public GameObject targetObject;
                         public Transform startPos;
                         public float durationToEndPos;
-                        public Ease easingTypeToEndPos;
+                        public AnimationCurve toEndCurve;
                         public Transform endPos;
                         public float durationToStartPos;
-                        public Ease easingTypeToStartPos;
+                        public AnimationCurve toStartCurve;
                 }
 
+                [SerializeField] private Image _uiImage;
+                [SerializeField] private TextMeshProUGUI _skillText;
                 [SerializeField] private List<WindowMoveStruct> _windows = new();
 
-                [Header("등장 후 느린 이동")]
-                [Tooltip("전체 이동 거리 중 천천히 이동할 마지막 구간의 비율")]
-                [SerializeField, Range(0.01f, 0.2f)]
-                private float _slowMoveRatio = 0.04f;
-
-                [SerializeField, Min(0.01f)]
-                private float _slowMoveDuration = 0.65f;
-
-                private Sequence _sequence;
+                private readonly List<Coroutine> _runningCoroutines = new();
 
                 private void Update()
                 {
-                        if (Keyboard.current != null &&
-                            Keyboard.current.upArrowKey.wasPressedThisFrame)
+                        if (Keyboard.current != null && Keyboard.current.upArrowKey.wasPressedThisFrame)
                         {
-                                Use();
+                                Use(null, "LeeMilk");
                         }
                 }
 
-                public void Use()
+                public void Use(Image uiImage, string text)
                 {
                         StopAnimation();
 
-                        _sequence = DOTween.Sequence();
+                        if (!isActiveAndEnabled || _windows == null)
+                                return;
 
-                        foreach (var w in _windows)
+                        if (uiImage != null)
+                                _uiImage = uiImage;
+
+                        _skillText.text = text;
+
+                        foreach (var window in _windows)
                         {
-                                if (w.targetObject == null ||
-                                    w.startPos == null ||
-                                    w.endPos == null)
-                                {
-                                        Debug.LogWarning(
-                                                "스킬 창의 Target, Start Pos, End Pos를 확인하세요.",
-                                                this);
-                                        continue;
-                                }
-
-                                Transform target = w.targetObject.transform;
-
-                                float startX = w.startPos.position.x;
-                                float endX = w.endPos.position.x;
-
-                                // 마지막 일부 거리만 느리게 이동하도록 나눈다.
-                                float slowStartX = Mathf.Lerp(
-                                        startX,
-                                        endX,
-                                        1f - _slowMoveRatio);
-
-                                Vector3 position = target.position;
-                                position.x = startX;
-                                target.position = position;
-
-                                Sequence windowSequence = DOTween.Sequence();
-
-                                // 1. 빠르게 들어오면서 감속
-                                windowSequence.Append(
-                                        target.DOMoveX(
-                                                        slowStartX,
-                                                        Mathf.Max(0f, w.durationToEndPos))
-                                                .SetEase(w.easingTypeToEndPos));
-
-                                // 2. 거의 멈춘 것처럼 조금씩 이동
-                                windowSequence.Append(
-                                        target.DOMoveX(endX, _slowMoveDuration)
-                                                .SetEase(Ease.Linear));
-
-                                // 3. 다시 가속해서 화면 밖으로 퇴장
-                                windowSequence.Append(
-                                        target.DOMoveX(
-                                                        startX,
-                                                        Mathf.Max(0f, w.durationToStartPos))
-                                                .SetEase(w.easingTypeToStartPos));
-
-                                // 모든 창이 동시에 애니메이션을 시작한다.
-                                _sequence.Insert(0f, windowSequence);
+                                _runningCoroutines.Add(StartCoroutine(PlayWindow(window)));
                         }
+                }
+
+                private IEnumerator PlayWindow(WindowMoveStruct window)
+                {
+                        Transform target = window.targetObject.transform;
+
+                        float startX = window.startPos.position.x;
+                        float endX = window.endPos.position.x;
+
+                        SetPositionX(target, startX);
+
+                        yield return MoveX(target, startX, endX, window.durationToEndPos, window.toEndCurve);
+
+                        if (target == null)
+                                yield break;
+
+                        yield return MoveX(target, endX, startX, window.durationToStartPos, window.toStartCurve);
+                }
+
+                private IEnumerator MoveX(Transform target, float fromX, float toX, float duration, AnimationCurve curve)
+                {
+                        float elapsed = 0f;
+                        duration = Mathf.Max(0.01f, duration);
+
+                        while (elapsed < duration)
+                        {
+                                if (target == null)
+                                        yield break;
+
+                                float normalizedTime = elapsed / duration;
+                                float progress = curve.Evaluate(normalizedTime);
+
+                                float positionX = Mathf.LerpUnclamped(fromX, toX, progress);
+
+                                SetPositionX(target, positionX);
+
+                                yield return null;
+
+                                elapsed += Time.deltaTime;
+                        }
+
+                        if (target != null)
+                                SetPositionX(target, toX);
+                }
+
+                private static void SetPositionX(Transform target, float positionX)
+                {
+                        Vector3 position = target.position;
+                        position.x = positionX;
+                        target.position = position;
                 }
 
                 private void OnDisable()
@@ -107,8 +111,13 @@ namespace _Members.LYG.Scripts.UI
 
                 private void StopAnimation()
                 {
-                        _sequence?.Kill();
-                        _sequence = null;
+                        foreach (var coroutine in _runningCoroutines)
+                        {
+                                if (coroutine != null)
+                                        StopCoroutine(coroutine);
+                        }
+
+                        _runningCoroutines.Clear();
                 }
         }
 }

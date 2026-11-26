@@ -1,5 +1,6 @@
 ﻿using _Members.All._Interface;
 using _Members.LYG.Scripts.Agent.Module;
+using CsvHelper.Configuration.Attributes;
 using UnityEngine;
 
 namespace _Members.LYG.Scripts.Agent.Player.EffectActions
@@ -12,9 +13,13 @@ namespace _Members.LYG.Scripts.Agent.Player.EffectActions
                 [SerializeField] private float cantMoveTimeAfterTakeDamage;
                 [SerializeField] private AnimationCurve vIntensityCurve;
                 [SerializeField] private Material hitMaterial;
+                [SerializeField] private AnimationCurve hitStopCurve;
 
                 private float _hitMaterialTime;
                 private float _vIntensityTime;
+                private float _hitStopTime;
+
+                private float _hitTimeScale;
 
                 public override void Execute(IEffectModule module)
                 {
@@ -30,6 +35,9 @@ namespace _Members.LYG.Scripts.Agent.Player.EffectActions
 
                         _vIntensityTime += Time.deltaTime;
                         _hitMaterialTime -= Time.deltaTime;
+                        _hitStopTime += Time.unscaledDeltaTime;
+                        _hitTimeScale = Mathf.Clamp(hitStopCurve.Evaluate(_hitStopTime), 0.001f, 1f);
+                        Time.timeScale = _hitTimeScale;
                         if (_hitMaterialTime <= 0f && playerEffect.CurMaterial == hitMaterial)
                                 playerEffect.CurMaterial = playerEffect.OriginMaterial;
 
@@ -46,6 +54,7 @@ namespace _Members.LYG.Scripts.Agent.Player.EffectActions
                         playerEffect.Renderer.SetParam("MoveX", dir);
                         playerEffect.Owner.GetModule<IMover>().AddForce(Vector2.right * dir, kbForce, cantMoveTimeAfterTakeDamage);
                         _vIntensityTime = 0f;
+                        _hitStopTime = 0f;
                 }
         }
 }
