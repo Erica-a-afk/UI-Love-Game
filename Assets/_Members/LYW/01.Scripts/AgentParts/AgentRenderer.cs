@@ -25,6 +25,7 @@ namespace _Members.LYW._01.Scripts.AgentParts
         public event Action<ActionType> OnActionUse;
 
         public bool afterImage;
+        public bool IActionableBoss;
         public float lastAfterImageTime;
 
         private void Awake()
@@ -45,7 +46,7 @@ namespace _Members.LYW._01.Scripts.AgentParts
             }
             if (anim == null) Debug.LogError(this.GetType().Name + " 의 Animator가 null 입니다.");
 
-            OnAnimationEnd += StopAllSpriteEffect;
+            if (IActionableBoss) OnAnimationEnd += StopAllSpriteEffect;
         }
 
         private void Update()
@@ -97,7 +98,7 @@ namespace _Members.LYW._01.Scripts.AgentParts
         {
             anim.Play(hash);
         }
-
+        
         private void OnActionUseTrigger(ActionType actionT)
         {
             OnActionUse?.Invoke(actionT);

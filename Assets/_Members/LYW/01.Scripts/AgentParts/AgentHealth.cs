@@ -3,6 +3,7 @@ using _Members.All._GameModule;
 using _Members.All._Interface;
 using _Members.LYW._01.Scripts.AgentParts;
 using _Members.LYW._01.Scripts.Utility;
+using _Members.LYW.TrojanMotionPolish;
 using DevLib.HashDataSystem;
 using DevLib.ModuleSystem;
 using Unity.Behavior;
@@ -13,11 +14,13 @@ namespace _Members.LYW._01.Scripts
     [RequireComponent(typeof(Collider2D))]
     public class AgentHealth : MonoModule, IDamageable
     {
-        public ComparableNotifyBeforeAfterValue<int> health { get; private set; } = new(100);
+        [SerializeField] public int MaxHealth;
+        public ComparableNotifyBeforeAfterValue<int> health { get; private set; }
         [SerializeField] private HashDataSO deathHash;
 
         void Awake()
         {
+            health = new ComparableNotifyBeforeAfterValue<int>(MaxHealth);
             health.OnValueDeZero += Death;
         }
         
@@ -34,6 +37,7 @@ namespace _Members.LYW._01.Scripts
         public void Death(int before, int value)
         {
             Owner.GetModule<AgentBehavior>().gameObject.transform.GetComponent<BehaviorGraphAgent>().enabled = false;
+            Owner.GetComponent<TrojanBossMotionPolish>().enabled = false;
             Owner.GetModule<AgentRenderer>().PlayAnimation(deathHash.HashValue);
             health.OnValueDeZero -= Death;
         }

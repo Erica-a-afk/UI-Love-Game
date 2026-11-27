@@ -8,5 +8,6 @@ public enum BossState
 	Chase,
 	MeleeAttack,
 	RangedAttack,
-	Death
+	Death,
+	PhaseChange
 }
