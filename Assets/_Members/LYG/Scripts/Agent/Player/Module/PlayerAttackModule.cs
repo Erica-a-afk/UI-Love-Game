@@ -44,7 +44,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                                 {
                                         foreach (var target in targets)
                                                 if (target.TryGetComponent(out IDamageable damage))
-                                                        damage.ApplyDamage(new DamageData(Owner.gameObject, 10));
+                                                        damage.ApplyDamage(new DamageData(Owner.gameObject, Mathf.RoundToInt(PlayerStatManager.GetStat(StatType.Damage))));
                                         _canAttack = false;
                                 }
                         }

@@ -611,7 +611,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3610505104719225891, guid: 0b7d5d9cf1051ee448f6f391c5c941fa, type: 3}
       propertyPath: MaxHealth
-      value: 100
+      value: 600
       objectReference: {fileID: 0}
     - target: {fileID: 3610505104719225891, guid: 0b7d5d9cf1051ee448f6f391c5c941fa, type: 3}
       propertyPath: deathHash
@@ -983,6 +983,10 @@ PrefabInstance:
       propertyPath: attackCooldown
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 499649521860845295, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+      propertyPath: whatIsTarget.m_Bits
+      value: 128
+      objectReference: {fileID: 0}
     - target: {fileID: 1208906979969354608, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
       propertyPath: <CheckSize>k__BackingField.y
       value: 0.56
@@ -1067,6 +1071,10 @@ PrefabInstance:
       propertyPath: <EffectStructs>k__BackingField.Array.data[2].action
       value: 
       objectReference: {fileID: 11400000, guid: a7f80cef7b6b5884db69b8a1ed12c9f4, type: 2}
+    - target: {fileID: 7948787602650834906, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+      propertyPath: stats.Array.data[3].value
+      value: 7.7
+      objectReference: {fileID: 0}
     - target: {fileID: 7948787602650834906, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
       propertyPath: stats.Array.data[5].value
       value: 100
