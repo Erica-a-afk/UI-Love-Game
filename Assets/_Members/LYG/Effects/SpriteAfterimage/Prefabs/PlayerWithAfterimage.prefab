@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &7663571563845311456
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 7024548337626617, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+      propertyPath: m_Name
+      value: PlayerWithAfterimage
+      objectReference: {fileID: 0}
+    - target: {fileID: 4997067125381614720, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4997067125381614720, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4997067125381614720, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4997067125381614720, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4997067125381614720, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4997067125381614720, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4997067125381614720, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4997067125381614720, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4997067125381614720, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4997067125381614720, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1073129322470356188, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4431901459099619589}
+  m_SourcePrefab: {fileID: 100100000, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+--- !u!50 &145288031576998141 stripped
+Rigidbody2D:
+  m_CorrespondingSourceObject: {fileID: 7520539730397338397, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+  m_PrefabInstance: {fileID: 7663571563845311456}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7259517642102173500 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1073129322470356188, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+  m_PrefabInstance: {fileID: 7663571563845311456}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4431901459099619589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7259517642102173500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb112bd83b929964298226bec6e7e25d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Effects.SpriteVertexAfterimage
+  trailMaterial: {fileID: 2100000, guid: 3beb1dc55e0a32a4593ea02e2c578ebc, type: 2}
+  trailColor: {r: 0.05, g: 0.85, b: 1, a: 0.65}
+  fadePower: 0.8
+  bandPixels: 2
+  raggedness: 0.45
+  samples: 32
+  velocitySource: {fileID: 145288031576998141}
+  useRigidbodyVelocity: 1
+  emitting: 1
+  horizontalOnly: 1
+  minimumSpeed: 0.2
+  trailDuration: 0.18
+  maximumLength: 2.2
+  response: 18
+  teleportDistance: 5
+  sortingOrderOffset: -1
+  columns: 8
+  rows: 64
+  previewInEditMode: 0
+  previewDirection: {x: 1, y: 0}
+  previewLength: 1.5
