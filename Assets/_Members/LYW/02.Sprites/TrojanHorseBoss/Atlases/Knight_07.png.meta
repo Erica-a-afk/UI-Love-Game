@@ -2947,7 +2947,9 @@ TextureImporter:
     indices: 
     edges: []
     weights: []
-    secondaryTextures: []
+    secondaryTextures:
+    - texture: {fileID: 2800000, guid: 69b03d86b6878f540a5bcd82e76b592a, type: 3}
+      name: _EmissionMask
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
