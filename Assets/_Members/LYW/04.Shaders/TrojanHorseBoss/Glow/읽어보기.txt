@@ -1,0 +1,11 @@
+기사 발광 효과
+
+밝기: KnightSprite.mat의 Glow Strength (현재 2.5)
+발광색: 같은 머티리얼의 Glow Tint. 흰색이면 원본의 금색·검 색을 유지합니다.
+번짐 세기: BTScene > Knight Glow (Bloom) > Bloom > Intensity (현재 0.5)
+번짐 범위: 같은 Bloom의 Scatter (현재 0.55)
+발광 기준: Bloom의 Threshold (현재 1.35). 일반 흰 면보다 밝은 발광 부위만 번지도록 설정했습니다.
+
+검과 금색 테두리는 각 스프라이트의 보조 텍스처 _EmissionMask로 지정되어 있습니다.
+애니메이션이 프레임을 바꾸면 해당 마스크도 함께 바뀝니다.
+실행에 별도 C# 스크립트가 필요하지 않습니다.
