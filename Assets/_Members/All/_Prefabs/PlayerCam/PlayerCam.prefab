@@ -14,7 +14,6 @@ GameObject:
   - component: {fileID: 8134071859606949729}
   - component: {fileID: 9009851836956190556}
   - component: {fileID: 906461149620721640}
-  - component: {fileID: 3561783274332556142}
   m_Layer: 0
   m_Name: PlayerCam
   m_TagString: Untagged
@@ -160,20 +159,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.CameraScripts.PlayerCamZoom
   player: {fileID: 0}
   boss: {fileID: 0}
-  nearDistance: 3
+  nearDistance: 6
   farDistance: 15
   minSize: 5
-  maxSize: 9
+  maxSize: 7
   zoomDuration: 0.25
---- !u!114 &3561783274332556142
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2737214616275368719}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1a8a05de0ac134f4f9d01bef6b9da077, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachinePixelPerfect

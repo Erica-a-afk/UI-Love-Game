@@ -7,6 +7,7 @@
                 WeaknessSlash,
                 Hit,
                 Dead,
+                Parry,
                 SettingQ,
         }
 }

@@ -22,6 +22,8 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 public CinemachineImpulseSource CameraMove { get; private set; }
                 public Material OriginMaterial { get; private set; }
                 public Material CurMaterial { get; set; }
+                
+                public bool StopScreenZoom { get; set; }
 
                 public bool IsInvincible => Health?.IsInvincible ?? false;
 
@@ -69,7 +71,15 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 private void LateUpdate()
                 {
-                        playerCamZoom?.ScreenZoom();
+                        if (!StopScreenZoom)
+                        {
+                                playerCamZoom?.ScreenZoom();
+                                Debug.Log("ScreenZoom1");
+                        }
+                        else
+                        {
+                                Debug.Log("NONE ScreenZoom");
+                        }
                 }
         }
 }

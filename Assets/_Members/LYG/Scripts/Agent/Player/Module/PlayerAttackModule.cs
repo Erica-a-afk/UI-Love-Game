@@ -85,7 +85,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                         yield return new WaitForSeconds(attackDelay);
                         _canAttack = true;
                         yield return new WaitForSeconds(attackTime);
-                        _curAttackNum = ((_curAttackNum + 1) % 3);
+                        _curAttackNum = ((_curAttackNum + 1) % 2);
                         _canAttack = false;
                         _cooldown = attackCooldown;
                         _isAttack = false;
@@ -100,7 +100,6 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                         yield return new WaitForSeconds(attackDelay);
                         _canAttack = true;
                         yield return new WaitForSeconds(attackTime);
-                        _curAttackNum = (_curAttackNum + 1) % 3;
                         _canAttack = false;
                         _cooldown = attackCooldown;
                         _isAttack = false;

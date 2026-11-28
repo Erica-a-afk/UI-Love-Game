@@ -54,7 +54,7 @@ namespace _Members.LYG.Scripts.Agent.Player
 
                 public void ApplyDamage(DamageData damageData)
                 {
-                        if (Health.IsInvincible) return;
+                        if (!Health.CanDamage()) return;
                         if (!Mathf.Approximately(PlayerStatManager.GetStat(StatType.Shield), 0f))
                         {
                                 PlayerStatManager.RemoveBuff("Main Q");

@@ -12,6 +12,7 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                 public override void Enter()
                 {
                         base.Enter();
+                        Player.Mover.SetCanMove(false);
                         Player.Attack.IsEnd = false;
                         Player.Attack.Attack();
                 }
@@ -33,6 +34,13 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                         }
 
                         return true;
+                }
+
+                public override void Exit()
+                {
+                        base.Exit();
+                        
+                        Player.Mover.SetCanMove(true);
                 }
         }
 }

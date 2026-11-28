@@ -10,6 +10,8 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
         {
                 private Vector3 _originScale;
                 private Vector3 _originOwnerScale;
+
+                public event Action<bool> ParryHandled;
                 
                 private Vector3 Scale
                 {
@@ -34,6 +36,16 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 {
                         transform.localScale = Scale;
                         Owner.transform.localScale = OwnerScale;
+                }
+
+                public void ParryHandleTrue()
+                {
+                        ParryHandled?.Invoke(true);
+                }
+
+                public void ParryHandleFalse()
+                {
+                        ParryHandled?.Invoke(false);
                 }
         }
 }

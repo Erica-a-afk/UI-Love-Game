@@ -21,6 +21,8 @@ namespace _Members.LYG.Scripts.Agent.Player.EffectActions
 
                 private float _hitTimeScale;
 
+                private bool wasStopScreenZoom;
+
                 public override void Execute(IEffectModule module)
                 {
                         base.Execute(module);
@@ -40,12 +42,21 @@ namespace _Members.LYG.Scripts.Agent.Player.EffectActions
                         Time.timeScale = _hitTimeScale;
                         if (_hitMaterialTime <= 0f && playerEffect.CurMaterial == hitMaterial)
                                 playerEffect.CurMaterial = playerEffect.OriginMaterial;
+                        
+                        if(wasStopScreenZoom && _hitStopTime >= hitStopCurve.keys[hitStopCurve.length -1].time)
+                        {
+                                wasStopScreenZoom = false;
+                                playerEffect.StopScreenZoom = false;
+                                
+                        }
 
                         playerEffect.chromaticAberration.intensity.value = vIntensityCurve.Evaluate(_vIntensityTime);
                 }
 
                 private void HitEffect()
                 {
+                        wasStopScreenZoom = true;
+                        playerEffect.StopScreenZoom = true;
                         playerEffect.Health.InvincibleTime = invincibleTimeWhenTakeDamage;
                         _hitMaterialTime = invincibleTimeWhenTakeDamage;
                         playerEffect.CurMaterial = hitMaterial;

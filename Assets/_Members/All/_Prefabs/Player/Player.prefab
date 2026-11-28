@@ -234,6 +234,7 @@ GameObject:
   - component: {fileID: 5804895356628315915}
   - component: {fileID: 7006001894957488005}
   - component: {fileID: 1247936552303328025}
+  - component: {fileID: 5441990373899451084}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -303,7 +304,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: -467307283419413426, guid: 6ad38e8ebf52a924a9386278b2e362c6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -349,6 +350,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f29a4a393c28445f82c25db320d5722d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.Agent.Player.Module.PlayerRenderer
+--- !u!114 &5441990373899451084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1073129322470356188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb112bd83b929964298226bec6e7e25d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Effects.SpriteVertexAfterimage
+  trailMaterial: {fileID: 2100000, guid: 3beb1dc55e0a32a4593ea02e2c578ebc, type: 2}
+  trailColor: {r: 0.19811308, g: 0.8252294, b: 1, a: 0.5137255}
+  fadePower: 1.39
+  bandPixels: 3
+  raggedness: 0.45
+  samples: 48
+  velocitySource: {fileID: 7520539730397338397}
+  useRigidbodyVelocity: 1
+  emitting: 1
+  horizontalOnly: 0
+  minimumSpeed: 2
+  trailDuration: 0.18
+  maximumLength: 2.2
+  response: 10
+  teleportDistance: 5
+  sortingOrderOffset: -1
+  columns: 12
+  rows: 82
+  previewInEditMode: 0
+  previewDirection: {x: 1, y: 0}
+  previewLength: 1.5
 --- !u!1 &2373625541164664645
 GameObject:
   m_ObjectHideFlags: 0
@@ -394,6 +428,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.Agent.Player.PlayerHealthModule
   _health: 0
+  _parryTime: 0
   <MaxHealth>k__BackingField: 100
 --- !u!1 &3342120307605026465
 GameObject:
@@ -758,8 +793,8 @@ MonoBehaviour:
     action: {fileID: 11400000, guid: 6641b19238e4f984998f083e7a8fb190, type: 2}
   - efEnum: 3
     action: {fileID: 11400000, guid: a7f80cef7b6b5884db69b8a1ed12c9f4, type: 2}
-  - efEnum: 4
-    action: {fileID: 0}
+  - efEnum: 5
+    action: {fileID: 11400000, guid: ac3042df3b7ac98449897d9fddce2018, type: 2}
   - efEnum: 0
     action: {fileID: 0}
   globalVolume: {fileID: 0}
@@ -817,7 +852,7 @@ MonoBehaviour:
     DissipationMode: 2
     DissipationDistance: 100
     PropagationSpeed: 343
-  DefaultVelocity: {x: -0.5, y: 0.5, z: 0}
+  DefaultVelocity: {x: -3, y: 3, z: 0}
 --- !u!1 &8132837463193789688
 GameObject:
   m_ObjectHideFlags: 0
@@ -843,7 +878,7 @@ Transform:
   m_GameObject: {fileID: 8132837463193789688}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 2.55, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
