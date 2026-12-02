@@ -1,5 +1,6 @@
-﻿using DevLib.FsmSystem.Runtime;
+using DevLib.FsmSystem.Runtime;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace _Members.LYG.Scripts.Agent.Player.FSM
 {
@@ -17,18 +18,20 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
 
                         Player.Input.StartOnQSkillHandled += HandleQSkill;
                         Player.Input.StartOnESkillHandled += HandleESkill;
-                        Player.Input.OnRotateHandled += HandleRotateSkill;
                         Player.Input.OnAttackHandled += HandleAttack;
                 }
 
                 private void HandleAttack()
                 {
-                        Player.ChangeState(PlayerState.ATTACK);
+                        if (Player.Attack.CanAttack())
+                                Player.ChangeState(PlayerState.ATTACK);
                 }
 
                 public void HandleQSkill()
                 {
-                        Player.ChangeState(PlayerState.QSKILL);
+                        var skill = Player.Skill.CurrentSkillSet?.QSkill;
+                        if (skill?.RequiresCastState == true)
+                                Player.ChangeState(PlayerState.QSKILL);
                 }
 
                 public void HandleESkill()
@@ -36,17 +39,17 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                         Player.ChangeState(PlayerState.ESKILL);
                 }
 
-                public void HandleRotateSkill()
-                {
-                        Player.Skill.ChangeSkill();
-                }
-
                 public void HandleDash()
                 {
+                        var keyboard = Keyboard.current;
+                        if (keyboard != null && (keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed))
+                        {
+                                if (Player.Dash.CanDash && Player.Dash.DashDuration > 0f)
+                                        Player.ChangeState(PlayerState.DASH);
+                                return;
+                        }
+
                         Player.ChangeState(PlayerState.PARRY);
-                        
-                        /*if (!Player.Dash.CanDash)return;
-                        Player.ChangeState(PlayerState.DASH);*/
                 }
 
                 public void HandleJump()
@@ -62,7 +65,6 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
 
                         Player.Input.StartOnQSkillHandled -= HandleQSkill;
                         Player.Input.StartOnESkillHandled -= HandleESkill;
-                        Player.Input.OnRotateHandled -= HandleRotateSkill;
                         Player.Input.OnAttackHandled -= HandleAttack;
                 }
         }

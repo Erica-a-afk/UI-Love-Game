@@ -1,6 +1,8 @@
-﻿using System;
+using System;
 using _Members.All._Interface;
 using _Members.LYG.Scripts.Agent.Module;
+using _Members.LYG.Scripts.Agent.Player.EffectActions;
+using _Members.LYG.Scripts.Agent.Player.SkillActions;
 using _Members.LYG.Scripts.CameraScripts;
 using DevLib.ModuleSystem;
 using Unity.Cinemachine;
@@ -41,6 +43,8 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                         }
                 }
                 private Camera _mainCam;
+                private AgentStatModule _stats;
+
                 public float CamSize { get; private set; }
 
                 public override void Initialize(ModuleOwner owner)
@@ -49,6 +53,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                         Renderer = owner.GetModule<IRenderer>();
                         CameraMove = GetComponent<CinemachineImpulseSource>();
                         Health = owner.GetModule<PlayerHealthModule>();
+                        _stats = owner.GetModule<AgentStatModule>();
 
                         OriginMaterial = Renderer.SRenderer.material;
                         globalVolume.profile.TryGet(out chromaticAberration);
@@ -62,24 +67,14 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 protected override void Update()
                 {
                         base.Update();
-
                         if (Renderer.SRenderer.material != CurMaterial && CurMaterial is not null)
                                 Renderer.SRenderer.material = CurMaterial;
-                        
-                        Debug.Log(transform.lossyScale.z);
                 }
 
                 private void LateUpdate()
                 {
                         if (!StopScreenZoom)
-                        {
                                 playerCamZoom?.ScreenZoom();
-                                Debug.Log("ScreenZoom1");
-                        }
-                        else
-                        {
-                                Debug.Log("NONE ScreenZoom");
-                        }
                 }
         }
 }

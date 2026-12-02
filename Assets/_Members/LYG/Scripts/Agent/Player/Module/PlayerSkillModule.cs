@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+using System;
+using System.Collections.Generic;
 using _Members.LYG.Scripts.Agent.Player.SkillData;
 using DevLib.ModuleSystem;
 using UnityEngine;
@@ -11,21 +12,39 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 private int _skillIndex;
                 public SkillSetSO CurrentSkillSet { get; private set; }
+                public event Action SkillSetChanged;
+                public event Action<int> UINumChanged;
+                public int CurrentUINum => SkillSets.IndexOf(CurrentSkillSet) + 1;
 
                 public void ResetSkill()
                 {
                         _skillIndex = 0;
-                        CurrentSkillSet = SkillSets[0];
+                        CurrentSkillSet = SkillSets.Count > 0 ? SkillSets[0] : null;
+                        SkillSetChanged?.Invoke();
+                        UINumChanged?.Invoke(1);
+                }
+
+                private void Update()
+                {
+                        foreach (var skillSet in SkillSets)
+                        {
+                                skillSet.OnUpdate();
+                        }
+                        
+                        Debug.Log($"CurrentUINum: {CurrentUINum}");
+                        Debug.Log($"SkillIndex: {_skillIndex}");
                 }
 
                 public void ChangeSkill()
                 {
-                        CurrentSkillSet.StopSkill();
+                        if (SkillSets.Count == 0)
+                                return;
 
-                        CurrentSkillSet = SkillSets[_skillIndex++];
-
-                        if (_skillIndex >= SkillSets.Count)
-                                _skillIndex = 0;
+                        CurrentSkillSet?.StopSkill();
+                        _skillIndex = (_skillIndex + 1) % SkillSets.Count;
+                        CurrentSkillSet = SkillSets[_skillIndex];
+                        SkillSetChanged?.Invoke();
+                        UINumChanged?.Invoke(CurrentUINum);
                 }
 
                 public void UseQSkill()

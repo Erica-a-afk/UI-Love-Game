@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c8b78674062451ea3d653bcd79b62cb, type: 3}
   m_Name: Scene Q
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.Agent.Player.SkillActions.SceneQSkillAction
-  <Cooldown>k__BackingField: 0
-  <Icon>k__BackingField: {fileID: 0}
-  _bulletPrefab: {fileID: 7437221354371256511, guid: 665e7471a1761f84993073cf44cc4264, type: 3}
+  <Cooldown>k__BackingField: 60
+  <Icon>k__BackingField: {fileID: 2024810095, guid: 11ac7a51840e03f4f9abbaf40c4c8fce, type: 3}
+  _wipeDuration: 0.3

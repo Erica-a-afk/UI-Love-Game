@@ -10,17 +10,18 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
 
                 public override bool CanExecute()
                 {
-                        return true;
+                        return !IsCooldown;
                 }
 
                 public override void Execute(GameObject owner)
                 {
+                        base.Execute(owner);
                         Debug.Log("Setting E skill used");
 
                         IsUsing = true;
 
                         StatData[] buffStatData = { new(StatType.AttackSpeed, 0.1f) };
-                        PlayerStatManager.AddBuff(new BuffStatData(buffName, 5, buffStatData));
+                        PlayerManager.AddBuff(new BuffStatData(buffName, 5, buffStatData));
                         Debug.Log("Setting E skill used safely");
                 }
 
@@ -28,7 +29,7 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                 {
                         IsUsing = false;
 
-                        PlayerStatManager.RemoveBuff(buffName);
+                        PlayerManager.RemoveBuff(buffName);
                 }
         }
 }

@@ -10,11 +10,12 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
 
                 public override bool CanExecute()
                 {
-                        return _bulletPrefab != null;
+                        return _bulletPrefab != null&& !IsCooldown;
                 }
 
                 public override void Execute(GameObject owner)
                 {
+                        base.Execute(owner);
                         Debug.Log("Main E skill used");
                         
                         Vector2 mousePos = Mouse.current.position.ReadValue();

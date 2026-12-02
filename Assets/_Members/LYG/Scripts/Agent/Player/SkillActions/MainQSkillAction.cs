@@ -10,17 +10,18 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
 
                 public override bool CanExecute()
                 {
-                        return true;
+                        return !IsCooldown;
                 }
 
                 public override void Execute(GameObject owner)
                 {
+                        base.Execute(owner);
                         Debug.Log("Main Q skill used");
 
                         IsUsing = true;
                         StatData[] buffStatData = { new(StatType.Shield, 1) };
 
-                        PlayerStatManager.AddBuff(new BuffStatData(buffName, 3, buffStatData));
+                        PlayerManager.AddBuff(new BuffStatData(buffName, 3, buffStatData));
                         Debug.Log("Main Q skill used safely");
                 }
 
@@ -28,7 +29,7 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                 {
                         IsUsing = false;
 
-                        PlayerStatManager.RemoveBuff(buffName);
+                        PlayerManager.RemoveBuff(buffName);
                 }
         }
 }

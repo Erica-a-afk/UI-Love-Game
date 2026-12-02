@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using _Members.All._Agent;
 using _Members.All._Interface;
@@ -20,7 +20,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 private bool _canResetJump;
                 private float _currentDashSpeed;
 
-                private float _dashCooldown;
+                public float DashCooldownRemaining { get; private set; }
                 private Vector2 _dashDir;
                 private float _dashDuration;
                 private float _gravityTime;
@@ -35,7 +35,8 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 public bool InvincibleTimeLeft { get; set; }
 
                 private IRenderer Renderer { get; set; }
-                private IEffectModule Effect { get; set; } 
+                private IEffectModule Effect { get; set; }
+                private PlayerEffectModule _playerEffects; 
 
                 [Header("Dash Settings")]
                 [Min(0)] [field: SerializeField] public float DashSpeed { get; private set; }
@@ -46,7 +47,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 public bool CanDash
                 {
-                        get => _dashCooldown <= 0f && !IsDashing && _canDash;
+                        get => DashCooldownRemaining <= 0f && !IsDashing && _canDash;
                         private set => _canDash = value;
                 }
 
@@ -60,16 +61,18 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 {
                         Renderer.SetParam("MoveY", Rigidbody.linearVelocityY);
                         _kbTime = Mathf.Min(_kbTime + Time.deltaTime, kbDuration);
-                        _dashCooldown = Mathf.Max(_dashCooldown - Time.deltaTime, 0f);
+                        DashCooldown = PlayerManager.GetStat(StatType.DashCooldown);
+                        DashCooldownRemaining = DashCooldown > 0f
+                                ? Mathf.MoveTowards(DashCooldownRemaining, 0f, Time.deltaTime / DashCooldown)
+                                : 0f;
 
                         SetDashSpeed();
                         SetGravity();
 
-                        DashCooldown = PlayerStatManager.GetStat(StatType.DashCooldown);
-                        DashSpeed = PlayerStatManager.GetStat(StatType.DashStrength);
-                        JumpStrength = PlayerStatManager.GetStat(StatType.JumpStrength);
-                        Speed = PlayerStatManager.GetStat(StatType.Speed);
-
+                        DashSpeed = PlayerManager.GetStat(StatType.DashStrength);
+                        JumpStrength = PlayerManager.GetStat(StatType.JumpStrength);
+                        Speed = PlayerManager.GetStat(StatType.Speed);
+                        
                         if (_isKb)
                         {
                                 Rigidbody.linearVelocityX = kbCurve.Evaluate(_kbTime) * _kbForce;
@@ -83,6 +86,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                         _originGravityScale = Rigidbody.gravityScale;
                         Renderer = Owner.GetModule<IRenderer>();
                         Effect = Owner.GetModule<IEffectModule>();
+                        _playerEffects = Owner.GetModule<PlayerEffectModule>();
                 }
 
                 #region Move
@@ -192,9 +196,11 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                         Rigidbody.gravityScale = 0f;
 
                         _dashDir = dashDir;
-                        _dashDir.x = dashDir.x > 0.0001f ? 1 : -1;
+                        _dashDir.x = Mathf.Abs(dashDir.x) > 0.0001f
+                                ? Mathf.Sign(dashDir.x)
+                                : (Renderer.Dir < 0 ? -1f : 1f);
 
-                        _dashCooldown = DashCooldown;
+                        DashCooldownRemaining = DashCooldown > 0f ? 1f : 0f;
                         _dashDuration = DashDuration;
                         IsDashing = true;
 
@@ -225,10 +231,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                                 Rigidbody.linearVelocityY = 0f;
                         }
-                        else
-                        {
-                                _dashCooldown = Mathf.Max(_dashCooldown - Time.deltaTime, 0f);
-                        }
+
                 }
 
                 public void SetCanDash(bool canDash)

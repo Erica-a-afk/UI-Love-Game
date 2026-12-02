@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using _Members.LYG.Scripts.Agent.Module;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -12,11 +12,12 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
 
                 public override bool CanExecute()
                 {
-                        return true;
+                        return !IsCooldown;
                 }
 
                 public override void Execute(GameObject owner)
                 {
+                        base.Execute(owner);
                         Debug.Log("Info Q skill used");
 
                         IsUsing = true;
@@ -31,7 +32,7 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                                 _ => throw new ArgumentOutOfRangeException()
                         };
 
-                        PlayerStatManager.AddBuff(new BuffStatData(buffName, 7, buffStatData));
+                        PlayerManager.AddBuff(new BuffStatData(buffName, 7, buffStatData));
                         Debug.Log("Info Q skill used safely");
                 }
 
@@ -39,7 +40,7 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                 {
                         IsUsing = false;
 
-                        PlayerStatManager.RemoveBuff(buffName);
+                        PlayerManager.RemoveBuff(buffName);
                 }
         }
 }

@@ -9,16 +9,18 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
 
                 public override bool CanExecute()
                 {
-                        return true;
+                        return !IsCooldown;
                 }
 
                 public override void Execute(GameObject owner)
                 {
+                        base.Execute(owner);
+                        
                         Debug.Log("Info E skill used");
 
                         IsUsing = true;
 
-                        PlayerStatManager.Heal(12);
+                        PlayerManager.Heal(12);
 
                         Debug.Log("Info E skill used safely");
                 }
@@ -27,7 +29,7 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                 {
                         IsUsing = false;
 
-                        PlayerStatManager.RemoveBuff(buffName);
+                        PlayerManager.RemoveBuff(buffName);
                 }
         }
 }

@@ -169,11 +169,11 @@ MonoBehaviour:
   attackOffset: {x: 0.46, y: -0.16}
   attackDelay: 0
   attackTime: 0.16
-  attackCooldown: 0
-  attackNumResetTime: 1
+  attackCooldown: 0.6
+  attackNumResetTime: 1.5
   whatIsTarget:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
 --- !u!1 &685299436163713724
 GameObject:
   m_ObjectHideFlags: 0
@@ -428,7 +428,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.Agent.Player.PlayerHealthModule
   _health: 0
-  _parryTime: 0
   <MaxHealth>k__BackingField: 100
 --- !u!1 &3342120307605026465
 GameObject:
@@ -740,7 +739,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.Agent.Player.PlayerSkillModule
   <SkillSets>k__BackingField:
-  - {fileID: 11400000, guid: 9ecf8077a1556d44db08c848ecc7b19c, type: 2}
+  - {fileID: 11400000, guid: 5ea0e6ac9a797684e9ab8cefb586bb7a, type: 2}
 --- !u!1 &7711149166127518690
 GameObject:
   m_ObjectHideFlags: 0
@@ -795,8 +794,8 @@ MonoBehaviour:
     action: {fileID: 11400000, guid: a7f80cef7b6b5884db69b8a1ed12c9f4, type: 2}
   - efEnum: 5
     action: {fileID: 11400000, guid: ac3042df3b7ac98449897d9fddce2018, type: 2}
-  - efEnum: 0
-    action: {fileID: 0}
+  - efEnum: 7
+    action: {fileID: 11400000, guid: 6d0213041f4ede2409c1733c08eff19b, type: 2}
   globalVolume: {fileID: 0}
   playerCamZoom: {fileID: 0}
   chromaticAberration: {fileID: 0}

@@ -25,7 +25,7 @@ namespace _Members.LYG.Scripts.Agent.Player
                         if (hits == null)
                                 return;
 
-                        DamageData damageData = new DamageData(Owner.gameObject, damage + Mathf.RoundToInt(PlayerStatManager.GetStat(StatType.Damage)));
+                        DamageData damageData = new DamageData(Owner.gameObject, damage + Mathf.RoundToInt(PlayerManager.GetStat(StatType.Damage)));
 
                         foreach (var hit in hits)
                         {

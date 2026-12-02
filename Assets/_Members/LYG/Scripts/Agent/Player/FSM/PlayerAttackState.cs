@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace _Members.LYG.Scripts.Agent.Player.FSM
 {
-        public class PlayerAttackState : MoveablePlayerState
+        public class PlayerAttackState : AbstractPlayerState
         {
                 public PlayerAttackState(GameObject owner, StateSO stateData) : base(owner, stateData)
                 {

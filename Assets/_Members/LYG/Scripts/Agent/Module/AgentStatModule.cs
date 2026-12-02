@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using DevLib.ModuleSystem;
@@ -100,40 +100,33 @@ namespace _Members.LYG.Scripts.Agent.Module
 
                 private float GetBuffedStat(float baseStat, StatType statName)
                 {
-                        var result = baseStat;
-
-                        float buffed = 0;
-                        
-                        if (statName == StatType.Shield)
-                        {
-                                foreach (var buff in _buffStats)
-                                {
-                                        foreach (var statData in buff.statDatas)
-                                        {
-                                                if (statData.name != statName)
-                                                        continue;
-
-                                                buffed += statData.value;
-                                        }
-                                }
-
-                                return buffed;
-                        }
-
+                        float buffed = 0f;
                         foreach (var buff in _buffStats)
                         {
                                 foreach (var statData in buff.statDatas)
                                 {
-                                        if (statData.name != statName)
-                                                continue;
-
-                                        buffed += statData.value;
+                                        if (statData.name == statName)
+                                                buffed += statData.value;
                                 }
                         }
 
-                        result += baseStat * buffed;
+                        return statName switch
+                        {
+                                StatType.Shield => buffed,
+                                StatType.DamageReduction => baseStat + buffed,
+                                _ => baseStat + baseStat * buffed
+                        };
+                }
 
-                        return result;
+                public bool HasBuff(string name)
+                {
+                        foreach (var buff in _buffStats)
+                        {
+                                if (buff.name == name && buff.cooldown > 0f)
+                                        return true;
+                        }
+
+                        return false;
                 }
 
                 public void RemoveBuff(string name)

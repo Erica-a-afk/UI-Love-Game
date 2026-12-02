@@ -26,12 +26,12 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
 
                 public void HandleDash()
                 {
-                        //Player.ChangeState(PlayerState.DASH);
+                        Player.ChangeState(PlayerState.DASH);
                 }
 
                 public void HandleJump()
                 {
-                        //Player.ChangeState(PlayerState.JUMP);
+                        Player.ChangeState(PlayerState.JUMP);
                 }
 
                 public override void Exit()

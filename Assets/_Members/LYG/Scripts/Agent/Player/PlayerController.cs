@@ -36,8 +36,11 @@ namespace _Members.LYG.Scripts.Agent.Player
                         StateMachine?.UpdateMachine();
                         Debug.Log($"Current State: {StateMachine?.CurrentState}");
                         
-                        if (!Mathf.Approximately(PlayerStatManager.GetStat(StatType.Shield), 0f))
+                        if (!Mathf.Approximately(PlayerManager.GetStat(StatType.Shield), 0f))
                                 Debug.Log("ShieldShield");
+
+                        if (Mover.CanMove != Input.CanMove)
+                                Input.SetCanMove(Mover.CanMove);
                 }
 
                 private void FixedUpdate()
@@ -54,10 +57,10 @@ namespace _Members.LYG.Scripts.Agent.Player
 
                 public void ApplyDamage(DamageData damageData)
                 {
-                        if (!Health.CanDamage()) return;
-                        if (!Mathf.Approximately(PlayerStatManager.GetStat(StatType.Shield), 0f))
+                        if (!Health.CanDamage(damageData.Attacker)) return;
+                        if (!Mathf.Approximately(PlayerManager.GetStat(StatType.Shield), 0f))
                         {
-                                PlayerStatManager.RemoveBuff("Main Q");
+                                PlayerManager.RemoveBuff("Main Q");
                                 return;
                         }
 
@@ -65,7 +68,7 @@ namespace _Members.LYG.Scripts.Agent.Player
                         Effecter.Attacker = damageData.Attacker;
                         Effecter.Execute(PlayerEffectType.Hit);
                         Debug.Log(damageData.Attacker.name);
-                        Health.GetDamage(damageData.Damage);
+                        Health.GetDamage(damageData);
                 }
 
 

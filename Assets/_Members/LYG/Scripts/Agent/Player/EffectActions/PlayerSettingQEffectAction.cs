@@ -26,34 +26,28 @@ namespace _Members.LYG.Scripts.Agent.Player.EffectActions
                         GameObject panel = Instantiate(_settingPanel, playerEffect.transform);
                         Sequence seq = DOTween.Sequence();
 
-                        try
+                        panel.transform.localPosition = _settingPanelSpawnOffset;
+                        Slider slider = panel.GetComponentInChildren<Slider>(true);
+
+                        Color color = _settingPanelRenderer.color;
+                        color.a = 0f;
+                        _settingPanelRenderer.color = color;
+
+                        slider.SetValueWithoutNotify(0f);
+
+                        seq = DOTween.Sequence().SetLink(panel, LinkBehaviour.KillOnDestroy);
+                        seq.Append(_settingPanelRenderer.DOFade(1f, _settingFadeDuration));
+                        seq.AppendInterval(_waitBeforeSlider);
+                        seq.Append(slider.DOValue(1f, _waitUntilSlider));
+                        seq.AppendInterval(_keepDuration);
+                        seq.Append(_settingPanelRenderer.DOFade(0f, _settingPanelDeleteDuration));
+
+                        await seq.AsyncWaitForCompletion();
+                        seq?.Kill();
+
+                        if (panel != null)
                         {
-                                panel.transform.localPosition = _settingPanelSpawnOffset;
-                                Slider slider = panel.GetComponentInChildren<Slider>(true);
-
-                                Color color = _settingPanelRenderer.color;
-                                color.a = 0f;
-                                _settingPanelRenderer.color = color;
-
-                                slider.SetValueWithoutNotify(0f);
-
-                                seq = DOTween.Sequence().SetLink(panel, LinkBehaviour.KillOnDestroy);
-                                seq.Append(_settingPanelRenderer.DOFade(1f, _settingFadeDuration));
-                                seq.AppendInterval(_waitBeforeSlider);
-                                seq.Append(slider.DOValue(1f, _waitUntilSlider));
-                                seq.AppendInterval(_keepDuration);
-                                seq.Append(_settingPanelRenderer.DOFade(0f, _settingPanelDeleteDuration));
-
-                                await seq.AsyncWaitForCompletion();
-                        }
-                        finally
-                        {
-                                seq?.Kill();
-
-                                if (panel != null)
-                                {
-                                        Destroy(panel);
-                                }
+                                Destroy(panel);
                         }
                 }
         }

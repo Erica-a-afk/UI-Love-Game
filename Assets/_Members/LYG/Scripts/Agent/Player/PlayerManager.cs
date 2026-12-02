@@ -5,15 +5,17 @@ using UnityEngine;
 namespace _Members.LYG.Scripts.Agent.Player
 {
         [DefaultExecutionOrder(-300)]
-        public class PlayerStatManager : MonoBehaviour
+        public class PlayerManager : MonoBehaviour
         {
-                private static AgentStatModule Stat { get; set; }
-                private static PlayerHealthModule HealthModule { get; set; }
+                public static AgentStatModule Stat { get; private set; }
+                public static PlayerHealthModule HealthModule { get; private set; }
+                public static PlayerController Player { get; private set; }
 
                 private void Awake()
                 {
                         Stat = FindAnyObjectByType<AgentStatModule>();
                         HealthModule = FindAnyObjectByType<PlayerHealthModule>();
+                        Player = FindAnyObjectByType<PlayerController>();
                 }
 
                 public static float GetStat(StatType statType)

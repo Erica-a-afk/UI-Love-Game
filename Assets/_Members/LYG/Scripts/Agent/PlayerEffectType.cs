@@ -1,4 +1,4 @@
-﻿namespace _Members.LYG.Scripts.Agent
+namespace _Members.LYG.Scripts.Agent
 {
         public enum PlayerEffectType
         {
@@ -9,5 +9,6 @@
                 Dead,
                 Parry,
                 SettingQ,
+                SceneQ,
         }
 }

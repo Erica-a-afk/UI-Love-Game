@@ -1,4 +1,5 @@
-﻿using System.Collections;
+using System;
+using System.Collections;
 using _Members.All._GameModule;
 using _Members.All._Interface;
 using _Members.LYG.Scripts.Agent.Module;
@@ -18,6 +19,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 [SerializeField] private LayerMask whatIsTarget;
                 private bool _canAttack;
                 private Coroutine _co;
+                private PlayerEffectModule _effects;
                 private float _cooldown;
                 private float _attackNumResetTime;
 
@@ -39,12 +41,19 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                         }
                         if (_canAttack)
                         {
-                                var targets = Physics2D.OverlapBoxAll((Vector2)transform.position + new Vector2(attackOffset.x * (Renderer?.Dir ?? 1), attackOffset.y), attackSize, 0, whatIsTarget);
-                                if (targets != null)
+                                int direction = Renderer?.Dir ?? 1;
+                                Vector2 hitboxCenter = (Vector2)transform.position + new Vector2(attackOffset.x * direction, attackOffset.y);
+                                var targets = Physics2D.OverlapBoxAll(hitboxCenter, attackSize, 0, whatIsTarget);
+                                if (targets is { Length: > 0 })
                                 {
+                                        var damageData = new DamageData(Owner.gameObject, Mathf.RoundToInt(PlayerManager.GetStat(StatType.Damage)));
                                         foreach (var target in targets)
-                                                if (target.TryGetComponent(out IDamageable damage))
-                                                        damage.ApplyDamage(new DamageData(Owner.gameObject, Mathf.RoundToInt(PlayerStatManager.GetStat(StatType.Damage))));
+                                        {
+                                                if (!target.TryGetComponent(out IDamageable damage))
+                                                        continue;
+
+                                                damage.ApplyDamage(damageData);
+                                        }
                                         _canAttack = false;
                                 }
                         }
@@ -53,13 +62,28 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 private void OnDrawGizmosSelected()
                 {
                         Gizmos.color = Color.red;
-                        Gizmos.DrawWireCube((Vector2)transform.position + attackOffset * (Renderer?.Dir ?? 1), attackSize);
+                        Gizmos.DrawWireCube((Vector2)transform.position + new Vector2(attackOffset.x * (Renderer?.Dir ?? 1), attackOffset.y), attackSize);
                 }
 
                 public override void Initialize(ModuleOwner owner)
                 {
                         base.Initialize(owner);
                         Renderer = Owner.GetModule<IRenderer>();
+                        _effects = Owner.GetModule<PlayerEffectModule>();
+                }
+
+                public bool CanAttack()
+                {
+                        if (_isAttack)
+                                return false;
+
+                        if (_cooldown > 0f)
+                        {
+                                // IsEnd = true;
+                                return false;
+                        }
+
+                        return true;
                 }
 
                 public void Attack()
@@ -69,7 +93,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                         if (_cooldown > 0f)
                         {
-                                IsEnd = true;
+                               // IsEnd = true;
                                 return;
                         }
 
@@ -79,15 +103,19 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 private IEnumerator AttackCoroutine()
                 {
-                        Renderer.SetParam("AttackNum", _curAttackNum + 1);
+                        Renderer.SetParam("AttackNum", _curAttackNum + 1); 
                         _attackNumResetTime = attackNumResetTime;
+                        IsEnd = false;
                         _isAttack = true;
                         yield return new WaitForSeconds(attackDelay);
                         _canAttack = true;
                         yield return new WaitForSeconds(attackTime);
+                        if(_curAttackNum + 1 == 2)
+                        {
+                                _cooldown = attackCooldown;
+                        }
                         _curAttackNum = ((_curAttackNum + 1) % 2);
                         _canAttack = false;
-                        _cooldown = attackCooldown;
                         _isAttack = false;
                         IsEnd = true;
                 }
@@ -95,15 +123,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 private IEnumerator WeaknessSlashCoroutine()
                 {
                         Owner.GetModule<IEffectModule>().Execute(PlayerEffectType.WeaknessSlash);
-                        Renderer.SetParam("AttackNum", _curAttackNum);
-                        _isAttack = true;
-                        yield return new WaitForSeconds(attackDelay);
-                        _canAttack = true;
-                        yield return new WaitForSeconds(attackTime);
-                        _canAttack = false;
-                        _cooldown = attackCooldown;
-                        _isAttack = false;
-                        IsEnd = true;
+                        yield return new WaitForSeconds(1f);
                 }
 
                 public void StopAttack()

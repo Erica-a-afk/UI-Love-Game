@@ -12,11 +12,12 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
 
                 public override bool CanExecute()
                 {
-                        return _bulletPrefab != null;
+                        return _bulletPrefab != null&& !IsCooldown;
                 }
 
                 public override void Execute(GameObject owner)
                 {
+                        base.Execute(owner);
                         Debug.Log("Scene E skill used");
 
                         ShootTask(owner).Forget();

@@ -1,4 +1,5 @@
 ﻿using System;
+using _Members.All._GameModule;
 using _Members.LYG.Scripts.Agent.Module;
 using DevLib.ModuleSystem;
 using Unity.Collections;
@@ -9,7 +10,6 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
         public class PlayerHealthModule : MonoModule
         {
                 [SerializeField]private int _health;
-                [SerializeField]private float _parryTime;
 
                 [field: SerializeField] public int MaxHealth { get; private set; }
                 private float _dashCooldown;
@@ -22,9 +22,13 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 public bool IsParry { get; private set; }
                 
                 public event Action<bool> OnHealthChanged;
+                private bool _wasDead;
                 public event Action OnHealthZero;
 
                 private PlayerRenderer re;
+                private PlayerEffectModule _effects;
+
+                private GameObject _lastAttacker;
 
                 public int Health
                 {
@@ -38,8 +42,11 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                                 if (!Mathf.Approximately(before, after))
                                         OnHealthChanged?.Invoke(before - after > 0);
                                 
-                                if(_health == 0)
+                                if(_health == 0 && !_wasDead)
+                                {
+                                        _wasDead = true;
                                         OnHealthZero?.Invoke();
+                                }
                                         
                         }
                 }
@@ -55,9 +62,10 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 public override void Initialize(ModuleOwner owner)
                 {
                         base.Initialize(owner);
-                        MaxHealth = Mathf.RoundToInt(PlayerStatManager.GetStat(StatType.Health));
+                        MaxHealth = Mathf.RoundToInt(PlayerManager.GetStat(StatType.Health));
                         Health = MaxHealth;
                         re = Owner.GetModule<PlayerRenderer>();
+                        _effects = Owner.GetModule<PlayerEffectModule>();
                         re.ParryHandled -= SetParryTime;
                         re.ParryHandled += SetParryTime;
                 }
@@ -78,12 +86,19 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 }
 
 
-                public bool CanDamage()
+                public bool CanDamage(GameObject attacker)
                 {
                         if (IsParry)
                         {
-                                Owner.GetModule<IEffectModule>().Execute(PlayerEffectType.Parry);
-                                return false;
+                                switch ((attacker.transform.position - transform.position).x)
+                                {
+                                        case > 0f when Owner.transform.localScale.x < 0f:
+                                        case < 0f when Owner.transform.localScale.x > 0f:
+                                                return true;
+                                        default:
+                                                Owner.GetModule<IEffectModule>().Execute(PlayerEffectType.Parry);
+                                                return false;
+                                }
                         }
 
                         if (IsInvincible)
@@ -92,9 +107,12 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                         return true;
                 }
 
-                public void GetDamage(int damage)
+                public void GetDamage(DamageData damageData)
                 {
-                        Health -= damage;
+                        int previousHealth = Health;
+                        float damageReduction = Mathf.Clamp01(PlayerManager.GetStat(StatType.DamageReduction));
+                        Health -= Mathf.RoundToInt(damageData.Damage * (1f - damageReduction));
+                        _lastAttacker = damageData.Attacker;
                 }
 
                 public void Heal(int healAmount)
