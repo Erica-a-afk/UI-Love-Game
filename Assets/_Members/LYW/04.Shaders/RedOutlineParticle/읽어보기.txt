@@ -1,0 +1,22 @@
+일렁이는 붉은 외곽선 파티클 (URP)
+
+사용
+Particle System > Renderer > Material에 RedOutlineParticle.mat을 넣습니다.
+Start Color는 흰색으로 두면 설정된 붉은색이 그대로 나옵니다.
+Color over Lifetime의 알파를 조절하면 외곽선 전체가 사라집니다.
+필요하면 Renderer의 Sorting Layer / Order in Layer를 조절하세요.
+
+머티리얼 설정
+Shape (Alpha): 외곽선을 그릴 투명 PNG. 기본값은 동그란 마스크입니다.
+Outline Color: HDR 발광 색상. 기본값은 붉은색입니다.
+Outline Width (Texture Pixels): 외곽선 두께. 기본값 2.
+Wave Amount: 일렁임 폭. 기본값 0.025. 0이면 모양이 고정됩니다.
+Wave Detail: 일렁이는 부분의 촘촘함. 기본값 9.
+Wave Speed: 일렁임 속도. 기본값 1.7.
+
+이미지 내부는 투명하고 바깥 윤곽선만 표시합니다.
+원하는 모양의 이미지로 Shape를 교체하면 해당 알파 윤곽을 따라갑니다.
+셰이더가 내부 여백을 확보하므로 모양이 파티클 쿼드보다 조금 작게 표시됩니다.
+넓게 번지는 빛은 카메라 HDR / Post Processing과 Volume의 Bloom을 켜야 보입니다.
+단일 텍스처 UV 0~1을 사용하는 Billboard / Stretched Billboard 파티클용입니다.
+Texture Sheet Animation이나 스프라이트 아틀라스의 셀 경계 처리는 포함하지 않았습니다.
