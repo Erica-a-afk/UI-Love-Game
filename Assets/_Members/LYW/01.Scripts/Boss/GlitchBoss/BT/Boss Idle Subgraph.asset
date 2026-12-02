@@ -26,8 +26,8 @@ MonoBehaviour:
   m_Name: Boss Idle Subgraph Blackboard
   m_EditorClassIdentifier: Unity.Behavior.Authoring::Unity.Behavior.BehaviorBlackboardAuthoringAsset
   AssetID:
-    m_Value0: 0
-    m_Value1: 0
+    m_Value0: 9541798211976278789
+    m_Value1: 10947990670459590171
   m_Variables:
   - rid: 5207656881318789132
   - rid: 5207656881318789521
@@ -139,7 +139,7 @@ MonoBehaviour:
   - rid: 5207656881318789149
   - rid: 5207656881318789150
   - rid: 5207656881318789151
-  m_VersionTimestamp: 639304700008991859
+  m_VersionTimestamp: 639315902990742424
   m_SerializedVersion: 3
   m_DebugInfo: {fileID: -6030576936905779277}
   m_RuntimeGraph: {fileID: 2727476016474374242}
@@ -579,7 +579,7 @@ MonoBehaviour:
           m_Value0: 0
           m_Value1: 0
         Name: 
-        m_Value: 1.25
+        m_Value: 2
     - rid: 5207656881318789948
       type: {class: 'TypedVariableModel`1[[_Members.LYW._01.Scripts.Boss.BossController, Assembly-CSharp]]', ns: Unity.Behavior.GraphFramework, asm: Unity.Behavior.GraphFramework}
       data:
@@ -670,8 +670,8 @@ MonoBehaviour:
           rid: 5207656881318789137
         BlackboardGroupReferences: []
         Root:
-          rid: 5207656881318790078
-        m_VersionTimestamp: 639304700008991859
+          rid: 5207657174917185696
+        m_VersionTimestamp: 639315902990742424
     - rid: 5207656881318789137
       type: {class: BlackboardReference, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
@@ -682,66 +682,10 @@ MonoBehaviour:
       type: {class: Blackboard, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         m_Variables:
-        - rid: 5207656881318790035
-        - rid: 5207656881318790036
-        - rid: 5207656881318790037
-    - rid: 5207656881318789208
-      type: {class: 'BlackboardVariable`1[[DevLib.HashDataSystem.HashDataSO, HashDataSystem_assembly]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: {fileID: 11400000, guid: f801b929d860de247af6ee4b7ac83b34, type: 2}
-    - rid: 5207656881318789209
-      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: 1
-    - rid: 5207656881318789210
-      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: 1.25
-    - rid: 5207656881318790035
-      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 1
-          m_Value1: 0
-        Name: Self
-        m_Value: {fileID: 0}
-    - rid: 5207656881318790036
-      type: {class: 'BlackboardVariable`1[[_Members.LYW._01.Scripts.Boss.BossController, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 9194982117683803743
-          m_Value1: 10736482638889249328
-        Name: Boss
-        m_Value: {fileID: 0}
-    - rid: 5207656881318790037
-      type: {class: 'BlackboardVariable`1[[BossState, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 11007375787726401805
-          m_Value1: 7106102234011198525
-        Name: BossState
-        m_Value: 0
-    - rid: 5207656881318790042
-      type: {class: 'BlackboardVariable`1[[BossState, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
-      data:
-        GUID:
-          m_Value0: 0
-          m_Value1: 0
-        Name: 
-        m_Value: 1
-    - rid: 5207656881318790078
+        - rid: 5207657174917185698
+        - rid: 5207657174917185699
+        - rid: 5207657174917185700
+    - rid: 5207657174917185696
       type: {class: Start, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -752,10 +696,10 @@ MonoBehaviour:
         m_Parent:
           rid: -2
         m_Child:
-          rid: 5207656881318790079
+          rid: 5207657174917185697
         Repeat: 0
         AllowMultipleRepeatsPerTick: 0
-    - rid: 5207656881318790079
+    - rid: 5207657174917185697
       type: {class: SequenceComposite, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -764,14 +708,38 @@ MonoBehaviour:
         Graph:
           rid: 5207656881318789136
         m_Parent:
-          rid: 5207656881318790078
+          rid: 5207657174917185696
         m_Children:
-        - rid: 5207656881318790080
-        - rid: 5207656881318790081
-        - rid: 5207656881318790082
-        - rid: 5207656881318790083
+        - rid: 5207657174917185701
+        - rid: 5207657174917185702
+        - rid: 5207657174917185703
+        - rid: 5207657174917185704
         m_RegisteredObservers: []
-    - rid: 5207656881318790080
+    - rid: 5207657174917185698
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 0}
+    - rid: 5207657174917185699
+      type: {class: 'BlackboardVariable`1[[_Members.LYW._01.Scripts.Boss.BossController, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 9194982117683803743
+          m_Value1: 10736482638889249328
+        Name: Boss
+        m_Value: {fileID: 0}
+    - rid: 5207657174917185700
+      type: {class: 'BlackboardVariable`1[[BossState, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 11007375787726401805
+          m_Value1: 7106102234011198525
+        Name: BossState
+        m_Value: 0
+    - rid: 5207657174917185701
       type: {class: StopAllAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -780,10 +748,10 @@ MonoBehaviour:
         Graph:
           rid: 5207656881318789136
         m_Parent:
-          rid: 5207656881318790079
+          rid: 5207657174917185697
         Self:
-          rid: 5207656881318790035
-    - rid: 5207656881318790081
+          rid: 5207657174917185698
+    - rid: 5207657174917185702
       type: {class: PlayAnimationAction, ns: , asm: Assembly-CSharp}
       data:
         ID:
@@ -792,14 +760,14 @@ MonoBehaviour:
         Graph:
           rid: 5207656881318789136
         m_Parent:
-          rid: 5207656881318790079
+          rid: 5207657174917185697
         Boss:
-          rid: 5207656881318790036
+          rid: 5207657174917185699
         HashData:
-          rid: 5207656881318789208
+          rid: 5207657174917185705
         PlayOneShot:
-          rid: 5207656881318789209
-    - rid: 5207656881318790082
+          rid: 5207657174917185706
+    - rid: 5207657174917185703
       type: {class: WaitAction, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -808,10 +776,10 @@ MonoBehaviour:
         Graph:
           rid: 5207656881318789136
         m_Parent:
-          rid: 5207656881318790079
+          rid: 5207657174917185697
         SecondsToWait:
-          rid: 5207656881318789210
-    - rid: 5207656881318790083
+          rid: 5207657174917185707
+    - rid: 5207657174917185704
       type: {class: SetVariableValueAction, ns: Unity.Behavior, asm: Unity.Behavior}
       data:
         ID:
@@ -820,8 +788,40 @@ MonoBehaviour:
         Graph:
           rid: 5207656881318789136
         m_Parent:
-          rid: 5207656881318790079
+          rid: 5207657174917185697
         Variable:
-          rid: 5207656881318790037
+          rid: 5207657174917185700
         Value:
-          rid: 5207656881318790042
+          rid: 5207657174917185708
+    - rid: 5207657174917185705
+      type: {class: 'BlackboardVariable`1[[DevLib.HashDataSystem.HashDataSO, HashDataSystem_assembly]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: {fileID: 11400000, guid: f801b929d860de247af6ee4b7ac83b34, type: 2}
+    - rid: 5207657174917185706
+      type: {class: 'BlackboardVariable`1[[System.Boolean, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 1
+    - rid: 5207657174917185707
+      type: {class: 'BlackboardVariable`1[[System.Single, mscorlib]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 2
+    - rid: 5207657174917185708
+      type: {class: 'BlackboardVariable`1[[BossState, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 0
+          m_Value1: 0
+        Name: 
+        m_Value: 1

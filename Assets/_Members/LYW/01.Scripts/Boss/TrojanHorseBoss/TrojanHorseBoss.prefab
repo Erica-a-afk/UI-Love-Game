@@ -107,7 +107,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2206477890122048319
 Transform:
   m_ObjectHideFlags: 0
@@ -118,7 +118,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.46082947, y: 0.46082947, z: 0.46082947}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3937430582133917620}
@@ -260,7 +260,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.03, y: 1.03, z: 1.03}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 3937430582133917620}
@@ -314,6 +314,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb3e010cb2c9491eb41636de07a1d312, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYW._01.Scripts.AgentHealth
+  MaxHealth: 600
+  deathHash: {fileID: 11400000, guid: df93d83750b450747bcca45da420b7a7, type: 2}
 --- !u!1 &2172307427852142330
 GameObject:
   m_ObjectHideFlags: 0
@@ -540,7 +542,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5455687535444783380
 Transform:
   m_ObjectHideFlags: 0
@@ -551,7 +553,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.46082947, y: 0.46082947, z: 0.46082947}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5878358161355102619}
@@ -631,6 +633,7 @@ MonoBehaviour:
   - rid: 5207657085187129580
   - rid: 5207657085187129581
   - rid: 5207657096245150636
+  - rid: 5207657118648500916
   m_OriginalGraph: {fileID: -3940585411639382690, guid: 558f493dbe91406ab79913b820ee16a9, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
@@ -709,6 +712,14 @@ MonoBehaviour:
           m_Value1: 4519351080521769747
         Name: MaxMeleeAttackRange
         m_Value: 7.1
+    - rid: 5207657118648500916
+      type: {class: 'BlackboardVariable`1[[_Members.LYW._01.Scripts.AgentHealth, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 9907180899822703923
+          m_Value1: 9455075645310313553
+        Name: Agent Health
+        m_Value: {fileID: 3610505104719225891}
 --- !u!114 &4666873302861057572
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -748,7 +759,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.46082947, y: 0.46082947, z: 0.46082947}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3937430582133917620}
@@ -837,6 +848,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYW._01.Scripts.AgentParts.AgentRenderer
   afterImage: 0
+  IActionableBoss: 0
   lastAfterImageTime: 0
 --- !u!114 &5510285753812338286
 MonoBehaviour:

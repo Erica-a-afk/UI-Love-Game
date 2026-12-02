@@ -37,7 +37,8 @@ namespace _Members.LYW._01.Scripts
         public void Death(int before, int value)
         {
             Owner.GetModule<AgentBehavior>().gameObject.transform.GetComponent<BehaviorGraphAgent>().enabled = false;
-            Owner.GetComponent<TrojanBossMotionPolish>().enabled = false;
+            if (Owner.TryGetComponent<TrojanBossMotionPolish>(out var polish))
+                polish.enabled = false;
             Owner.GetModule<AgentRenderer>().PlayAnimation(deathHash.HashValue);
             health.OnValueDeZero -= Death;
         }
