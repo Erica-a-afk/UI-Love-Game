@@ -29,14 +29,16 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
 
                 public void HandleQSkill()
                 {
-                        var skill = Player.Skill.CurrentSkillSet?.QSkill;
-                        if (skill?.RequiresCastState == true)
+                        var skill = Player.Skill.CurrentSkillSet.QSkill;
+                        if (skill.IsUsing)
                                 Player.ChangeState(PlayerState.QSKILL);
                 }
 
                 public void HandleESkill()
                 {
-                        Player.ChangeState(PlayerState.ESKILL);
+                        var skill = Player.Skill.CurrentSkillSet.ESkill;
+                        if (skill.IsUsing)
+                                Player.ChangeState(PlayerState.ESKILL);
                 }
 
                 public void HandleDash()

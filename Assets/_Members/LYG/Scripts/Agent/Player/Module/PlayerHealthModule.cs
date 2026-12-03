@@ -28,7 +28,8 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 private PlayerRenderer re;
                 private PlayerEffectModule _effects;
 
-                private GameObject _lastAttacker;
+                public GameObject LastAttacker { get; private set; }
+                public GameObject AttackTrier { get; private set; }
 
                 public int Health
                 {
@@ -88,9 +89,12 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 public bool CanDamage(GameObject attacker)
                 {
+                        AttackTrier = attacker;
                         if (IsParry)
                         {
-                                switch ((attacker.transform.position - transform.position).x)
+                                Owner.GetModule<IEffectModule>().Execute(PlayerEffectType.Parry);
+                                return false;
+                                /*switch ((attacker.transform.position - transform.position).x)
                                 {
                                         case > 0f when Owner.transform.localScale.x < 0f:
                                         case < 0f when Owner.transform.localScale.x > 0f:
@@ -98,7 +102,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                                         default:
                                                 Owner.GetModule<IEffectModule>().Execute(PlayerEffectType.Parry);
                                                 return false;
-                                }
+                                }*/
                         }
 
                         if (IsInvincible)
@@ -112,7 +116,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                         int previousHealth = Health;
                         float damageReduction = Mathf.Clamp01(PlayerManager.GetStat(StatType.DamageReduction));
                         Health -= Mathf.RoundToInt(damageData.Damage * (1f - damageReduction));
-                        _lastAttacker = damageData.Attacker;
+                        LastAttacker = damageData.Attacker;
                 }
 
                 public void Heal(int healAmount)

@@ -17,6 +17,9 @@ Shader "LYG/UI/Hologram Skill Frame"
                 _BaseWidth ("Base Length", Range(0.3, 0.8)) = 0.57
                 _BaseHeight ("Base Height", Range(0.02, 0.1)) = 0.055
                 _BaseGap ("Neck Height", Range(0.01, 0.06)) = 0.035
+                [HideInInspector] _TransitionLine ("Transition Line", Range(0, 1)) = 0
+                [HideInInspector] _LineProgress ("Line Progress", Range(0, 1)) = 1
+                _ConnectorExtension ("Connector Extension", Range(0, 1)) = 1
                 _StemWidth ("Neck Width", Range(0.02, 0.16)) = 0.075
                 [HideInInspector] _ProjectionOrigin ("Projection Origin", Vector) = (0.43, 0.18, 0, 0)
                 _HologramHeight ("Hologram Height", Range(0, 1)) = 1
@@ -82,6 +85,7 @@ Shader "LYG/UI/Hologram Skill Frame"
                         float _GradientPower;
                         float _HologramHeight, _HologramWidth, _HologramOpacity, _FlashStrength, _ChargeAmount;
                         float4 _ChargeColor, _ProjectionOrigin;
+                        float _ConnectorExtension, _TransitionLine, _LineProgress;
                         float4 _ClipRect;
                         float _UIMaskSoftnessX, _UIMaskSoftnessY;
                         float _LineWidth, _BaseLineWidth, _ScanCount, _ScanWidth;
@@ -170,6 +174,19 @@ Shader "LYG/UI/Hologram Skill Frame"
                                         float2(_ProjectionOrigin.x+(0.94-_ProjectionOrigin.x)*_HologramWidth, _ProjectionOrigin.y), screenPixelUV, 1.5);
                                 Over(result, float4(0.9, 1, 1, 1), tube*_FlashStrength*(1-smoothstep(0.02, 0.12, _HologramHeight)));
                                 result.rgb = lerp(result.rgb, result.aaa, saturate(_FlashStrength*0.6));
+                                result *= 1 - _TransitionLine;
+
+                                // 세로선은 받침대 위로만 보이며, 아래로 내려가면 받침대 안으로 숨습니다.
+                                float travel = saturate(_LineProgress);
+                                float offsetY = (0.965 - _ProjectionOrigin.y) * (1 - travel);
+                                float2 beamBottom = float2(_ProjectionOrigin.x, _ProjectionOrigin.y - offsetY);
+                                float2 beamTop = float2(_ProjectionOrigin.x, 0.965 - offsetY);
+                                float beam = Line(originalUV, beamBottom, beamTop, screenPixelUV, max(1.25, _LineWidth * 1.7));
+                                float aboveBase = smoothstep(_ProjectionOrigin.y - screenPixelUV.y * 0.5,
+                                        _ProjectionOrigin.y + screenPixelUV.y * 0.5, originalUV.y);
+                                float4 beamColor = _FrameColor;
+                                beamColor.rgb = lerp(beamColor.rgb, float3(0.9, 1, 1), 0.65 + _FlashStrength * 0.35);
+                                Over(result, beamColor, beam * aboveBase * step(0.0001, travel) * _TransitionLine);
                                 result *= _HologramOpacity;
                                 p = originalUV;
                                 pixelUV = screenPixelUV;
@@ -180,10 +197,12 @@ Shader "LYG/UI/Hologram Skill Frame"
                                 float2 b = float2(center+_BaseWidth*0.5, baseTop);
                                 float2 c = float2(b.x-0.035, baseBottom);
                                 float2 d = float2(a.x-0.035, baseBottom);
-                                float2 ntl = float2(center-_StemWidth*0.5, 0.18);
-                                float2 ntr = float2(center+_StemWidth*0.5, 0.18);
+                                float connectorTop = baseTop + _BaseGap * saturate(_ConnectorExtension);
+                                float connectorVisible = step(0.0001, _ConnectorExtension);
+                                float2 ntl = float2(center-_StemWidth*0.5, connectorTop);
+                                float2 ntr = float2(center+_StemWidth*0.5, connectorTop);
                                 float2 nbr = float2(ntr.x, baseTop), nbl = float2(ntl.x, baseTop);
-                                Over(result, _BaseColor, max(Quad(p, a, b, c, d), Quad(p, ntl, ntr, nbr, nbl)));
+                                Over(result, _BaseColor, max(Quad(p, a, b, c, d), Quad(p, ntl, ntr, nbr, nbl) * connectorVisible));
                                 float baseY = saturate((p.y-baseBottom)/max(_BaseHeight, 0.001));
                                 float left = lerp(d.x, a.x, baseY);
                                 float right = lerp(c.x, b.x, baseY);
@@ -197,8 +216,8 @@ Shader "LYG/UI/Hologram Skill Frame"
                                 Over(result, chargeColor, Quad(p, a, b, c, d)*chargeMask);
                                 float baseEdge = max(max(Line(p, a, b, pixelUV, _BaseLineWidth), Line(p, b, c, pixelUV, _BaseLineWidth)), 
                                         max(Line(p, c, d, pixelUV, _BaseLineWidth), Line(p, d, a, pixelUV, _BaseLineWidth)));
-                                baseEdge = max(baseEdge, Line(p, ntl, nbl, pixelUV, _BaseLineWidth));
-                                baseEdge = max(baseEdge, Line(p, ntr, nbr, pixelUV, _BaseLineWidth));
+                                baseEdge = max(baseEdge, Line(p, ntl, nbl, pixelUV, _BaseLineWidth) * connectorVisible);
+                                baseEdge = max(baseEdge, Line(p, ntr, nbr, pixelUV, _BaseLineWidth) * connectorVisible);
                                 // A small bevel at the center ties the base to the fine line language.
                                 float2 n0 = float2(center-0.045, baseBottom);
                                 float2 n1 = float2(center-0.035, baseBottom+0.012);

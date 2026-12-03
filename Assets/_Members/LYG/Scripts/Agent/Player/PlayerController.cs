@@ -34,6 +34,9 @@ namespace _Members.LYG.Scripts.Agent.Player
                         Renderer.SetParam("MoveX", Input.LastMoveDir.x);
                         Renderer.SetDir(Input.LastMoveDir.x);
                         StateMachine?.UpdateMachine();
+                        
+                        Mover.SetDirection(Input.MoveDir);
+                        
                         Debug.Log($"Current State: {StateMachine?.CurrentState}");
                         
                         if (!Mathf.Approximately(PlayerManager.GetStat(StatType.Shield), 0f))

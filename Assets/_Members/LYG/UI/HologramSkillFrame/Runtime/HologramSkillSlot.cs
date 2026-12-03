@@ -10,11 +10,17 @@ namespace _Members.LYG.UI
                         Ready,
                         Closing,
                         Cooling,
-                        Opening
+                        Opening,
+                        Retracting,
+                        Raising,
+                        LineFalling,
+                        LineRising
                 }
 
                 [SerializeField] private float shutdownDuration = 0.18f;
                 [SerializeField] private float startupDuration = 0.26f;
+                [SerializeField] private float connectorDuration = 0.12f;
+                [SerializeField] private float lineTravelDuration = 0.08f;
                 [SerializeField] private CanvasGroup hologramContent;
                 [SerializeField] private Image skillIcon;
 
@@ -23,6 +29,9 @@ namespace _Members.LYG.UI
                 private static readonly int WidthId = Shader.PropertyToID("_HologramWidth");
                 private static readonly int OpacityId = Shader.PropertyToID("_HologramOpacity");
                 private static readonly int FlashId = Shader.PropertyToID("_FlashStrength");
+                private static readonly int LineId = Shader.PropertyToID("_TransitionLine");
+                private static readonly int LineProgressId = Shader.PropertyToID("_LineProgress");
+                private static readonly int ConnectorId = Shader.PropertyToID("_ConnectorExtension");
                 private static readonly int ChargeId = Shader.PropertyToID("_ChargeAmount");
 
                 private Image _frame;
@@ -36,6 +45,11 @@ namespace _Members.LYG.UI
                 private float _width = 1f;
                 private float _opacity = 1f;
                 private float _flash;
+                private float _line;
+                private float _lineProgress = 1f;
+                private float _lineStart = 1f;
+                private float _connector = 1f;
+                private float _connectorStart = 1f;
                 private bool _readyAfterClosing;
 
                 public DisplayState State { get; private set; } = DisplayState.Ready;
@@ -72,6 +86,9 @@ namespace _Members.LYG.UI
                         Charge = Mathf.Clamp01(charge);
                         _elapsed = 0f;
                         _readyAfterClosing = false;
+                        _connector = cooling ? 0f : 1f;
+                        _line = 0f;
+                        _lineProgress = cooling ? 0f : 1f;
                         SetVisual(cooling ? 0f : 1f, cooling ? 0f : 1f, cooling ? 0f : 1f, 0f);
                 }
 
@@ -90,41 +107,67 @@ namespace _Members.LYG.UI
                         _elapsed = 0f;
                         _readyAfterClosing = !hasCooldown;
                         Charge = 0f;
+
+                        if (_line > 0f)
+                        {
+                                BeginLineFall();
+                                return;
+                        }
+
+                        if (_opacity <= 0f)
+                        {
+                                BeginRetraction();
+                                return;
+                        }
+
                         SetVisual(1f, 1f, 1f, 0.6f);
                 }
 
                 public void PlayStartup()
                 {
                         Charge = 1f;
-                        if (State == DisplayState.Closing)
+                        if (State == DisplayState.Closing || State == DisplayState.LineFalling || State == DisplayState.Retracting)
                         {
                                 _readyAfterClosing = true;
                                 return;
                         }
-                        
-                        if (State == DisplayState.Ready || State == DisplayState.Opening)
+
+                        if (State == DisplayState.Ready || State == DisplayState.Opening || State == DisplayState.LineRising || State == DisplayState.Raising)
                                 return;
-                        
-                        State = DisplayState.Opening;
+
+                        State = DisplayState.Raising;
                         _elapsed = 0f;
-                        
-                        SetVisual(0.012f, 0.015f, 1f, 1f);
+                        _connectorStart = _connector;
+                        SetVisual(0f, 0f, 0f, 0f);
                 }
 
                 private void Update()
                 {
-                        if (State != DisplayState.Closing && State != DisplayState.Opening)
+                        if (State == DisplayState.Ready || State == DisplayState.Cooling)
                                 return;
 
                         _elapsed += Time.unscaledDeltaTime;
 
-                        if (State == DisplayState.Closing)
+                        switch (State)
                         {
-                                UpdateShutdown();
-                        }
-                        else
-                        {
-                                UpdateStartup();
+                                case DisplayState.Closing:
+                                        UpdateShutdown();
+                                        break;
+                                case DisplayState.Retracting:
+                                        UpdateRetraction();
+                                        break;
+                                case DisplayState.Raising:
+                                        UpdateConnectorRise();
+                                        break;
+                                case DisplayState.LineFalling:
+                                        UpdateLineFall();
+                                        break;
+                                case DisplayState.LineRising:
+                                        UpdateLineRise();
+                                        break;
+                                case DisplayState.Opening:
+                                        UpdateStartup();
+                                        break;
                         }
                 }
 
@@ -132,29 +175,105 @@ namespace _Members.LYG.UI
                 {
                         float t = Mathf.Clamp01(_elapsed / Mathf.Max(0.02f, shutdownDuration));
                         float collapse = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / 0.65f));
-                        float pinch = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((t - 0.65f) / 0.35f));
+                        _line = collapse >= 0.999f ? 1f : 0f;
+                        _lineProgress = 1f;
 
-                        SetVisual(Mathf.Lerp(1f, 0.012f, collapse), Mathf.Lerp(1f, 0.015f, pinch),
-                                1f - pinch, Mathf.Sin(t * Mathf.PI));
+                        SetVisual(1f, Mathf.Lerp(1f, 0.015f, collapse), 1f, Mathf.Sin(t * Mathf.PI));
+
+                        if (t < 1f)
+                                return;
+
+                        BeginLineFall();
+                }
+
+                private void BeginLineFall()
+                {
+                        if (_lineProgress <= 0f)
+                        {
+                                BeginRetraction();
+                                return;
+                        }
+
+                        State = DisplayState.LineFalling;
+                        _elapsed = 0f;
+                        _line = 1f;
+                        _lineStart = _lineProgress;
+                        SetVisual(1f, 0.015f, 1f, 0.6f);
+                }
+
+                private void UpdateLineFall()
+                {
+                        float t = Mathf.Clamp01(_elapsed / Mathf.Max(0.02f, lineTravelDuration));
+                        _lineProgress = Mathf.Lerp(_lineStart, 0f, t * t);
+                        Apply();
+
+                        if (t < 1f)
+                                return;
+
+                        BeginRetraction();
+                }
+
+                private void BeginRetraction()
+                {
+                        State = DisplayState.Retracting;
+                        _elapsed = 0f;
+                        _connectorStart = _connector;
+                        _line = 0f;
+                        _lineProgress = 0f;
+                        SetVisual(0f, 0f, 0f, 0f);
+                }
+
+                private void UpdateRetraction()
+                {
+                        float t = Mathf.Clamp01(_elapsed / Mathf.Max(0.02f, connectorDuration));
+                        _connector = Mathf.Lerp(_connectorStart, 0f, Mathf.SmoothStep(0f, 1f, t));
+                        Apply();
 
                         if (t < 1f)
                                 return;
 
                         State = DisplayState.Cooling;
-                        
-                        SetVisual(0f, 0f, 0f, 0f);
-
                         if (_readyAfterClosing)
                                 PlayStartup();
+                }
+
+                private void UpdateConnectorRise()
+                {
+                        float t = Mathf.Clamp01(_elapsed / Mathf.Max(0.02f, connectorDuration));
+                        _connector = Mathf.Lerp(_connectorStart, 1f, Mathf.SmoothStep(0f, 1f, t));
+                        Apply();
+
+                        if (t < 1f)
+                                return;
+
+                        State = DisplayState.LineRising;
+                        _elapsed = 0f;
+                        _line = 1f;
+                        _lineProgress = 0f;
+                        SetVisual(1f, 0.015f, 1f, 1f);
+                }
+
+                private void UpdateLineRise()
+                {
+                        float t = Mathf.Clamp01(_elapsed / Mathf.Max(0.02f, lineTravelDuration));
+                        _lineProgress = 1f - Mathf.Pow(1f - t, 3f);
+                        Apply();
+
+                        if (t < 1f)
+                                return;
+
+                        State = DisplayState.Opening;
+                        _elapsed = 0f;
+                        _line = 0f;
+                        SetVisual(1f, 0.015f, 1f, 1f);
                 }
 
                 private void UpdateStartup()
                 {
                         float t = Mathf.Clamp01(_elapsed / Mathf.Max(0.02f, startupDuration));
-                        float spread = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / 0.3f));
-                        float expand = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((t - 0.3f) / 0.7f));
+                        float spread = Mathf.SmoothStep(0f, 1f, t);
 
-                        SetVisual(Mathf.Lerp(0.012f, 1f, expand), Mathf.Lerp(0.015f, 1f, spread), 1f, 1f - t);
+                        SetVisual(1f, Mathf.Lerp(0.015f, 1f, spread), 1f, 1f - t);
 
                         if (t < 1f)
                                 return;
@@ -235,7 +354,7 @@ namespace _Members.LYG.UI
                         Vector3 scale = new Vector3(_width, _height, 1f);
                         content.localScale = Vector3.Scale(_contentScale, scale);
                         content.localPosition = origin + Vector3.Scale(_contentPosition - origin, scale);
-                        hologramContent.alpha = _contentAlpha * _opacity;
+                        hologramContent.alpha = _contentAlpha * _opacity * (1f - _line);
                 }
 
                 private void WriteProperties(Material material)
@@ -245,6 +364,9 @@ namespace _Members.LYG.UI
                         material.SetFloat(OpacityId, _opacity);
                         material.SetFloat(FlashId, _flash);
                         material.SetFloat(ChargeId, Charge);
+                        material.SetFloat(ConnectorId, _connector);
+                        material.SetFloat(LineId, _line);
+                        material.SetFloat(LineProgressId, _lineProgress);
                 }
         }
 }

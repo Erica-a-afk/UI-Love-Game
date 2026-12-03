@@ -16,14 +16,6 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                         Player.Input.OnJumpHandled += HandleJump;
                 }
 
-                protected override bool OnUpdate()
-                {
-                        var inputDirection = Player.Input.MoveDir;
-                        Player.Mover.SetDirection(inputDirection);
-                        return true;
-                }
-
-
                 public void HandleDash()
                 {
                         Player.ChangeState(PlayerState.DASH);

@@ -11,8 +11,9 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillData
                 [SerializeField] private Sprite uiIcon;
                 [field: SerializeField] public SkillActionSO QSkill { get; private set; }
                 [field: SerializeField] public SkillActionSO ESkill { get; private set; }
+                private SkillActionSO _lastestUsedSkill;
 
-                public void UseSkill(InputType inputType, GameObject owner)
+                public bool TryUseSkill(InputType inputType, GameObject owner)
                 {
                         var skill = inputType switch
                         {
@@ -24,10 +25,12 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillData
                         if (!skill.CanExecute())
                         {
                                 Debug.Log($":::::::::::::IsCooldown = {skill.IsCooldown}:::::::::::::");
-                                return;
+                                return false;
                         }
 
+                        _lastestUsedSkill = skill;
                         skill.Execute(owner);
+                        return true;
                 }
 
                 [CanBeNull]
@@ -39,6 +42,11 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillData
                 public (Sprite, Sprite) GetSkillIcons()
                 {
                         return (QSkill.Icon, ESkill.Icon);
+                }
+
+                public string GetSkillName()
+                {
+                        return _lastestUsedSkill.Name;
                 }
                 
                 public void StopSkill()

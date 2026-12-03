@@ -18,8 +18,6 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                                 return false;
                         }
 
-                        Player.Mover.SetDirection(inputDirection);
-
                         Vector3 mouseWorldPosition = Player.Input.GetWorldMousePosition();
                         var direction = ((Vector2)(mouseWorldPosition - Player.transform.position)).normalized;
 

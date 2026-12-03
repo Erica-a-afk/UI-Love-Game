@@ -14,6 +14,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 public SkillSetSO CurrentSkillSet { get; private set; }
                 public event Action SkillSetChanged;
                 public event Action<int> UINumChanged;
+                public event Action OnSkillUsed;
                 public int CurrentUINum => SkillSets.IndexOf(CurrentSkillSet) + 1;
 
                 public void ResetSkill()
@@ -49,12 +50,14 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 public void UseQSkill()
                 {
-                        CurrentSkillSet?.UseSkill(InputType.Q, Owner.gameObject);
+                        if (CurrentSkillSet?.TryUseSkill(InputType.Q, Owner.gameObject) ?? false) 
+                                OnSkillUsed?.Invoke();
                 }
 
                 public void UseESkill()
                 {
-                        CurrentSkillSet?.UseSkill(InputType.E, Owner.gameObject);
+                        if (CurrentSkillSet?.TryUseSkill(InputType.E, Owner.gameObject) ?? false)
+                                OnSkillUsed?.Invoke();
                 }
         }
 }

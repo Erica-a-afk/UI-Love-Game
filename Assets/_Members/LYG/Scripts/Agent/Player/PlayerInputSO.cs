@@ -22,12 +22,6 @@ namespace _Members.LYG.Scripts.Agent.Player
                 
                 public void OnMove(InputAction.CallbackContext context)
                 {
-                        if (context.canceled)
-                                MoveDir = Vector2.zero;
-                        
-                        if (!CanMove)
-                                return;
-                        
                         MoveDir = context.ReadValue<Vector2>();
                         LastMoveDir = MoveDir != Vector2.zero ? MoveDir : LastMoveDir;
                         OnMoveHandled?.Invoke();

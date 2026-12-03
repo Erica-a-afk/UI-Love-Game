@@ -14,12 +14,16 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                 [SerializeField, Min(0.01f)] private float _wipeDuration = 0.24f;
 
                 private PlayerEffectModule _activeEffectModule;
+                private SceneQSpriteWipeEffectAction _activeEffect;
+                private GameObject _activeOwner;
                 private float _previousTimeScale;
                 private int _castVersion;
+                private bool _castActive;
+                private bool _ownsTimeScale;
 
                 public override bool CanExecute()
                 {
-                        return !IsCooldown && !IsUsing;
+                        return !IsCooldown && !IsUsing && !_castActive;
                 }
 
                 public override void Execute(GameObject owner)
@@ -29,41 +33,60 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
 
                         Camera camera = Camera.main;
                         Mouse mouse = Mouse.current;
-                        if (!camera || mouse == null)
+                        if (!camera || mouse == null || !owner.activeInHierarchy ||
+                            !owner.TryGetComponent(out Rigidbody2D body) || !body.simulated ||
+                            !owner.TryGetComponent(out CapsuleCollider2D capsule) || !capsule.enabled || capsule.isTrigger)
                                 return;
 
-                        Vector2 worldPos = camera.ScreenToWorldPoint(mouse.position.ReadValue());
-                        base.Execute(owner);
-                        PlaySkill(owner, worldPos).Forget();
-                }
-
-                private async UniTask PlaySkill(GameObject owner, Vector2 destination)
-                {
-                        PlayerEffectModule effects = owner.TryGetComponent(out PlayerController player)
-                                ? player.Effecter : null;
-                        var effect = effects && effects.isActiveAndEnabled
-                                ? effects.EffectStructs?.Find(static entry => entry.efEnum == PlayerEffectType.SceneQ).action
-                                        as SceneQSpriteWipeEffectAction
-                                : null;
-                        if (!effect)
-                        {
-                                Teleport(owner, destination);
-                                SkillEnd();
+                        Ray mouseRay = camera.ScreenPointToRay(mouse.position.ReadValue());
+                        var playerPlane = new Plane(Vector3.forward, owner.transform.position);
+                        if (!playerPlane.Raycast(mouseRay, out float distance))
                                 return;
-                        }
-
+                        Vector2 worldPos = mouseRay.GetPoint(distance);
                         int castVersion = ++_castVersion;
-                        _activeEffectModule = effects;
-                        _previousTimeScale = Time.timeScale;
+                        _activeOwner = owner;
+                        _castActive = true;
                         IsUsing = true;
-
                         try
                         {
+                                base.Execute(owner);
+                        }
+                        catch
+                        {
+                                if (IsCurrentCast(castVersion))
+                                        EndCast();
+                                throw;
+                        }
+                        if (IsCurrentCast(castVersion))
+                                PlaySkill(owner, worldPos, castVersion).Forget();
+                }
+
+                private async UniTask PlaySkill(GameObject owner, Vector2 destination, int castVersion)
+                {
+                        try
+                        {
+                                if (!IsCurrentCast(castVersion) || !owner || !owner.activeInHierarchy)
+                                        return;
+                                PlayerEffectModule effects = owner.TryGetComponent(out PlayerController player) ? player.Effecter : null;
+                                var effect = effects && effects.isActiveAndEnabled
+                                        ? effects.EffectStructs?.Find(static entry => entry.efEnum == PlayerEffectType.SceneQ).action
+                                                as SceneQSpriteWipeEffectAction
+                                        : null;
+                                if (!effect)
+                                {
+                                        Teleport(owner, destination);
+                                        return;
+                                }
+
+                                _activeEffectModule = effects;
+                                _activeEffect = effect;
                                 effect.SetDuration(_wipeDuration);
                                 effects.Execute(PlayerEffectType.SceneQ);
 
                                 if (effect.CanRender)
                                 {
+                                        _previousTimeScale = Time.timeScale;
+                                        _ownsTimeScale = true;
                                         Time.timeScale = 0f;
                                         if (!await WaitForWipe(effect, castVersion))
                                                 return;
@@ -80,27 +103,30 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                         }
                         finally
                         {
-                                if (castVersion == _castVersion)
+                                if (IsCurrentCast(castVersion))
                                         EndCast();
                         }
-
-                        SkillEnd();
                 }
 
                 private async UniTask<bool> WaitForWipe(SceneQSpriteWipeEffectAction effect, int castVersion)
                 {
-                        while (!effect.IsPhaseComplete)
+                        while (true)
                         {
-                                await UniTask.NextFrame(PlayerLoopTiming.LastPreLateUpdate);
-                                if (castVersion != _castVersion || !_activeEffectModule ||
+                                if (!IsCurrentCast(castVersion) || !_activeOwner || !_activeOwner.activeInHierarchy || !_activeEffectModule ||
                                     !_activeEffectModule.isActiveAndEnabled || !effect || !effect.CanRender)
                                         return false;
+                                if (effect.IsPhaseComplete)
+                                        return true;
 
                                 // 피격 연출이 Update에서 바꾼 배율을 다음 물리 스텝 전에 다시 고정합니다.
                                 Time.timeScale = 0f;
+                                await UniTask.NextFrame(PlayerLoopTiming.LastPreLateUpdate);
                         }
+                }
 
-                        return true;
+                private bool IsCurrentCast(int castVersion)
+                {
+                        return _castActive && castVersion == _castVersion;
                 }
 
                 private void Teleport(GameObject owner, Vector2 destination)
@@ -110,13 +136,12 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                                 return;
 
                         Physics2D.SyncTransforms();
-                        int groundLayers = owner.TryGetComponent(out PlayerController player)
-                                ? player.GroundChecker?.WhatIsGround.value ?? 0
-                                : 0;
-                        if (groundLayers == 0)
-                                groundLayers = LayerMask.GetMask("Ground");
+                        // 접지 레이어와 벽 레이어가 달라도 실제 플레이어 충돌 설정으로 검사합니다.
+                        int obstacleLayers = Physics2D.GetLayerCollisionMask(capsule.gameObject.layer);
+                        obstacleLayers |= capsule.includeLayers.value | body.includeLayers.value;
+                        obstacleLayers &= ~(capsule.excludeLayers.value | body.excludeLayers.value);
 
-                        Vector2 landing = new LandingSearch(capsule, body.position, groundLayers)
+                        Vector2 landing = new LandingSearch(capsule, body.position, obstacleLayers)
                                 .FindNearest(destination, body.position);
                         body.position = landing;
                         Transform playerTransform = owner.transform;
@@ -125,8 +150,11 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
 
                 public override void StopImmediately()
                 {
-                        if (ReferenceEquals(_activeEffectModule, null))
+                        if (!_castActive)
+                        {
+                                IsUsing = false;
                                 return;
+                        }
 
                         ++_castVersion;
                         EndCast();
@@ -135,10 +163,29 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                 private void EndCast()
                 {
                         var effects = _activeEffectModule;
+                        var effect = _activeEffect;
+                        bool restoreTimeScale = _ownsTimeScale;
+                        float previousTimeScale = _previousTimeScale;
                         _activeEffectModule = null;
+                        _activeEffect = null;
+                        _activeOwner = null;
+                        _castActive = false;
+                        _ownsTimeScale = false;
                         IsUsing = false;
-                        Time.timeScale = _previousTimeScale;
-                        effects.EndEffect(PlayerEffectType.SceneQ);
+                        try
+                        {
+                                if (effects)
+                                        effects.EndEffect(PlayerEffectType.SceneQ);
+                                else if (effect)
+                                        effect.EndEffect();
+                        }
+                        finally
+                        {
+                                if (restoreTimeScale)
+                                        Time.timeScale = previousTimeScale;
+                                // 성공/중단/이펙트 소실 모두 기존 Q 스킬 상태에 종료를 한 번 알립니다.
+                                SkillEnd();
+                        }
                 }
 
                 private void OnDisable()
@@ -154,16 +201,20 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                         private const float AngleStep = 2f * Mathf.PI / DirectionCount;
 
                         private readonly PhysicsScene2D _physicsScene;
+                        private readonly CapsuleCollider2D _capsule;
+                        private readonly Rigidbody2D _body;
                         private readonly ContactFilter2D _filter;
                         private readonly Vector2 _centerOffset;
                         private readonly Vector2 _size;
                         private readonly CapsuleDirection2D _capsuleDirection;
                         private readonly float _rotation;
-                        private readonly Collider2D[] _overlaps = new Collider2D[1];
+                        private readonly List<Collider2D> _overlaps = new(16);
                         private readonly List<GroundOutline> _outlines = new();
 
-                        public LandingSearch(CapsuleCollider2D capsule, Vector2 origin, int groundLayers)
+                        public LandingSearch(CapsuleCollider2D capsule, Vector2 origin, int obstacleLayers)
                         {
+                                _capsule = capsule;
+                                _body = capsule.attachedRigidbody;
                                 Transform transform = capsule.transform;
                                 _physicsScene = capsule.gameObject.scene.GetPhysicsScene2D();
                                 _centerOffset = (Vector2)transform.TransformPoint(capsule.offset) - origin;
@@ -174,16 +225,17 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                                 _rotation = transform.eulerAngles.z;
 
                                 var filter = new ContactFilter2D { useTriggers = false };
-                                filter.SetLayerMask(groundLayers);
+                                filter.SetLayerMask(obstacleLayers);
                                 _filter = filter;
 
                                 foreach (var composite in Object.FindObjectsByType<CompositeCollider2D>(FindObjectsSortMode.None))
                                 {
                                         if (!composite.enabled || composite.isTrigger ||
                                             composite.geometryType != CompositeCollider2D.GeometryType.Outlines ||
-                                            (groundLayers & (1 << composite.gameObject.layer)) == 0 ||
+                                            (obstacleLayers & (1 << composite.gameObject.layer)) == 0 ||
                                             composite.gameObject.scene.GetPhysicsScene2D() != _physicsScene ||
-                                            (composite.attachedRigidbody && !composite.attachedRigidbody.simulated))
+                                            (composite.attachedRigidbody && !composite.attachedRigidbody.simulated) ||
+                                            !IsObstacle(composite))
                                                 continue;
 
                                         _outlines.Add(new GroundOutline(composite));
@@ -271,8 +323,12 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                         private bool CanLand(Vector2 position)
                         {
                                 Vector2 center = position + _centerOffset;
-                                if (_physicsScene.OverlapCapsule(center, _size, _capsuleDirection, _rotation, _filter, _overlaps) > 0)
-                                        return false;
+                                int count = _physicsScene.OverlapCapsule(center, _size, _capsuleDirection, _rotation, _filter, _overlaps);
+                                for (int i = 0; i < count; i++)
+                                {
+                                        if (IsObstacle(_overlaps[i]))
+                                                return false;
+                                }
 
                                 foreach (var outline in _outlines)
                                 {
@@ -281,6 +337,14 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                                 }
 
                                 return true;
+                        }
+
+                        private bool IsObstacle(Collider2D collider)
+                        {
+                                // 검사 레이어에 Player가 포함돼도 자기 자신의 콜라이더는 제외합니다.
+                                if (!collider || collider == _capsule || (_body && collider.attachedRigidbody == _body))
+                                        return false;
+                                return !Physics2D.GetIgnoreCollision(_capsule, collider);
                         }
 
                         private static Vector2 GetDirection(float angle)

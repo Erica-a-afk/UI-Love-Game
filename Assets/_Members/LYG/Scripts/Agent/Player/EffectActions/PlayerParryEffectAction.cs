@@ -17,6 +17,7 @@ namespace _Members.LYG.Scripts.Agent.Player.EffectActions
 
                 private void ParryEffect()
                 {
+                        
                         GameObject  go = Instantiate(particle, playerEffect.transform);
                         go.transform.position = playerEffect.transform.position;
                 }
