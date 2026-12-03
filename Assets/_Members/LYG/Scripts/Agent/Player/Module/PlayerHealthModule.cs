@@ -28,9 +28,9 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 private PlayerRenderer re;
                 private PlayerEffectModule _effects;
 
-                public GameObject LastAttacker { get; private set; }
-                public GameObject AttackTrier { get; private set; }
-
+                public DamageData LastDamageData { get; private set; }
+                public DamageData TrierDamageData { get; private set; }
+                
                 public int Health
                 {
                         get => _health;
@@ -87,9 +87,9 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 }
 
 
-                public bool CanDamage(GameObject attacker)
+                public bool CanDamage(DamageData damageData)
                 {
-                        AttackTrier = attacker;
+                        TrierDamageData = damageData;
                         if (IsParry)
                         {
                                 Owner.GetModule<IEffectModule>().Execute(PlayerEffectType.Parry);
@@ -116,7 +116,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                         int previousHealth = Health;
                         float damageReduction = Mathf.Clamp01(PlayerManager.GetStat(StatType.DamageReduction));
                         Health -= Mathf.RoundToInt(damageData.Damage * (1f - damageReduction));
-                        LastAttacker = damageData.Attacker;
+                        LastDamageData = damageData;
                 }
 
                 public void Heal(int healAmount)

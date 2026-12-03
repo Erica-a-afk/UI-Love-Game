@@ -60,7 +60,7 @@ namespace _Members.LYG.Scripts.Agent.Player
 
                 public void ApplyDamage(DamageData damageData)
                 {
-                        if (!Health.CanDamage(damageData.Attacker)) return;
+                        if (!Health.CanDamage(damageData)) return;
                         if (!Mathf.Approximately(PlayerManager.GetStat(StatType.Shield), 0f))
                         {
                                 PlayerManager.RemoveBuff("Main Q");
