@@ -142,6 +142,10 @@ PrefabInstance:
       propertyPath: dialogueManager
       value: 
       objectReference: {fileID: 2083177547}
+    - target: {fileID: 846195469600972710, guid: 26509fa6fc4cd714aa2c2e1e21f7a2b4, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 4470770449311741857, guid: 10f06f41a89d41d43b9f0d7e1e03c1ff, type: 3}
     - target: {fileID: 2050458126632222183, guid: 26509fa6fc4cd714aa2c2e1e21f7a2b4, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.66914
@@ -214,6 +218,18 @@ PrefabInstance:
       propertyPath: 'characterPositionPoints.Array.data[5]'
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 2676484220906951683, guid: 26509fa6fc4cd714aa2c2e1e21f7a2b4, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 4148023920394844618, guid: 619178ed5e8ac7e428ddd976ee38cf24, type: 3}
+    - target: {fileID: 2799507319735501431, guid: 26509fa6fc4cd714aa2c2e1e21f7a2b4, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -7411974349392773033, guid: fdfc133f77af54f4fb8cc11ead194a0e, type: 3}
+    - target: {fileID: 3328953050952701418, guid: 26509fa6fc4cd714aa2c2e1e21f7a2b4, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -7773003713564355736, guid: 72e2ba0130d29744087382eb55e31534, type: 3}
     - target: {fileID: 3691028089319411923, guid: 26509fa6fc4cd714aa2c2e1e21f7a2b4, type: 3}
       propertyPath: m_Icon
       value: 
@@ -222,6 +238,14 @@ PrefabInstance:
       propertyPath: m_Icon
       value: 
       objectReference: {fileID: -5442936267250999957, guid: 0000000000000000d000000000000000, type: 0}
+    - target: {fileID: 4252428176079107825, guid: 26509fa6fc4cd714aa2c2e1e21f7a2b4, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 4148023920394844618, guid: 619178ed5e8ac7e428ddd976ee38cf24, type: 3}
+    - target: {fileID: 4672025862870086215, guid: 26509fa6fc4cd714aa2c2e1e21f7a2b4, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 4148023920394844618, guid: 619178ed5e8ac7e428ddd976ee38cf24, type: 3}
     - target: {fileID: 4999597056237609589, guid: 26509fa6fc4cd714aa2c2e1e21f7a2b4, type: 3}
       propertyPath: exitPoint
       value: 
@@ -258,6 +282,22 @@ PrefabInstance:
       propertyPath: m_Icon
       value: 
       objectReference: {fileID: -5442936267250999957, guid: 0000000000000000d000000000000000, type: 0}
+    - target: {fileID: 6565866732322506295, guid: 26509fa6fc4cd714aa2c2e1e21f7a2b4, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -3084667389435923962, guid: 6045f1ced99ff29428ba192915e09c7a, type: 3}
+    - target: {fileID: 6757078576863153723, guid: 26509fa6fc4cd714aa2c2e1e21f7a2b4, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -3084667389435923962, guid: 6045f1ced99ff29428ba192915e09c7a, type: 3}
+    - target: {fileID: 6803597484243864004, guid: 26509fa6fc4cd714aa2c2e1e21f7a2b4, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -138416896358893855, guid: da2b51ab284d26d40a2c0928181b8cb2, type: 3}
+    - target: {fileID: 7654781837873063333, guid: 26509fa6fc4cd714aa2c2e1e21f7a2b4, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -3084667389435923962, guid: 6045f1ced99ff29428ba192915e09c7a, type: 3}
     - target: {fileID: 8543477908784581167, guid: 26509fa6fc4cd714aa2c2e1e21f7a2b4, type: 3}
       propertyPath: exitPoint
       value: 
@@ -294,6 +334,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: TextBoxSystem_Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 8780405882052503273, guid: 26509fa6fc4cd714aa2c2e1e21f7a2b4, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 6847003543216145163, guid: 871582dc4f0f424429e16dc4627a017a, type: 3}
+    - target: {fileID: 9211431140379959551, guid: 26509fa6fc4cd714aa2c2e1e21f7a2b4, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -8829503319273756246, guid: 3bc43463c4f8eff4d83b92f9071b1fe8, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -680,6 +728,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5326135991117677359, guid: 8d7a48f79bfad994994ea771c9953ab3, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 6847003543216145163, guid: 871582dc4f0f424429e16dc4627a017a, type: 3}
     - target: {fileID: 9052910866172549490, guid: 8d7a48f79bfad994994ea771c9953ab3, type: 3}
       propertyPath: m_Name
       value: FrontAllFadeCanvas

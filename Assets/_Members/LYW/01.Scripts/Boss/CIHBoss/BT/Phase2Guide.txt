@@ -1,0 +1,94 @@
+CIH 보스 2페 변경사항과 코드 안내
+
+이번 변경은 이 BT 폴더 안에만 있습니다.
+기존 사용자 스크립트, 1페 CIHBossBT, 원본 운석/참격/레이저 프리팹은 수정하지 않았습니다.
+
+공격 순서
+1. 화면 안 무작위 위치에 4갈래 참격 4~6회 -> 8갈래 참격 3~5회.
+   기존 BT에 저장된 소환 간격 1초를 유지했습니다.
+2. 화면 상단 전체에서 5초 동안 0.1초마다 바이러스 운석.
+   화면 꼭대기와 각 운석 소환 시점의 플레이어 Y 사이에서 무작위 높이를 정해 감속·정지하고, 0.35초 후 작은 운석 4개가 상하좌우 + 모양으로 한 번만 분열합니다.
+   작은 운석 크기는 부모의 45%, 속도는 부모의 1.2배입니다.
+   작은 운석은 지면을 무시하며 상하좌우 화면 밖으로 나가면 삭제됩니다. 꼬리도 각 발사 방향을 따라갑니다.
+3. 양 끝에서 01 파티클 방벽이 올라오고 안쪽으로 좁혀오는 동안 1갈래 참격 20~25회.
+   기존 BT에 저장된 참격 간격 0.3초를 유지했습니다.
+4. 기존 붉은/검은 레이저를 보스 위치에서 플레이어를 향해 발사.
+   방향은 충전을 시작할 때 정하고 고정합니다. 충전 중에는 데미지가 없습니다.
+5. 레이저 효과가 끝나면 0.75초 대기 -> BossState.Chase -> 그로기 6초 -> Idle -> 다음 공격.
+
+BT에서 조절하는 값
+- Phase2 LazerSlash: Interval.
+- Phase2 VirusMeteor: Duration, Interval, Speed.
+  정지 높이는 각 운석 소환 시점에 화면 꼭대기와 플레이어 Y 사이에서 무작위로 정합니다. 고정 SplitHeight는 사용하지 않습니다.
+  정지 후 대기는 Phase2VirusMeteor 컴포넌트의 pauseTime으로 조절하며 기본 0.35초입니다.
+- Phase2 Wall Slashes:
+  WallBounds.x = 왼쪽 시작 월드 X, WallBounds.y = 오른쪽 시작 월드 X.
+  기본값 (-10, 10). 카메라/맵의 실제 X 범위에 맞춰 조절하세요.
+  FinalHalfWidth = 마지막 중앙에서 각 방벽까지 거리. 기본 2.5이므로 최종 방벽 중심 간격 5.
+  CloseTime = 좁혀오는 시간, 기본 6초.
+  Interval = 1갈래 참격 소환 간격.
+- Phase2 Destruction Beam: Damage, Animation.
+- 두 Wait 노드: 공격 후 0.75초 / Chase 그로기 6초.
+- 모든 Action의 Boss와 Target은 기존 블랙보드 연결을 유지했습니다.
+- ViewCamera를 비워두면 Camera.main을 사용합니다.
+- Animation은 기존 HashDataSO를 이어받았습니다. HashName은 해당 Animator 상태 이름이어야 합니다.
+
+새 스크립트 6개
+- Phase2LazerSlashAction.cs: 4갈래/8갈래 소환 횟수와 간격, 공격 애니메이션.
+- Phase2VirusMeteorAction.cs: 5초 유성우 소환, 화면 상단 무작위 위치, 애니메이션.
+- Phase2VirusMeteor.cs: 낙하, 4갈래 분열, 작은 운석 이동, 플레이어 피격, 삭제.
+- Phase2WallSlashesAction.cs: 양쪽 방벽 생성과 이동, 1갈래 다중 참격 소환.
+- Phase2ParticleWall.cs: 01 파티클을 위로 분출, 접촉 데미지와 0.3초 피격 간격.
+- Phase2BeamAction.cs: 기존 레이저 조준/재생, 충전 구간 제외한 플레이어 피격, 종료 정리.
+
+새 프리팹 2개
+- Phase2VirusMeteor.prefab: 원본 운석의 외형을 복사하고 기존 VirusMeteor 대신 새 분열 컴포넌트를 사용.
+- Phase2ParticleWall.prefab: 원본 운석의 01 파티클을 복사하고 위로 분출하도록 사용.
+둘의 damage 필드가 기본 10입니다.
+
+수정한 기존 파일
+- CIHBossPH2BT.asset 하나. 공격 Action 4개 교체, 필요한 프리팹 참조 연결.
+  공격은 순차 실행 그룹으로 정리하고, 마지막 0.75초 대기와 Chase 6초 그로기를 연결했습니다.
+  나머지 기존 C# 파일은 수정하지 않았습니다.
+
+이해하는 순서
+1. Phase2LazerSlashAction의 OnStart -> OnUpdate -> Spawn -> OnEnd.
+   준비 -> 매 프레임 시간 확인 -> 소환 -> 종료 정리 순서입니다.
+2. Phase2VirusMeteorAction의 Spawn과 Phase2VirusMeteor의 Update/Split.
+   Vector2 속도 * Time.deltaTime으로 이동하고, for문으로 작은 운석 4개를 만듭니다.
+3. Phase2WallSlashesAction의 Mathf.Lerp로 방벽 X 좌표가 점차 바뀌는 부분.
+4. Phase2ParticleWall과 Phase2BeamAction의 Overlap으로 플레이어만 골라 데미지를 주는 부분.
+
+필요한 개념은 변수, if, for, List, Vector2/3, Instantiate/Destroy, 델리게이트/이벤트,
+BT의 Running/Success/Failure, Time.time과 Time.deltaTime, 간단한 Physics2D 겹침 검사입니다.
+새 코드는 이 범위에서 읽을 수 있게 했지만, 기존 레이저 셰이더와 화면 캡처 구현은 별도 심화 내용입니다.
+
+이전 작성/수정 기록에서 확인한 주요 게임 스크립트
+[CIH 공격]
+LazerSlashAction, VirusMeteorAction, SinglePathMultiSlashAction, SpaceStrikeAction.
+[레이저]
+SkywardBeamEffect, SkywardBeamHitbox, SkywardBeamDemo.
+[화면 가르기]
+ScreenSlashEffect, ScreenSlashDemo.
+[기사 이동 보정]
+TrojanBossMotionPolish, PolishedChaseAction, PolishedFaceTargetAction,
+PolishedPlayAnimationAction, PolishedStopAllAction, TrojanMotionDemoTarget,
+RandomTrySelector, SplitAttackRangeAction.
+[기사 애니메이션과 검 피격]
+KnightBossLibrary, KnightSpriteFacing, TrojanSwordHitbox.
+[이전 FSM 예제/설치 도구]
+KnightFsmController, KnightActionState, KnightLoopState, KnightFsmDemo, KnightFsmSetup.
+[이전 버전]
+KnightBossMotion2D 등 초기 모델/스프라이트 실행 코드.
+FormChangeAction, TrojanHorseBossController에는 기존 작업 중 수정 참여 기록이 있습니다.
+삭제되었거나 이전 버전 폴더에만 있는 파일도 포함되어 있으므로 모두 현재 씬에서 쓰인다는 뜻은 아닙니다.
+사용자의 AgentRenderer, AgentHealth, VirusMeteor, LazerSlash, Slashes, ChangeBtAction 등과는 구분합니다.
+임시 검증 코드, 프레임 렌더링/내보내기 도구와 외부 라이브러리는 이 게임 기능 목록에서 제외했습니다.
+
+검증
+분리한 Unity 프로젝트에서 컴파일, 2페 BT 런타임 빌드와 순서/대기시간을 확인했습니다.
+Play Mode에서 Action 콜백, 4/8갈래 횟수/순서, 화면 전체 소환,
+운석 감속 정지 후 상하좌우 4갈래 단발 분열, 플레이어 한정 피격, 방벽 이동/재피격 간격,
+레이저 조준/충전 중 무피격/재피격 간격을 확인했습니다.
+실제 BTScene에서 보스전을 처음부터 끝까지 플레이하거나 시각적 밸런스를 검수하지는 않았습니다.
+기존 공유 애니메이션의 이벤트 이름 불일치 문제는 이 작업에서 수정하지 않았습니다.

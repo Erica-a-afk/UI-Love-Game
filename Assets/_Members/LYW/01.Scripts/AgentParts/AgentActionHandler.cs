@@ -55,7 +55,7 @@ namespace _Members.LYW._01.Scripts.AgentParts
 
                 projectileData.moveDir = Owner.GetModule<AgentMovement>().FacingDirection;
                 
-                var projectile = item.GetComponent<Projectile>();
+                var projectile = item.GetComponent<ProjectileSystem.Projectile>();
                 projectile.Init(projectileData, actionT);
             }
         }

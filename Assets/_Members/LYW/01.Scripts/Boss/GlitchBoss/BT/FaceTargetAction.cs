@@ -42,13 +42,17 @@ public partial class FaceTargetAction : Action
         var targetDir = targetTrm.position - Self.Value.transform.parent.transform.position;
         face = targetDir.normalized;
         
-        if (Self.Value.GetComponentInParent<TrojanHorseBossController>().Facing == (face.x < 0 ? -1 : 1))
+        if (Self.Value.gameObject.transform.parent.TryGetComponent<TrojanHorseBossController>(out var trojan))
         {
-            return Status.Success;
+            if (trojan.Facing == (face.x < 0 ? -1 : 1))
+                return Status.Success;
         }
-        
-        if (Anim == null) 
+
+        if (Anim == null || Anim.Value == null)
+        {
             agentMovement.Flip(face);
+            curState = Status.Success;
+        }
         else
         {
             agentRenderer.PlayAnimation(Anim.Value.HashValue);
