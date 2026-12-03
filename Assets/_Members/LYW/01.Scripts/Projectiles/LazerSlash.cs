@@ -123,7 +123,7 @@ public class LazerSlash : MonoBehaviour
             rb.GetContacts(contacts);
             foreach (var c in contacts)
                 if(c.TryGetComponent(out IDamageable damageable) && c.CompareTag("Player"))
-                    damageable.ApplyDamage(new DamageData(gameObject, 10));
+                    damageable.ApplyDamage(new DamageData(gameObject, 10, c.ClosestPoint(transform.position)));
             
             IS.GenerateImpulse(0.3f);
             
