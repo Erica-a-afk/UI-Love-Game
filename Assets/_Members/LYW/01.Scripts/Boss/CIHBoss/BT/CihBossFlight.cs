@@ -36,7 +36,12 @@ public class CihBossFlight : MonoBehaviour
         renderer = GetComponentInChildren<AgentRenderer>();
         image = renderer.GetComponent<SpriteRenderer>();
         health = GetComponentInChildren<AgentHealth>();
-        bodyCollider = GetComponent<Collider2D>();
+        foreach (var collider in GetComponentsInChildren<Collider2D>())
+        {
+            if (collider.isTrigger || collider.attachedRigidbody != body) continue;
+            bodyCollider = collider;
+            break;
+        }
         originalGravity = body.gravityScale;
         body.gravityScale = 0;
     }
