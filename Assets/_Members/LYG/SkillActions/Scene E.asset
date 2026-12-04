@@ -15,5 +15,6 @@ MonoBehaviour:
   <Name>k__BackingField: "\uBE68\uB9AC \uAC10\uAE30"
   <Cooldown>k__BackingField: 30
   <Icon>k__BackingField: {fileID: -1202557278464244904, guid: 31991cc52c9403249b1e22a02b070dba, type: 3}
-  _bulletPrefab: {fileID: 7437221354371256511, guid: 665e7471a1761f84993073cf44cc4264, type: 3}
-  shootDelay: 0
+  loopTime: 5
+  _bulletPrefab: {fileID: 3146177181590848613, guid: c1ccbc70b9860ab4db83352acf377aa9, type: 3}
+  shootDelay: 0.04

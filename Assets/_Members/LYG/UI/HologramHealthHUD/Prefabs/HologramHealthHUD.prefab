@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4877619688545337977}
   - component: {fileID: 4128746812120614768}
   - component: {fileID: 8847034622100398006}
-  m_Layer: 0
+  m_Layer: 21
   m_Name: Outline
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35,8 +35,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 100, y: 150}
-  m_SizeDelta: {x: 200, y: 300}
+  m_AnchoredPosition: {x: 84.72979, y: 127.094696}
+  m_SizeDelta: {x: 169.4596, y: 254.1894}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4877619688545337977
 CanvasRenderer:
@@ -59,7 +59,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.74, b: 0.71, a: 0.85}
+  m_Color: {r: 1, g: 0.74, b: 0.71, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -101,7 +101,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1773087798175953759}
   - component: {fileID: 4838114951836899211}
-  m_Layer: 0
+  m_Layer: 21
   m_Name: Projection
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -155,7 +155,7 @@ GameObject:
   - component: {fileID: 6688078173034281735}
   - component: {fileID: 8829178089370912983}
   - component: {fileID: 2416833858873069283}
-  m_Layer: 0
+  m_Layer: 21
   m_Name: EmptyBody
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -178,8 +178,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 100, y: 150}
-  m_SizeDelta: {x: 200, y: 300}
+  m_AnchoredPosition: {x: 84.72979, y: 127.094696}
+  m_SizeDelta: {x: 169.4596, y: 254.1894}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8829178089370912983
 CanvasRenderer:
@@ -202,7 +202,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.36, g: 0.12, b: 0.15, a: 0.25}
+  m_Color: {r: 0.36, g: 0.12, b: 0.15, a: 0.7254902}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -230,7 +230,7 @@ GameObject:
   - component: {fileID: 6190724085489463689}
   - component: {fileID: 3886382661003854013}
   - component: {fileID: 7591810999518737146}
-  m_Layer: 0
+  m_Layer: 21
   m_Name: DamageTrail
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -253,8 +253,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 100, y: 150}
-  m_SizeDelta: {x: 200, y: 300}
+  m_AnchoredPosition: {x: 84.72979, y: 127.094696}
+  m_SizeDelta: {x: 169.4596, y: 254.1894}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3886382661003854013
 CanvasRenderer:
@@ -277,7 +277,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.67, b: 0.63, a: 0.4}
+  m_Color: {r: 1, g: 0.67, b: 0.63, a: 0.92156863}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -306,7 +306,7 @@ GameObject:
   - component: {fileID: 3262035817659251506}
   - component: {fileID: 7131736131513223328}
   - component: {fileID: 6598264509961463961}
-  m_Layer: 0
+  m_Layer: 21
   m_Name: Pedestal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -329,7 +329,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 114, y: 50}
+  m_AnchoredPosition: {x: 93, y: 36}
   m_SizeDelta: {x: 200, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3262035817659251506
@@ -400,7 +400,7 @@ GameObject:
   - component: {fileID: 4520891991734118725}
   - component: {fileID: 346173958790788905}
   - component: {fileID: 8188963662422550048}
-  m_Layer: 0
+  m_Layer: 21
   m_Name: HealthFill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -423,8 +423,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 100, y: 150}
-  m_SizeDelta: {x: 200, y: 300}
+  m_AnchoredPosition: {x: 84.72979, y: 127.094696}
+  m_SizeDelta: {x: 169.4596, y: 254.1894}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4520891991734118725
 CanvasRenderer:
@@ -447,7 +447,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.38, b: 0.42, a: 1}
+  m_Color: {r: 1, g: 0.38, b: 0.42, a: 0.7921569}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -489,7 +489,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1903260399900159701}
   - component: {fileID: 4067969293993577122}
-  m_Layer: 0
+  m_Layer: 21
   m_Name: HologramHealthHUD
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -555,7 +555,7 @@ GameObject:
   - component: {fileID: 2036940471993591924}
   - component: {fileID: 2741891615535284132}
   - component: {fileID: 1527591655497882270}
-  m_Layer: 0
+  m_Layer: 21
   m_Name: Glow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -578,8 +578,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 100, y: 150}
-  m_SizeDelta: {x: 200, y: 300}
+  m_AnchoredPosition: {x: 84.72979, y: 127.094696}
+  m_SizeDelta: {x: 169.4596, y: 254.1894}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2036940471993591924
 CanvasRenderer:
@@ -602,7 +602,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 0.29, b: 0.33, a: 0.9}
+  m_Color: {r: 1, g: 0.29, b: 0.33, a: 0.8862745}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

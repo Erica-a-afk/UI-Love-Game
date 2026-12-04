@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 8387574138365520509}
   - component: {fileID: 6063554335201298447}
   - component: {fileID: 8134071859606949729}
-  - component: {fileID: 9009851836956190556}
   - component: {fileID: 906461149620721640}
   m_Layer: 0
   m_Name: PlayerCam
@@ -56,11 +55,11 @@ MonoBehaviour:
   m_StreamingVersion: 20241001
   m_LegacyPriority: 0
   Target:
-    TrackingTarget: {fileID: 8196045495824156598}
+    TrackingTarget: {fileID: 0}
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 1
   Lens:
-    FieldOfView: 60
+    FieldOfView: 90
     OrthographicSize: 5
     NearClipPlane: 0.3
     FarClipPlane: 1000
@@ -97,7 +96,7 @@ MonoBehaviour:
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
-  FollowOffset: {x: 0, y: 0, z: -10}
+  FollowOffset: {x: 0, y: 4, z: -10}
 --- !u!114 &8134071859606949729
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -122,29 +121,6 @@ MonoBehaviour:
     FrequencyGain: 1
     Duration: 1
     m_NoiseOffsets: {x: 0, y: 0, z: 0}
---- !u!114 &9009851836956190556
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2737214616275368719}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5eb80d8e62d9d145bb50fb783c0f731, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineTargetGroup
-  PositionMode: 0
-  RotationMode: 0
-  UpdateMethod: 2
-  Targets:
-  - Object: {fileID: 0}
-    Weight: 1
-    Radius: 1
-  - Object: {fileID: 0}
-    Weight: 1
-    Radius: 1
-  m_LegacyTargets: []
 --- !u!114 &906461149620721640
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -159,8 +135,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.CameraScripts.PlayerCamZoom
   player: {fileID: 0}
   boss: {fileID: 0}
-  nearDistance: 6
-  farDistance: 15
-  minSize: 5
-  maxSize: 7
+  nearDistance: 14
+  farDistance: 30
+  nearCameraDistance: 5
+  farCameraDistance: 15
   zoomDuration: 0.25

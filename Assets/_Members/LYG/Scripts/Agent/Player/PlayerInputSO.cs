@@ -11,14 +11,6 @@ namespace _Members.LYG.Scripts.Agent.Player
                 public Vector2 MoveDir { get; private set; }
                 public Vector2 LastMoveDir { get; private set; }
                 public Camera Cam { get; private set; }
-
-                public bool CanMove { get; private set; } = true; 
-
-                public void SetCanMove(bool value)
-                {
-                        CanMove = value;
-                }
-                
                 
                 public void OnMove(InputAction.CallbackContext context)
                 {

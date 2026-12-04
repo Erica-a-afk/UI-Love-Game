@@ -2,6 +2,8 @@
 using _Members.All._GameModule;
 using _Members.LYG.Scripts.Agent.Module;
 using DevLib.ModuleSystem;
+using DevLib.ServiceLocator;
+using DevLib.SoundSystem.Runtime;
 using Unity.Collections;
 using UnityEngine;
 
@@ -10,6 +12,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
         public class PlayerHealthModule : MonoModule
         {
                 [SerializeField]private int _health;
+                [SerializeField]private SoundClipSO _parrySoundClip;
 
                 [field: SerializeField] public int MaxHealth { get; private set; }
                 private float _dashCooldown;
@@ -92,6 +95,8 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                         TrierDamageData = damageData;
                         if (IsParry)
                         {
+                                InvincibleTime = 0.1f;
+                                ServiceLocator.Get<IAudioService>().PlaySfx(_parrySoundClip);
                                 Owner.GetModule<IEffectModule>().Execute(PlayerEffectType.Parry);
                                 return false;
                                 /*switch ((attacker.transform.position - transform.position).x)

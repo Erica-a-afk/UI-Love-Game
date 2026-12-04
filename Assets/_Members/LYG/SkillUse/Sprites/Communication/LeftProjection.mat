@@ -31,11 +31,11 @@ Material:
     m_Floats:
     - _BaseGap: 0.018461538
     - _BaseHeight: 0.02
-    - _BaseLineWidth: 0.9
+    - _BaseLineWidth: 2.6
     - _BaseWidth: 0.72
     - _ChargeAmount: 1
     - _ColorMask: 15
-    - _ConnectorExtension: 1
+    - _ConnectorExtension: 0.533
     - _FlashStrength: 0
     - _GradientPower: 1.4
     - _HologramHeight: 1
@@ -44,9 +44,9 @@ Material:
     - _LineProgress: 1
     - _LineWidth: 0.8
     - _Opacity: 1
-    - _ScanCount: 55
-    - _ScanWidth: 0.4
-    - _StemWidth: 0.055
+    - _ScanCount: 120
+    - _ScanWidth: 2
+    - _StemWidth: 0.16
     - _Stencil: 0
     - _StencilComp: 8
     - _StencilOp: 0

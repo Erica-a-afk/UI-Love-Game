@@ -18,6 +18,16 @@ namespace _Members.LYG.Scripts.Agent.Player
                         Player = FindAnyObjectByType<PlayerController>();
                 }
 
+                public void StopPlayer()
+                {
+                        Player.Stop();
+                }
+
+                public void MovePlayer()
+                {
+                        Player.Play();
+                }
+
                 public static float GetStat(StatType statType)
                 {
                         return Stat.GetStat(statType);

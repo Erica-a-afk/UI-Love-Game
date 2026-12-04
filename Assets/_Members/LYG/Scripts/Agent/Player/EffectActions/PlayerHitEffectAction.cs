@@ -1,6 +1,5 @@
 ﻿using _Members.All._Interface;
 using _Members.LYG.Scripts.Agent.Module;
-using CsvHelper.Configuration.Attributes;
 using UnityEngine;
 
 namespace _Members.LYG.Scripts.Agent.Player.EffectActions
@@ -18,54 +17,125 @@ namespace _Members.LYG.Scripts.Agent.Player.EffectActions
                 private float _hitMaterialTime;
                 private float _vIntensityTime;
                 private float _hitStopTime;
-
                 private float _hitTimeScale;
+                private float _previousTimeScale;
 
+                private bool _isPlaying;
+                private bool _isHitStop;
                 private bool wasStopScreenZoom;
 
                 public override void Execute(IEffectModule module)
                 {
                         base.Execute(module);
 
+                        if (playerEffect == null)
+                                return;
+
+                        EndEffect();
+                        playerEffect.EndEffect(PlayerEffectType.Parry);
                         HitEffect();
                 }
 
                 public override void OnUpdate()
                 {
-                        if (playerEffect == null || hitMaterial == null)
+                        if (!_isPlaying)
+                                return;
+
+                        if (playerEffect == null || !playerEffect.isActiveAndEnabled)
+                        {
+                                EndEffect();
+                                return;
+                        }
+
+                        if (Time.timeScale <= 0f)
                                 return;
 
                         _vIntensityTime += Time.deltaTime;
                         _hitMaterialTime -= Time.deltaTime;
-                        _hitStopTime += Time.unscaledDeltaTime;
-                        _hitTimeScale = Mathf.Clamp(hitStopCurve.Evaluate(_hitStopTime), 0.001f, 1f);
-                        Time.timeScale = _hitTimeScale;
-                        if (_hitMaterialTime <= 0f && playerEffect.CurMaterial == hitMaterial)
-                                playerEffect.CurMaterial = playerEffect.OriginMaterial;
-                        
-                        if(wasStopScreenZoom && _hitStopTime >= hitStopCurve.keys[hitStopCurve.length -1].time)
+
+                        if (_isHitStop)
                         {
-                                wasStopScreenZoom = false;
-                                playerEffect.StopScreenZoom = false;
-                                
+                                _hitStopTime += Time.unscaledDeltaTime;
+                                if (_hitStopTime >= GetDuration(hitStopCurve))
+                                        EndHitStop();
+                                else
+                                {
+                                        _hitTimeScale = _previousTimeScale * Mathf.Clamp(hitStopCurve.Evaluate(_hitStopTime), 0.001f, 1f);
+                                        Time.timeScale = _hitTimeScale;
+                                }
                         }
 
-                        playerEffect.chromaticAberration.intensity.value = vIntensityCurve.Evaluate(_vIntensityTime);
+                        if (_hitMaterialTime <= 0f && hitMaterial != null && playerEffect.CurMaterial == hitMaterial)
+                                playerEffect.CurMaterial = playerEffect.OriginMaterial;
+
+                        if (playerEffect.chromaticAberration != null && vIntensityCurve != null && vIntensityCurve.length > 0)
+                                playerEffect.chromaticAberration.intensity.value = vIntensityCurve.Evaluate(_vIntensityTime);
+
+                        if (!_isHitStop && _hitMaterialTime <= 0f && _vIntensityTime >= GetDuration(vIntensityCurve))
+                                EndEffect();
                 }
 
                 private void HitEffect()
                 {
-                        wasStopScreenZoom = true;
-                        playerEffect.StopScreenZoom = true;
+                        _isPlaying = true;
+                        _previousTimeScale = Time.timeScale;
+                        _hitTimeScale = Time.timeScale;
+                        _isHitStop = Time.timeScale > 0f && GetDuration(hitStopCurve) > 0f;
+                        wasStopScreenZoom = playerEffect.StopScreenZoom;
+                        if (_isHitStop)
+                                playerEffect.StopScreenZoom = true;
+
                         playerEffect.Health.InvincibleTime = invincibleTimeWhenTakeDamage;
                         _hitMaterialTime = invincibleTimeWhenTakeDamage;
-                        playerEffect.CurMaterial = hitMaterial;
+                        if (hitMaterial != null)
+                                playerEffect.CurMaterial = hitMaterial;
+
                         playerEffect.CameraMove.Invoke("GenerateImpulse", 0f);
                         var dir = (playerEffect.Attacker.transform.position - playerEffect.transform.position).x >= 0.0001f ? 1 : -1;
                         playerEffect.Renderer.SetParam("MoveX", dir);
                         playerEffect.Owner.GetModule<IMover>().AddForce(Vector2.right * dir, kbForce, cantMoveTimeAfterTakeDamage);
                         _vIntensityTime = 0f;
                         _hitStopTime = 0f;
+                }
+
+                private void EndHitStop()
+                {
+                        if (!_isHitStop)
+                                return;
+
+                        _isHitStop = false;
+                        if (Mathf.Approximately(Time.timeScale, _hitTimeScale))
+                                Time.timeScale = _previousTimeScale;
+
+                        if (playerEffect != null)
+                                playerEffect.StopScreenZoom = wasStopScreenZoom;
+                }
+
+                public override void EndEffect()
+                {
+                        if (!_isPlaying)
+                                return;
+
+                        _isPlaying = false;
+                        EndHitStop();
+                        if (playerEffect == null)
+                                return;
+
+                        if (hitMaterial != null && playerEffect.CurMaterial == hitMaterial)
+                                playerEffect.CurMaterial = playerEffect.OriginMaterial;
+
+                        if (playerEffect.chromaticAberration != null && vIntensityCurve != null && vIntensityCurve.length > 0)
+                                playerEffect.chromaticAberration.intensity.value = vIntensityCurve.Evaluate(GetDuration(vIntensityCurve));
+                }
+
+                private void OnDisable()
+                {
+                        EndEffect();
+                }
+
+                private float GetDuration(AnimationCurve curve)
+                {
+                        return curve != null && curve.length > 0 ? Mathf.Max(0f, curve[curve.length - 1].time) : 0f;
                 }
         }
 }

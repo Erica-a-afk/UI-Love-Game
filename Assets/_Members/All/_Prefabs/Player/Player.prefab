@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8981894286919161972}
   m_Layer: 3
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -59,7 +59,7 @@ Rigidbody2D:
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 0e7d221629f319d408306e2ddd7b52a6, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -169,8 +169,8 @@ MonoBehaviour:
   attackOffset: {x: 0.46, y: -0.16}
   attackDelay: 0
   attackTime: 0.16
-  attackCooldown: 0.6
-  attackNumResetTime: 1.5
+  attackCooldown: 0.3
+  attackNumResetTime: 0.4
   whatIsTarget:
     serializedVersion: 2
     m_Bits: 128
@@ -428,6 +428,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.Agent.Player.PlayerHealthModule
   _health: 0
+  _parrySoundClip: {fileID: 11400000, guid: 57ccd35c98d93464694a40dceb5a8bbe, type: 2}
   <MaxHealth>k__BackingField: 100
 --- !u!1 &3342120307605026465
 GameObject:
@@ -631,7 +632,7 @@ MonoBehaviour:
   <DashSpeed>k__BackingField: 26
   <DashCooldown>k__BackingField: 0.2
   <DashDuration>k__BackingField: 0.43
-  <JumpStrength>k__BackingField: 7
+  <JumpStrength>k__BackingField: 12
   <MaxJumpCount>k__BackingField: 1
 --- !u!1 &4494746500387265578
 GameObject:
@@ -683,7 +684,7 @@ MonoBehaviour:
   - name: 1
     value: 0.6
   - name: 2
-    value: 5
+    value: 6
   - name: 3
     value: 15
   - name: 4
@@ -740,6 +741,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.Agent.Player.PlayerSkillModule
   <SkillSets>k__BackingField:
   - {fileID: 11400000, guid: 5ea0e6ac9a797684e9ab8cefb586bb7a, type: 2}
+  - {fileID: 11400000, guid: 9ecf8077a1556d44db08c848ecc7b19c, type: 2}
 --- !u!1 &7711149166127518690
 GameObject:
   m_ObjectHideFlags: 0
@@ -796,6 +798,8 @@ MonoBehaviour:
     action: {fileID: 11400000, guid: ac3042df3b7ac98449897d9fddce2018, type: 2}
   - efEnum: 7
     action: {fileID: 11400000, guid: 6d0213041f4ede2409c1733c08eff19b, type: 2}
+  - efEnum: 4
+    action: {fileID: 11400000, guid: 85bfdaf3c426cbe4f963788ad149dd97, type: 2}
   globalVolume: {fileID: 0}
   playerCamZoom: {fileID: 0}
   chromaticAberration: {fileID: 0}
@@ -877,7 +881,7 @@ Transform:
   m_GameObject: {fileID: 8132837463193789688}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.55, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

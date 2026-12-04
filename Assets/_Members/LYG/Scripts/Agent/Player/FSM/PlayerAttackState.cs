@@ -24,12 +24,16 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                         if ((isAnimationEnd) && Player.Input.MoveDir.x >= MOVE_THRESHOLD)
                         {
                                 Player.ChangeState(PlayerState.MOVE);
+                        
+                                Player.Mover.SetCanMove(true);
                                 return false;
                         }
 
                         if ((isAnimationEnd) && Player.Input.MoveDir.x < MOVE_THRESHOLD)
                         {
                                 Player.ChangeState(PlayerState.IDLE);
+                        
+                                Player.Mover.SetCanMove(true);
                                 return false;
                         }
 

@@ -31,8 +31,11 @@ namespace _Members.LYG.Scripts.Agent.Player
 
                 private void Update()
                 {
-                        Renderer.SetParam("MoveX", Input.LastMoveDir.x);
-                        Renderer.SetDir(Input.LastMoveDir.x);
+                        if (Mover.CanMove)
+                        {
+                                Renderer.SetParam("MoveX", Input.LastMoveDir.x);
+                                Renderer.SetDir(Input.LastMoveDir.x);
+                        }
                         StateMachine?.UpdateMachine();
                         
                         Mover.SetDirection(Input.MoveDir);
@@ -41,9 +44,6 @@ namespace _Members.LYG.Scripts.Agent.Player
                         
                         if (!Mathf.Approximately(PlayerManager.GetStat(StatType.Shield), 0f))
                                 Debug.Log("ShieldShield");
-
-                        if (Mover.CanMove != Input.CanMove)
-                                Input.SetCanMove(Mover.CanMove);
                 }
 
                 private void FixedUpdate()
@@ -117,11 +117,22 @@ namespace _Members.LYG.Scripts.Agent.Player
 
                 private void Dead()
                 {
+                       ChangeState(PlayerState.DEAD);
                 }
 
                 public void ChangeState(PlayerState newState)
                 {
                         StateMachine?.ChangeState((int)newState);
+                }
+
+                public void Stop()
+                {
+                        throw new System.NotImplementedException();
+                }
+
+                public void Play()
+                {
+                        throw new System.NotImplementedException();
                 }
         }
 }

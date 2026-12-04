@@ -1,12 +1,15 @@
 ﻿using Cysharp.Threading.Tasks;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Random = UnityEngine.Random;
 
 namespace _Members.LYG.Scripts.Agent.Player.SkillActions
 {
         [CreateAssetMenu(fileName = "Scene E", menuName = "Eric/Skill/Scene E", order = 6)]
         public class SceneESkillAction : SkillActionSO
         {
+                [SerializeField] private int loopTime;
                 [SerializeField] private GameObject _bulletPrefab;
                 [SerializeField] private float shootDelay;
 
@@ -27,19 +30,21 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
 
                 private async UniTask ShootTask(GameObject owner)
                 {
-                        Vector2 mousePos = Mouse.current.position.ReadValue();
-                        Vector2 worldPos = Camera.main.ScreenToWorldPoint(mousePos);
+                        Vector3 mousePos = Mouse.current.position.value;
+                        mousePos.z = 0f - Camera.main.transform.position.z;
+                        Vector3 worldPos = Camera.main.ScreenToWorldPoint(mousePos);
 
-                        Vector2 dir = worldPos - (Vector2)owner.transform.position;
+                        Debug.Log($"MousePos {mousePos} || WorldPos {worldPos}");
+                        
+                        for(int i =0; i < loopTime; ++i)
+                        {
+                                float degree = Random.Range(0f, 360f);
+                                Quaternion rotation = Quaternion.Euler(0f, 0f, degree);
 
-                        float degree = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-                        Quaternion rotation = Quaternion.Euler(0f, 0f, degree);
-
-                        Instantiate(_bulletPrefab, owner.transform.position, rotation);
-                        await UniTask.WaitForSeconds(shootDelay);
-                        Instantiate(_bulletPrefab, owner.transform.position, rotation);
-                        await UniTask.WaitForSeconds(shootDelay);
-                        Instantiate(_bulletPrefab, owner.transform.position, rotation);
+                                GameObject go = Instantiate(_bulletPrefab, worldPos, rotation);
+                                go.transform.position = worldPos;
+                                await UniTask.WaitForSeconds(shootDelay);
+                        }
                 }
 
                 public override void StopImmediately()

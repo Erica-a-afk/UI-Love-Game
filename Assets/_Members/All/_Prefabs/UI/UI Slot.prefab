@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4926007266760537788}
-  m_Layer: 5
+  m_Layer: 21
   m_Name: SlotPosition
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47,7 +47,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5924099416936220739}
-  m_Layer: 5
+  m_Layer: 21
   m_Name: UI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -84,7 +84,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1234238625219986739}
-  m_Layer: 5
+  m_Layer: 21
   m_Name: Position1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -121,7 +121,7 @@ GameObject:
   - component: {fileID: 5431445691936719706}
   - component: {fileID: 1555494137318940539}
   - component: {fileID: 8667316790713310963}
-  m_Layer: 5
+  m_Layer: 21
   m_Name: Slot2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -196,7 +196,7 @@ GameObject:
   - component: {fileID: 5122557211670295829}
   - component: {fileID: 4764689248794398502}
   - component: {fileID: 7759778196552631510}
-  m_Layer: 5
+  m_Layer: 21
   m_Name: Slot1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -270,7 +270,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1342646628066251258}
   - component: {fileID: 4200783347018988047}
-  m_Layer: 5
+  m_Layer: 21
   m_Name: UI Slot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -310,14 +310,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1af9fe931ddbdd540a823e3da047a3a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.UI.UISlotChange
+  skill: {fileID: 0}
   slot1: {fileID: 7759778196552631510}
   slot2: {fileID: 8667316790713310963}
   pos1: {fileID: 1234238625219986739}
   pos2: {fileID: 7626162934117803676}
   pos3: {fileID: 946177450229910302}
   duration: 0.65
-  unselectSize: {x: 100, y: 100}
-  selectSize: {x: 130, y: 130}
+  unselectSize: {x: 120, y: 120}
+  selectSize: {x: 160, y: 160}
 --- !u!1 &4879635084409871169
 GameObject:
   m_ObjectHideFlags: 0
@@ -327,7 +328,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7626162934117803676}
-  m_Layer: 5
+  m_Layer: 21
   m_Name: Position2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -362,7 +363,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 946177450229910302}
-  m_Layer: 5
+  m_Layer: 21
   m_Name: Position3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
