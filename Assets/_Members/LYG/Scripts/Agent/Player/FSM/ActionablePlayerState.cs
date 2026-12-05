@@ -43,14 +43,6 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
 
                 public void HandleDash()
                 {
-                        var keyboard = Keyboard.current;
-                        if (keyboard != null && (keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed))
-                        {
-                                if (Player.Dash.CanDash && Player.Dash.DashDuration > 0f)
-                                        Player.ChangeState(PlayerState.DASH);
-                                return;
-                        }
-
                         Player.ChangeState(PlayerState.PARRY);
                 }
 
