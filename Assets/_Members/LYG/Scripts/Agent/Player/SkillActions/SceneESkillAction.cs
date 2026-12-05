@@ -33,8 +33,6 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                         Vector3 mousePos = Mouse.current.position.value;
                         mousePos.z = 0f - Camera.main.transform.position.z;
                         Vector3 worldPos = Camera.main.ScreenToWorldPoint(mousePos);
-
-                        Debug.Log($"MousePos {mousePos} || WorldPos {worldPos}");
                         
                         for(int i =0; i < loopTime; ++i)
                         {

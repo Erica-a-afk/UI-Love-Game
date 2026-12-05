@@ -50,8 +50,10 @@ namespace _Members.LYG.Scripts.Agent.Player
                 private void FixedUpdate()
                 {
                         Mover.Move();
-                        Jump.SetCanJump(!GroundChecker.CheckGround());
-                        Jump.TryResetJumpCount(GroundChecker.CheckGround());
+                        bool groundCheck = GroundChecker.CheckGround();
+                        Jump.IsGround = groundCheck;
+                        Jump.SetCanJump(!groundCheck);
+                        Jump.TryResetJumpCount(groundCheck);
                 }
                 
                 private void OnDestroy()

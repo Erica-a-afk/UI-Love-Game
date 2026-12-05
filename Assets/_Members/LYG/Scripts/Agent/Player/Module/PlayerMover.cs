@@ -38,6 +38,8 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 public bool InvincibleTimeLeft { get; set; }
 
+                public bool IsSkying { get; set; }
+
                 private IRenderer Renderer { get; set; }
                 private IEffectModule Effect { get; set; }
                 private PlayerEffectModule _playerEffects; 
@@ -61,6 +63,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 [Header("Jump Settings")] 
                 [Min(0)] [field: SerializeField] public float JumpStrength { get; private set; }
                 [Min(0)] [field: SerializeField] public int MaxJumpCount { get; private set; }
+                public bool IsGround { get; set; }
 
                 private void Update()
                 {
@@ -117,8 +120,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 public override void Move()
                 {
-                        if ((_isKb && Mathf.Approximately(MoveDir.x, 0f)) || !CanMove || IsDashing || IsApproaching ||
-                            (!Mathf.Approximately(Rigidbody.linearVelocityY, 0f)) ||   (Mathf.Approximately(Rigidbody.linearVelocityX, 0f)))
+                        if ((_isKb && Mathf.Approximately(MoveDir.x, 0f)) || !CanMove || IsDashing || IsApproaching || !IsGround || (Mathf.Approximately(Rigidbody.linearVelocityX, 0f)))
                         {
                                 Effect.EndEffect(PlayerEffectType.Walk);
                         }

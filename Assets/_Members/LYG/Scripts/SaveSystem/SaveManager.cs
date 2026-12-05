@@ -1,8 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using DevLib.ServiceLocator;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace _Members.LYG.Scripts.SaveSystem
 {
@@ -10,6 +12,7 @@ namespace _Members.LYG.Scripts.SaveSystem
         public class SaveManager : MonoBehaviour
         {
                 private string _savePath;
+                private List<ISavable> _saves = new();
                 
                 private void Awake()
                 {
@@ -22,7 +25,19 @@ namespace _Members.LYG.Scripts.SaveSystem
                         {
                                 ServiceLocator.Register<SaveManager>(this);
                                 DontDestroyOnLoad(this);
+                                SceneManager.sceneLoaded += SceneLoaded;
+                                BindSaves();
                         }
+                }
+
+                private void SceneLoaded(Scene scene, LoadSceneMode mode)
+                {
+                        BindSaves();       
+                }
+                
+                private void BindSaves()
+                {
+                        _saves = FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include, FindObjectsSortMode.None).OfType<ISavable>().ToList();
                 }
                 
                 public void Save<T>(T st, string name) where T : struct
@@ -41,6 +56,14 @@ namespace _Members.LYG.Scripts.SaveSystem
                         catch (Exception e)
                         {
                                 Debug.LogError($"저장 중 오류: {e.Message}");
+                        }
+                }
+
+                public void SaveAll()
+                {
+                        foreach (var s in _saves)
+                        {
+                                s.Save();
                         }
                 }
 
@@ -65,7 +88,6 @@ namespace _Members.LYG.Scripts.SaveSystem
                         }
                 }
                 
-
                 public T Load<T>(string name) where T : struct
                 {
                         try
@@ -85,9 +107,18 @@ namespace _Members.LYG.Scripts.SaveSystem
                                 return new T();
                         }
                 }
+                
+                public void LoadAll()
+                {
+                        foreach (var s in _saves)
+                        {
+                                s.Load();
+                        }
+                }
 
                 private void OnDestroy()
                 {
+                        SceneManager.sceneLoaded -= SceneLoaded;
                         ServiceLocator.Unregister<SaveManager>();
                 }
         }

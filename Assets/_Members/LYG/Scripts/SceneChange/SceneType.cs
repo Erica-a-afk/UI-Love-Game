@@ -2,6 +2,7 @@
 {
         public enum SceneType
         {
+                This,
                 MainMenu,
                 Lobby,
                 Battle

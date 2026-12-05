@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 8c5ed3bebab6d8245a1e3a3b1763bd22
+guid: 290783c51399b1f4ca9ce2da01384732
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5345887854762820511
-    second: InfoQAttack_0
+      213: -8814102492205315294
+    second: parryCooltimeDecrease_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -75,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: InfoQAttack_0
+      name: parryCooltimeDecrease_0
       rect:
         serializedVersion: 2
-        x: 12
-        y: 12
-        width: 98
-        height: 100
+        x: 0
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f9386302ea8603a40800000000000000
-      internalID: 5345887854762820511
+      spriteID: 22b87328b740ea580800000000000000
+      internalID: -8814102492205315294
       vertices: []
       indices: 
       edges: []
@@ -125,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      InfoQAttack_0: 5345887854762820511
+      parryCooltimeDecrease_0: -8814102492205315294
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

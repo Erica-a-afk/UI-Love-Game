@@ -39,7 +39,6 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                         if (SkillSets.Count == 0)
                                 return;
 
-                        CurrentSkillSet?.StopSkill();
                         _skillIndex = (_skillIndex + 1) % SkillSets.Count;
                         CurrentSkillSet = SkillSets[_skillIndex];
                         SkillSetChanged?.Invoke();

@@ -1,13 +1,10 @@
 fileFormatVersion: 2
-guid: aadc831fd435c774d83e37da240817ad
+guid: 7c3ca5ef948080e4c838f33b1c2634fd
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3096135033382705421
-    second: InfoQDash_0
-  - first:
-      213: 955128864209505499
-    second: InfoQDash_1
+      213: -6909992545301034683
+    second: attackSpeed_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -49,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -78,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -103,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: InfoQDash_0
+      name: attackSpeed_0
       rect:
         serializedVersion: 2
-        x: 12
-        y: 35
-        width: 52
-        height: 58
+        x: 0
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -118,30 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d091b69a86ea7fa20800000000000000
-      internalID: 3096135033382705421
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: InfoQDash_1
-      rect:
-        serializedVersion: 2
-        x: 50
-        y: 27
-        width: 61
-        height: 74
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: bdc0ee934ac414d00800000000000000
-      internalID: 955128864209505499
+      spriteID: 5490cb80466ca10a0800000000000000
+      internalID: -6909992545301034683
       vertices: []
       indices: 
       edges: []
@@ -150,7 +125,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -160,8 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      InfoQDash_0: 3096135033382705421
-      InfoQDash_1: 955128864209505499
+      attackSpeed_0: -6909992545301034683
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

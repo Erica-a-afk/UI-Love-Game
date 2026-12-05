@@ -12,17 +12,19 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
         public class PlayerHealthModule : MonoModule
         {
                 [SerializeField]private int _health;
-                [SerializeField]private SoundClipSO _parrySoundClip;
-
                 [field: SerializeField] public int MaxHealth { get; private set; }
-                private float _dashCooldown;
 
+                [SerializeField]private SoundClipSO _parrySoundClip;
+                [SerializeField] private float _parryCooldown;
+
+                private float _paCooldown;
                 private bool _isInvincible;
 
                 public bool IsInvincible => _isInvincible || InvincibleTime > 0f;
 
                 public float InvincibleTime { get; set; }
                 public bool IsParry { get; private set; }
+                public bool CanParry => !IsParry && _paCooldown <= 0f;
                 public bool IsDead => Health <= 0;
                 
                 public event Action<bool> OnHealthChanged;
@@ -61,6 +63,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 private void Update()
                 {
                         InvincibleTime = Mathf.Max(InvincibleTime - Time.deltaTime, 0f);
+                        _paCooldown = Mathf.Max(_paCooldown - Time.deltaTime, 0f);
                 }
 
 
@@ -87,6 +90,10 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 public void SetParryTime(bool value)
                 {
+                        if (CanParry)
+                        {
+                                _paCooldown = _parryCooldown;
+                        }
                         IsParry = value;
                 }
 

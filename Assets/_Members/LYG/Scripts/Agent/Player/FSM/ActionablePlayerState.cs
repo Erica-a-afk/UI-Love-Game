@@ -43,7 +43,8 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
 
                 public void HandleDash()
                 {
-                        Player.ChangeState(PlayerState.PARRY);
+                        if (Player.Health.CanParry)
+                                Player.ChangeState(PlayerState.PARRY);
                 }
 
                 public void HandleJump()

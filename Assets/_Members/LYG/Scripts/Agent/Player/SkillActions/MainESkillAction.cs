@@ -18,10 +18,11 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                         base.Execute(owner);
                         Debug.Log("Main E skill used");
                         
-                        Vector2 mousePos = Mouse.current.position.ReadValue();
-                        Vector2 worldPos = Camera.main.ScreenToWorldPoint(mousePos);
+                        Vector3 mousePos = Mouse.current.position.value;
+                        mousePos.z = 0f - Camera.main.transform.position.z;
+                        Vector3 worldPos = Camera.main.ScreenToWorldPoint(mousePos);
 
-                        Vector2 dir = worldPos - (Vector2)owner.transform.position;
+                        Vector3 dir = worldPos - owner.transform.position;
 
                         float degree = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
                         Quaternion rotation = Quaternion.Euler(0f, 0f, degree);

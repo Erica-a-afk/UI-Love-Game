@@ -6,7 +6,7 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
         public class InfoE : SkillActionSO
         {
                 public string buffName = "Info E";
-                public float effectTime;
+                public float effectTime = 3;
                 public GameObject healEffect;
                 
                 private GameObject _go;

@@ -9,6 +9,14 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
         public class InfoQ : SkillActionSO
         {
                 public string buffName = "Info Q";
+                
+                public float effectTime = 3;
+                public GameObject _damageEffect;
+                public GameObject _damageReductionEffect;
+                public GameObject _parryCooldownEffect;
+                
+                private GameObject _go;
+                private float _timer;
 
                 public override bool CanExecute()
                 {
@@ -31,13 +39,37 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                                 2 => new StatData[] { new(StatType.DashCooldown, 0.2f) },
                                 _ => throw new ArgumentOutOfRangeException()
                         };
+                        
+                        _timer = effectTime;
+                        _go = ran switch
+                        {
+                                0 => Instantiate(_damageEffect, owner.transform),
+                                1 => Instantiate(_damageReductionEffect, owner.transform),
+                                2 => Instantiate(_parryCooldownEffect, owner.transform),
+                                _ => throw new ArgumentOutOfRangeException()
+                        };
 
                         PlayerManager.AddBuff(new BuffStatData(buffName, 7, buffStatData));
                         Debug.Log("Info Q skill used safely");
                 }
 
+                public override void OnUpdate()
+                {
+                        base.OnUpdate();
+                        
+                        _timer -= Time.deltaTime;
+
+                        if (_timer <= 0f)
+                        {
+                                if(_go != null)
+                                        Destroy(_go);
+                        }
+                }
+
                 public override void StopImmediately()
                 {
+                        if(_go != null)
+                                Destroy(_go);
                         IsUsing = false;
 
                         PlayerManager.RemoveBuff(buffName);

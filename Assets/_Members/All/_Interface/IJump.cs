@@ -4,6 +4,7 @@
         {
                 float JumpStrength { get; }
                 int MaxJumpCount { get; }
+                bool IsGround { get; set; }
                 
                 void Jump();
                 void SetMaxJumpCount(int value);

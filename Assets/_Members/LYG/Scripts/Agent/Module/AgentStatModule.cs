@@ -74,21 +74,33 @@ namespace _Members.LYG.Scripts.Agent.Module
                 [field: SerializeField] private List<StatData> stats;
                 private readonly List<BuffStatData> _buffStats = new();
 
+                private IReadOnlyList<BuffStatData> _readOnlyBuffs;
+                public IReadOnlyList<BuffStatData> Buffs => _readOnlyBuffs ??= _buffStats.AsReadOnly();
+                public event Action OnBuffsChanged;
+
                 public void Reset()
                 {
+                        if (_buffStats.Count == 0) return;
                         _buffStats.Clear();
+                        OnBuffsChanged?.Invoke();
                 }
 
                 private void Update()
                 {
+                        bool changed = false;
                         for (var i = _buffStats.Count - 1; i >= 0; i--)
                         {
                                 var buff = _buffStats[i];
                                 buff.SetCooldown(buff.cooldown - Time.deltaTime);
                                 _buffStats[i] = buff;
 
-                                if (buff.cooldown <= 0f) _buffStats.RemoveAt(i);
+                                if (buff.cooldown <= 0f)
+                                {
+                                        _buffStats.RemoveAt(i);
+                                        changed = true;
+                                }
                         }
+                        if (changed) OnBuffsChanged?.Invoke();
                 }
 
                 public float GetStat(StatType statName)
@@ -131,14 +143,14 @@ namespace _Members.LYG.Scripts.Agent.Module
 
                 public void RemoveBuff(string name)
                 {
-                        foreach (var buff in _buffStats.ToList())
-                                if (buff.name == name)
-                                        _buffStats.Remove(buff);
+                        if (_buffStats.RemoveAll(buff => buff.name == name) > 0)
+                                OnBuffsChanged?.Invoke();
                 }
 
                 public void AddBuff(BuffStatData stat)
                 {
                         _buffStats.Add(stat);
+                        OnBuffsChanged?.Invoke();
                 }
         }
 }

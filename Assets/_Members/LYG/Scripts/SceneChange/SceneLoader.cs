@@ -90,13 +90,18 @@ namespace _Members.LYG.Scripts.SceneChange
 
                 public void LoadScene(SceneType type)
                 {
-                        if(_useLoadingScene)
-                        {
-                                LoadSceneAsync(GetSceneName(type)).Forget();
-                        }
+                        if (type == SceneType.This)
+                                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
                         else
                         {
-                                SceneManager.LoadScene(GetSceneName(type));
+                                if (_useLoadingScene)
+                                {
+                                        LoadSceneAsync(GetSceneName(type)).Forget();
+                                }
+                                else
+                                {
+                                        SceneManager.LoadScene(GetSceneName(type));
+                                }
                         }
                 }
 

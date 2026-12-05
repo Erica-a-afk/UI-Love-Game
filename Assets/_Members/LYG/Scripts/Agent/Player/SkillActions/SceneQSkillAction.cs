@@ -118,7 +118,6 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                                 if (effect.IsPhaseComplete)
                                         return true;
 
-                                // 피격 연출이 Update에서 바꾼 배율을 다음 물리 스텝 전에 다시 고정합니다.
                                 Time.timeScale = 0f;
                                 await UniTask.NextFrame(PlayerLoopTiming.LastPreLateUpdate);
                         }
@@ -136,7 +135,6 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                                 return;
 
                         Physics2D.SyncTransforms();
-                        // 접지 레이어와 벽 레이어가 달라도 실제 플레이어 충돌 설정으로 검사합니다.
                         int obstacleLayers = Physics2D.GetLayerCollisionMask(capsule.gameObject.layer);
                         obstacleLayers |= capsule.includeLayers.value | body.includeLayers.value;
                         obstacleLayers &= ~(capsule.excludeLayers.value | body.excludeLayers.value);
@@ -183,7 +181,6 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                         {
                                 if (restoreTimeScale)
                                         Time.timeScale = previousTimeScale;
-                                // 성공/중단/이펙트 소실 모두 기존 Q 스킬 상태에 종료를 한 번 알립니다.
                                 SkillEnd();
                         }
                 }
@@ -341,7 +338,6 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
 
                         private bool IsObstacle(Collider2D collider)
                         {
-                                // 검사 레이어에 Player가 포함돼도 자기 자신의 콜라이더는 제외합니다.
                                 if (!collider || collider == _capsule || (_body && collider.attachedRigidbody == _body))
                                         return false;
                                 return !Physics2D.GetIgnoreCollision(_capsule, collider);
