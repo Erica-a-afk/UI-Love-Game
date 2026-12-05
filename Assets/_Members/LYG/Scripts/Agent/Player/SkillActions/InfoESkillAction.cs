@@ -6,7 +6,12 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
         public class InfoE : SkillActionSO
         {
                 public string buffName = "Info E";
-
+                public float effectTime;
+                public GameObject healEffect;
+                
+                private GameObject _go;
+                private float _timer;
+                
                 public override bool CanExecute()
                 {
                         return !IsCooldown;
@@ -19,10 +24,25 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                         Debug.Log("Info E skill used");
 
                         IsUsing = true;
-
+                        _timer = effectTime;
+                        _go = Instantiate(healEffect, owner.transform);
+                        
                         PlayerManager.Heal(12);
 
                         Debug.Log("Info E skill used safely");
+                }
+
+                public override void OnUpdate()
+                {
+                        base.OnUpdate();
+
+                        _timer -= Time.deltaTime;
+
+                        if (_timer <= 0f)
+                        {
+                                if(_go != null)
+                                        Destroy(_go);
+                        }
                 }
 
                 public override void StopImmediately()

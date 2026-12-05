@@ -56,12 +56,13 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                         _stats = owner.GetModule<AgentStatModule>();
 
                         OriginMaterial = Renderer.SRenderer.material;
+                        if (globalVolume == null) globalVolume = FindAnyObjectByType<Volume>();
                         globalVolume.profile.TryGet(out chromaticAberration);
 
                         _mainCam = Camera.main;
                         CamSize = MainCam.orthographicSize;
 
-                        if(playerCamZoom == null) FindAnyObjectByType<PlayerCamZoom>();
+                        if(playerCamZoom == null) playerCamZoom = FindAnyObjectByType<PlayerCamZoom>();
                 }
 
                 protected override void Update()

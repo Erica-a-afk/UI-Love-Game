@@ -9,6 +9,12 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                 
                 public PlayerDeadState(GameObject owner, StateSO stateData) : base(owner, stateData)
                 {
+                }
+
+                public override void Enter()
+                {
+                        base.Enter();
+                        
                         _isEffectUsed = false;
                 }
 

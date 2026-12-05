@@ -13,7 +13,6 @@ namespace _Members.LYG.Scripts.Agent.Player
         {
                 [field: SerializeField] public PlayerInputSO Input { get; private set; }
                 [field: SerializeField] public StateListSO StateList { get; private set; }
-                [SerializeField] public CinemachineTargetGroup g;
                 public StateMachine StateMachine { get; private set; }
 
                 public IMover Mover { get; private set; }
@@ -63,6 +62,8 @@ namespace _Members.LYG.Scripts.Agent.Player
 
                 public void ApplyDamage(DamageData damageData)
                 {
+                        if (Health.IsDead)
+                                return;
                         if (!Health.CanDamage(damageData)) return;
                         if (!Mathf.Approximately(PlayerManager.GetStat(StatType.Shield), 0f))
                         {
