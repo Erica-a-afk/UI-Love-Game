@@ -4,6 +4,7 @@ using _Members.LYG.Scripts.Agent.Player.FSM;
 using _Members.LYG.Scripts.Agent.Player.Module;
 using DevLib.FsmSystem.Runtime;
 using DevLib.ModuleSystem;
+using Unity.Cinemachine;
 using UnityEngine;
 
 namespace _Members.LYG.Scripts.Agent.Player
@@ -12,6 +13,7 @@ namespace _Members.LYG.Scripts.Agent.Player
         {
                 [field: SerializeField] public PlayerInputSO Input { get; private set; }
                 [field: SerializeField] public StateListSO StateList { get; private set; }
+                [SerializeField] public CinemachineTargetGroup g;
                 public StateMachine StateMachine { get; private set; }
 
                 public IMover Mover { get; private set; }
@@ -55,6 +57,7 @@ namespace _Members.LYG.Scripts.Agent.Player
                 
                 private void OnDestroy()
                 {
+                        Effecter.Execute(PlayerEffectType.Start);
                         Input.SetDisable();
                 }
 
@@ -67,11 +70,10 @@ namespace _Members.LYG.Scripts.Agent.Player
                                 return;
                         }
 
-                        ChangeState(PlayerState.HIT);
-                        Effecter.Attacker = damageData.Attacker;
-                        Effecter.Execute(PlayerEffectType.Hit);
-                        Debug.Log(damageData.Attacker.name);
                         Health.GetDamage(damageData);
+                        Effecter.Attacker = damageData.Attacker;
+                        ChangeState(Health.IsDead ? PlayerState.DEAD : PlayerState.HIT);
+                        Debug.Log(damageData.Attacker.name);
                 }
 
 
@@ -95,10 +97,11 @@ namespace _Members.LYG.Scripts.Agent.Player
                 protected override void AfterInitializeModules()
                 {
                         base.AfterInitializeModules();
+                        
+                        Effecter.Execute(PlayerEffectType.Start);
 
                         Mover.SetCanMove(true);
                         Dash.SetCanDash(true);
-
 
                         Skill.ResetSkill();
 
@@ -107,17 +110,10 @@ namespace _Members.LYG.Scripts.Agent.Player
                         Input.StartOnQSkillHandled -= Skill.UseQSkill;
                         Input.StartOnESkillHandled -= Skill.UseESkill;
                         Input.OnRotateHandled -= Skill.ChangeSkill;
-                        Health.OnHealthZero -= Dead;
 
                         Input.StartOnQSkillHandled += Skill.UseQSkill;
                         Input.StartOnESkillHandled += Skill.UseESkill;
                         Input.OnRotateHandled += Skill.ChangeSkill;
-                        Health.OnHealthZero += Dead;
-                }
-
-                private void Dead()
-                {
-                       ChangeState(PlayerState.DEAD);
                 }
 
                 public void ChangeState(PlayerState newState)
@@ -125,14 +121,14 @@ namespace _Members.LYG.Scripts.Agent.Player
                         StateMachine?.ChangeState((int)newState);
                 }
 
-                public void Stop()
+                public void StopInput()
                 {
-                        throw new System.NotImplementedException();
+                        Input.Stop();
                 }
 
-                public void Play()
+                public void PlayInput()
                 {
-                        throw new System.NotImplementedException();
+                        Input.Play();
                 }
         }
 }

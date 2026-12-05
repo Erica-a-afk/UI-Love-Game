@@ -95,7 +95,7 @@ namespace _Members.LYG.Scripts.Agent.Player.EffectActions
                                         if (Time.timeScale <= 0f)
                                                 continue;
 
-                                        elapsed += Time.unscaledDeltaTime;
+                                        elapsed += UDTime.Timer;
                                         if (elapsed >= duration)
                                         {
                                                 if (!_timeScaleRestored)

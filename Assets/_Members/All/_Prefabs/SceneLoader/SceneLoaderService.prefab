@@ -52,6 +52,9 @@ MonoBehaviour:
     sceneName: PlayerScene
   - sceneType: 2
     sceneName: BTScene
+  _loadingSceneName: LoadingScene
+  minLoadingTime: 1
+  _useLoadingScene: 1
 --- !u!1 &4079199094233813845
 GameObject:
   m_ObjectHideFlags: 0

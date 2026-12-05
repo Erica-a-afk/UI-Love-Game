@@ -16,8 +16,9 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                 {
                         base.OnUpdate();
                         
-                        if(isAnimationEnd && !_isEffectUsed)
+                        if( !_isEffectUsed)
                         {
+                                Player.StopInput();
                                 _isEffectUsed = true;
                                 Player.Effecter.Execute(PlayerEffectType.Dead);
                                 return true;

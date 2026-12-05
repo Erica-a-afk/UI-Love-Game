@@ -9,6 +9,12 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                 {
                 }
 
+                public override void Enter()
+                {
+                        base.Enter();
+                        Player.Effecter.Execute(Player.Health.IsDead ? PlayerEffectType.Dead : PlayerEffectType.Hit);
+                }
+
                 protected override bool OnUpdate()
                 {
                         if (!Player.Health.IsInvincible)

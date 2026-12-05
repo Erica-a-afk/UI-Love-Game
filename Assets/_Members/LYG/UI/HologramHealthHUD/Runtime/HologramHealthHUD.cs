@@ -1,3 +1,4 @@
+using _Members.LYG.Scripts;
 using _Members.LYG.Scripts.Agent.Player;
 using _Members.LYG.Scripts.Agent.Player.Module;
 using UnityEngine;
@@ -142,7 +143,7 @@ namespace _Members.LYG.UI
                         if (_boundModule == null || projection.State != HologramSkillSlot.DisplayState.Ready)
                                 return;
 
-                        float delta = Time.unscaledDeltaTime;
+                        float delta = UDTime.Timer;
                         if (_pendingDamage)
                         {
                                 // 펼침이 끝난 뒤 감소와 글리치를 보여 줍니다.

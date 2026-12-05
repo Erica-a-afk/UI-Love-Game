@@ -12,5 +12,71 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b69627b9b82c472babecdbe151d271ef, type: 3}
   m_Name: PlayerDeadEffectAction
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.Agent.Player.EffectActions.PlayerDeadEffectAction
-  glitchMaterial: {fileID: 0}
-  outlineMaterial: {fileID: 0}
+  glitchMaterial: {fileID: 2100000, guid: b932b64eb4a15cf44b7b63de3bd7e1eb, type: 2}
+  outlineMaterial: {fileID: 2100000, guid: f217a53dfdb37b14ea30212519ed344b, type: 2}
+  slowMotionCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.09958331
+      value: 0.021409914
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1.3234477
+      value: 0.9918913
+      inSlope: 0.42007977
+      outSlope: 0.42007977
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.10015123
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  cameraZoomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.016835324
+      value: 1.2447307
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1.0544825
+      value: 0.99809265
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

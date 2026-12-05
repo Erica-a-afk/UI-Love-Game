@@ -1,3 +1,4 @@
+using _Members.LYG.Scripts;
 using UnityEngine;
 using UnityEngine.Sprites;
 using UnityEngine.UI;
@@ -81,8 +82,8 @@ namespace _Members.LYG.UI
                         if (!IsChanging)
                                 return;
 
-                        _elapsed += Time.unscaledDeltaTime;
-                        _glitchTime += Time.unscaledDeltaTime;
+                        _elapsed += UDTime.Timer;
+                        _glitchTime += UDTime.Timer;
                         float t = Mathf.Clamp01(_elapsed / Mathf.Max(0.02f, glitchDuration));
                         ApplyGlitch(Mathf.Sin(t * Mathf.PI) * glitchStrength);
 

@@ -194,6 +194,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4549829946532369100, guid: b284a58659b5f854180812d8ddff448e, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 60.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4549829946532369100, guid: b284a58659b5f854180812d8ddff448e, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 78
+      objectReference: {fileID: 0}
+    - target: {fileID: 4549829946532369100, guid: b284a58659b5f854180812d8ddff448e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -871.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4549829946532369100, guid: b284a58659b5f854180812d8ddff448e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 376
+      objectReference: {fileID: 0}
+    - target: {fileID: 4620721235401933282, guid: b284a58659b5f854180812d8ddff448e, type: 3}
+      propertyPath: _windows.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5020901112690725374, guid: b284a58659b5f854180812d8ddff448e, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 192734219236488070, guid: 17cced62fe4f8b04ab2cbfb48eeae1e2, type: 3}
     - target: {fileID: 9161624066670409267, guid: b284a58659b5f854180812d8ddff448e, type: 3}
       propertyPath: m_Name
       value: SkillUse
@@ -402,6 +426,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: HologramHealthHUD
       objectReference: {fileID: 0}
+    - target: {fileID: 7591810999518737146, guid: ec8da42a7d1c87044b92a5c0fdd0295e, type: 3}
+      propertyPath: m_Color.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7591810999518737146, guid: ec8da42a7d1c87044b92a5c0fdd0295e, type: 3}
+      propertyPath: m_Color.g
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -504,6 +536,46 @@ PrefabInstance:
       propertyPath: m_Name
       value: UI Slot
       objectReference: {fileID: 0}
+    - target: {fileID: 4200783347018988047, guid: c5b6a71a8244de4479183b45517e41ad, type: 3}
+      propertyPath: selectSize.x
+      value: 144.1559
+      objectReference: {fileID: 0}
+    - target: {fileID: 4200783347018988047, guid: c5b6a71a8244de4479183b45517e41ad, type: 3}
+      propertyPath: selectSize.y
+      value: 159.7404
+      objectReference: {fileID: 0}
+    - target: {fileID: 4200783347018988047, guid: c5b6a71a8244de4479183b45517e41ad, type: 3}
+      propertyPath: unselectSize.x
+      value: 110.8892
+      objectReference: {fileID: 0}
+    - target: {fileID: 4200783347018988047, guid: c5b6a71a8244de4479183b45517e41ad, type: 3}
+      propertyPath: unselectSize.y
+      value: 122.8772
+      objectReference: {fileID: 0}
+    - target: {fileID: 5122557211670295829, guid: c5b6a71a8244de4479183b45517e41ad, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 144.15591
+      objectReference: {fileID: 0}
+    - target: {fileID: 5122557211670295829, guid: c5b6a71a8244de4479183b45517e41ad, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 159.74036
+      objectReference: {fileID: 0}
+    - target: {fileID: 5431445691936719706, guid: c5b6a71a8244de4479183b45517e41ad, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 110.88915
+      objectReference: {fileID: 0}
+    - target: {fileID: 5431445691936719706, guid: c5b6a71a8244de4479183b45517e41ad, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 122.87723
+      objectReference: {fileID: 0}
+    - target: {fileID: 7759778196552631510, guid: c5b6a71a8244de4479183b45517e41ad, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 192734219236488070, guid: 17cced62fe4f8b04ab2cbfb48eeae1e2, type: 3}
+    - target: {fileID: 8667316790713310963, guid: c5b6a71a8244de4479183b45517e41ad, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 192734219236488070, guid: 17cced62fe4f8b04ab2cbfb48eeae1e2, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

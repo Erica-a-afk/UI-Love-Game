@@ -86,7 +86,7 @@ namespace _Members.LYG.Scripts.Agent.Player
                         if (Cam == null)
                                 Cam = Camera.main;
 
-                        Controls.Player.Enable();
+                        Play();
                 }
 
                 public void SetDisable()
@@ -96,7 +96,17 @@ namespace _Members.LYG.Scripts.Agent.Player
                         if (Controls == null)
                                 return;
 
+                        Stop();
+                }
+
+                public void Stop()
+                {
                         Controls.Player.Disable();
+                }
+
+                public void Play()
+                {
+                        Controls.Player.Enable();
                 }
 
                 private void ClearSubscription()

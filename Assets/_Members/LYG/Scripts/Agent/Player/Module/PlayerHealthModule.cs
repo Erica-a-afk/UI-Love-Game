@@ -23,6 +23,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 public float InvincibleTime { get; set; }
                 public bool IsParry { get; private set; }
+                public bool IsDead => Health <= 0;
                 
                 public event Action<bool> OnHealthChanged;
                 private bool _wasDead;
@@ -46,7 +47,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                                 if (!Mathf.Approximately(before, after))
                                         OnHealthChanged?.Invoke(before - after > 0);
                                 
-                                if(_health == 0 && !_wasDead)
+                                if(_health <= 0 && !_wasDead)
                                 {
                                         _wasDead = true;
                                         OnHealthZero?.Invoke();

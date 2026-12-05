@@ -32,8 +32,6 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                                 skillSet.OnUpdate();
                         }
                         
-                        Debug.Log($"CurrentUINum: {CurrentUINum}");
-                        Debug.Log($"SkillIndex: {_skillIndex}");
                 }
 
                 public void ChangeSkill()

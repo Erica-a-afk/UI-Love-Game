@@ -90,7 +90,7 @@ namespace _Members.LYG.Scripts.Agent.Player.EffectActions
             if (!CanRender || IsPhaseComplete)
                 return;
 
-            _elapsed = Mathf.Min(_elapsed + Time.unscaledDeltaTime, _duration);
+            _elapsed = Mathf.Min(_elapsed + UDTime.Timer);
             Draw(_elapsed / _duration, _revealing);
         }
 

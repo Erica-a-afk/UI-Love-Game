@@ -55,7 +55,7 @@ namespace _Members.LYG.Scripts.Agent.Player.EffectActions
 
                         if (_isHitStop)
                         {
-                                _hitStopTime += Time.unscaledDeltaTime;
+                                _hitStopTime += UDTime.Timer;
                                 if (_hitStopTime >= GetDuration(hitStopCurve))
                                         EndHitStop();
                                 else
@@ -91,8 +91,9 @@ namespace _Members.LYG.Scripts.Agent.Player.EffectActions
                                 playerEffect.CurMaterial = hitMaterial;
 
                         playerEffect.CameraMove.Invoke("GenerateImpulse", 0f);
-                        var dir = (playerEffect.Attacker.transform.position - playerEffect.transform.position).x >= 0.0001f ? 1 : -1;
+                        var dir = playerEffect.Health.LastDamageData.AttackPoint.x >= 0.0001f ? 1 : -1;
                         playerEffect.Renderer.SetParam("MoveX", dir);
+                        Debug.Log(dir > 0.1f ? "오른쪽" : "왼쪽");
                         playerEffect.Owner.GetModule<IMover>().AddForce(Vector2.right * dir, kbForce, cantMoveTimeAfterTakeDamage);
                         _vIntensityTime = 0f;
                         _hitStopTime = 0f;

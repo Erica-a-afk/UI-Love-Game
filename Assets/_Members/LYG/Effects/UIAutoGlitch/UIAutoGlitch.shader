@@ -5,7 +5,7 @@ Shader "LYG/UI/Auto Glitch"
         [PerRendererData] _MainTex ("Image Texture", 2D) = "white" {}
         _Color ("Tint", Color) = (1,1,1,1)
         _Strength ("Glitch Strength", Range(0,1)) = 0.55
-        _Interval ("Burst Interval (Seconds)", Range(0,5)) = 1.4
+        _Interval ("Burst Interval (0 = Continuous)", Range(0,5)) = 1.4
         _Duration ("Burst Duration (Seconds)", Range(0.02,0.5)) = 0.18
         _Speed ("Glitch Changes Per Second", Range(1,60)) = 24
         _SliceCount ("Horizontal Slice Count", Range(4,80)) = 28
@@ -15,6 +15,9 @@ Shader "LYG/UI/Auto Glitch"
         _Dropout ("Signal Dropout", Range(0,1)) = 0.25
         _SpriteUVRect ("Sprite UV Rect (Standalone PNG: 0,0,1,1)", Vector) = (0,0,1,1)
         _PreviewTime ("Preview Time (-1 = Auto)", Float) = -1
+        // 기존 HologramIconGlitch의 스프라이트 UV 자동 갱신과 호환합니다.
+        [HideInInspector] _GlitchStrength ("Icon Change Strength", Float) = 0
+        [HideInInspector] _GlitchTime ("Icon Change Time", Float) = 0
         _StencilComp ("Stencil Comparison", Float) = 8
         _Stencil ("Stencil ID", Float) = 0
         _StencilOp ("Stencil Operation", Float) = 0
@@ -106,7 +109,8 @@ Shader "LYG/UI/Auto Glitch"
                 float interval = max(0.02,_Interval);
                 float duration = clamp(_Duration,0.001,interval);
                 float phase = frac(t / interval) * interval;
-                float strength = saturate(_Strength) * (1 - smoothstep(duration * 0.6,duration,phase));
+                float envelope = _Interval <= 0 ? 1 : 1 - smoothstep(duration * 0.6,duration,phase);
+                float strength = saturate(_Strength) * envelope;
                 float2 extent = max(_SpriteUVRect.zw - _SpriteUVRect.xy,0.00001);
                 float2 uv = (i.uv - _SpriteUVRect.xy) / extent;
                 float tick = floor(t * max(1,_Speed));
@@ -141,3 +145,5 @@ Shader "LYG/UI/Auto Glitch"
     }
     Fallback Off
 }
+
+

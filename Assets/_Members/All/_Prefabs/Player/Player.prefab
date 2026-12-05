@@ -121,6 +121,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.Agent.Player.PlayerController
   <Input>k__BackingField: {fileID: 11400000, guid: c1d7b5883e20fa94782529d523667974, type: 2}
   <StateList>k__BackingField: {fileID: 11400000, guid: cec44fbfe9a084e4398df9d7c8ffacbb, type: 2}
+  g: {fileID: 0}
 --- !u!1 &647746425813201085
 GameObject:
   m_ObjectHideFlags: 0
@@ -174,6 +175,16 @@ MonoBehaviour:
   whatIsTarget:
     serializedVersion: 2
     m_Bits: 128
+  weaknessSlashRange: 6
+  weaknessSlashDamageMultiplier: 3
+  weaknessSlashWindup: 0.04
+  weaknessSlashDashDuration: 0.12
+  weaknessSlashRecovery: 0.22
+  weaknessSlashCooldown: 3
+  weaknessSlashHitRange: 0.8
+  weaknessSlashObstacles:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!1 &685299436163713724
 GameObject:
   m_ObjectHideFlags: 0
@@ -692,7 +703,7 @@ MonoBehaviour:
   - name: 5
     value: 5
   - name: 6
-    value: 100
+    value: 10
   - name: 7
     value: 0
 --- !u!1 &4745691254006169763
@@ -789,17 +800,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.Agent.Player.PlayerEffectModule
   <EffectStructs>k__BackingField:
   - efEnum: 1
-    action: {fileID: 11400000, guid: e923f7f44d919e142b871cb271e83cc0, type: 2}
+    action: {fileID: 11400000, guid: cc6616bbe78876a43b736f0e36f13e7d, type: 2}
   - efEnum: 2
-    action: {fileID: 11400000, guid: 6641b19238e4f984998f083e7a8fb190, type: 2}
+    action: {fileID: 11400000, guid: e923f7f44d919e142b871cb271e83cc0, type: 2}
   - efEnum: 3
+    action: {fileID: 11400000, guid: 6641b19238e4f984998f083e7a8fb190, type: 2}
+  - efEnum: 4
     action: {fileID: 11400000, guid: a7f80cef7b6b5884db69b8a1ed12c9f4, type: 2}
   - efEnum: 5
+    action: {fileID: 11400000, guid: 85bfdaf3c426cbe4f963788ad149dd97, type: 2}
+  - efEnum: 6
     action: {fileID: 11400000, guid: ac3042df3b7ac98449897d9fddce2018, type: 2}
   - efEnum: 7
+    action: {fileID: 11400000, guid: cc6616bbe78876a43b736f0e36f13e7d, type: 2}
+  - efEnum: 8
     action: {fileID: 11400000, guid: 6d0213041f4ede2409c1733c08eff19b, type: 2}
-  - efEnum: 4
-    action: {fileID: 11400000, guid: 85bfdaf3c426cbe4f963788ad149dd97, type: 2}
   globalVolume: {fileID: 0}
   playerCamZoom: {fileID: 0}
   chromaticAberration: {fileID: 0}

@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using _Members.All._Agent;
 using _Members.All._Interface;
 using _Members.LYG.Scripts.Agent.Module;
@@ -31,6 +32,9 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 private int _leftJumpCount;
                 private float _originGravityScale;
+                private Collider2D _bodyCollider;
+                private readonly List<RaycastHit2D> _moveHits = new(8);
+                private int _approachVersion;
 
                 public bool InvincibleTimeLeft { get; set; }
 
@@ -47,11 +51,12 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 public bool CanDash
                 {
-                        get => DashCooldownRemaining <= 0f && !IsDashing && _canDash;
+                        get => DashCooldownRemaining <= 0f && !IsDashing && !IsApproaching && _canDash;
                         private set => _canDash = value;
                 }
 
                 public bool IsDashing { get; private set; }
+                public bool IsApproaching { get; private set; }
 
                 [Header("Jump Settings")] 
                 [Min(0)] [field: SerializeField] public float JumpStrength { get; private set; }
@@ -81,6 +86,12 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 }
 
 
+                public override void Initialize(ModuleOwner owner)
+                {
+                        base.Initialize(owner);
+                        _bodyCollider = owner.GetComponent<Collider2D>();
+                }
+
                 public void AfterInit()
                 {
                         _originGravityScale = Rigidbody.gravityScale;
@@ -106,7 +117,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 public override void Move()
                 {
-                        if ((_isKb && Mathf.Approximately(MoveDir.x, 0f)) || !CanMove || IsDashing ||
+                        if ((_isKb && Mathf.Approximately(MoveDir.x, 0f)) || !CanMove || IsDashing || IsApproaching ||
                             (!Mathf.Approximately(Rigidbody.linearVelocityY, 0f)) ||   (Mathf.Approximately(Rigidbody.linearVelocityX, 0f)))
                         {
                                 Effect.EndEffect(PlayerEffectType.Walk);
@@ -115,7 +126,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                         if (_isKb && Mathf.Approximately(MoveDir.x, 0f))
                                 return;
 
-                        if (!CanMove || IsDashing) return;
+                        if (!CanMove || IsDashing || IsApproaching) return;
 
                         if (Mathf.Approximately(MoveDir.x, 0f))
                         {
@@ -125,6 +136,75 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                         Effect.Execute(PlayerEffectType.Walk);  
 
                         Rigidbody.linearVelocityX = Speed * MoveDir.x;
+                }
+
+                #endregion
+
+                #region Target Movement
+
+                public IEnumerator Approach(Collider2D target, Vector2 direction, float duration, LayerMask obstacles)
+                {
+                        if (!Rigidbody || !Rigidbody.simulated || !target || IsDashing || IsApproaching)
+                                yield break;
+                        int version = ++_approachVersion;
+                        IsApproaching = true;
+                        duration = Mathf.Max(0.02f, duration);
+                        try
+                        {
+                                direction.Normalize();
+                                Vector2 start = Rigidbody.position;
+                                float distance = Vector2.Distance(Rigidbody.worldCenterOfMass, target.ClosestPoint(Rigidbody.worldCenterOfMass));
+                                Vector2 end = start + direction * Mathf.Max(0f, distance - GetBodySupport(direction) - 0.05f);
+                                float elapsed = 0f;
+                                var fixedStep = new WaitForFixedUpdate();
+                                while (version == _approachVersion && elapsed < duration && target && target.gameObject.activeInHierarchy)
+                                {
+                                        elapsed += Time.fixedDeltaTime;
+                                        Vector2 desired = Vector2.Lerp(start, end, Mathf.SmoothStep(0f, 1f, elapsed / duration));
+                                        Vector2 safe = GetSafePosition(desired, obstacles);
+                                        bool blocked = (safe - desired).sqrMagnitude > 0.000001f;
+                                        Rigidbody.MovePosition(safe);
+                                        yield return fixedStep;
+                                        if (blocked)
+                                                break;
+                                }
+                        }
+                        finally
+                        {
+                                if (version == _approachVersion)
+                                        IsApproaching = false;
+                        }
+                }
+
+                public float GetBodySupport(Vector2 direction)
+                {
+                        Vector2 size = _bodyCollider ? (Vector2)_bodyCollider.bounds.extents : Vector2.zero;
+                        return Mathf.Abs(direction.x) * size.x + Mathf.Abs(direction.y) * size.y;
+                }
+
+                private Vector2 GetSafePosition(Vector2 desired, LayerMask obstacles)
+                {
+                        Vector2 delta = desired - Rigidbody.position;
+                        float distance = delta.magnitude;
+                        if (distance <= 0.0001f)
+                                return Rigidbody.position;
+                        Vector2 direction = delta / distance;
+                        var filter = new ContactFilter2D { useTriggers = false };
+                        filter.SetLayerMask(obstacles);
+                        Rigidbody.Cast(direction, filter, _moveHits, distance + 0.02f);
+                        foreach (var hit in _moveHits)
+                        {
+                                if (Vector2.Dot(hit.normal, direction) < -0.001f)
+                                        distance = Mathf.Min(distance, Mathf.Max(0f, hit.distance - 0.02f));
+                        }
+                        return Rigidbody.position + direction * distance;
+                }
+
+                public override void StopImmediately()
+                {
+                        ++_approachVersion;
+                        IsApproaching = false;
+                        base.StopImmediately();
                 }
 
                 #endregion

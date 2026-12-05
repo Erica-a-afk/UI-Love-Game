@@ -133,7 +133,7 @@ namespace _Members.LYG.Scripts.UI
                         float elapsed = 0f;
                         while (elapsed < _displayDuration)
                         {
-                                elapsed += Time.unscaledDeltaTime;
+                                elapsed += UDTime.Timer;
                                 yield return null;
                         }
                         if (_projection == null)
@@ -181,7 +181,7 @@ namespace _Members.LYG.Scripts.UI
 
                                 yield return null;
 
-                                elapsed += Time.unscaledDeltaTime;
+                                elapsed += UDTime.Timer;
                         }
 
                         if (target != null)

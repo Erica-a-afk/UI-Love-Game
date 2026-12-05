@@ -1,3 +1,4 @@
+using _Members.LYG.Scripts;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -146,7 +147,7 @@ namespace _Members.LYG.UI
                         if (State == DisplayState.Ready || State == DisplayState.Cooling)
                                 return;
 
-                        _elapsed += Time.unscaledDeltaTime;
+                        _elapsed += UDTime.Timer;
 
                         switch (State)
                         {
