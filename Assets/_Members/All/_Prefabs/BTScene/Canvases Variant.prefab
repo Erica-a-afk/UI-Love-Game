@@ -225,17 +225,17 @@ MonoBehaviour:
     matchStat: 1
     stat: 4
   - buffName: Main Q
-    icon: {fileID: -9083362998159298969, guid: 4d212c69cb0e61a4980ffe316fa148f9, type: 3}
+    icon: {fileID: 8790154677910664958, guid: 0a20ea5dcba656a49ba6a1fe195f8c20, type: 3}
     matchStat: 0
-    stat: 0
+    stat: 8
   - buffName: Setting Q
     icon: {fileID: -9083362998159298969, guid: 4d212c69cb0e61a4980ffe316fa148f9, type: 3}
     matchStat: 0
     stat: 0
   - buffName: Setting E
-    icon: {fileID: -9083362998159298969, guid: 4d212c69cb0e61a4980ffe316fa148f9, type: 3}
+    icon: {fileID: -6909992545301034683, guid: 7c3ca5ef948080e4c838f33b1c2634fd, type: 3}
     matchStat: 0
-    stat: 0
+    stat: 1
   defaultIcon: {fileID: 21300000, guid: ce2f824476976834e946d50537ae3376, type: 3}
   iconSize: {x: 48, y: 48}
   timerColor: {r: 0, g: 0, b: 0, a: 0.7}
@@ -685,7 +685,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: _Members.LYG.Scripts.SceneChange.SceneChanger,
+        m_TargetAssemblyTypeName: _Members.LYG.Scripts.SceneChange.SceneChangeHelper,
           Assembly-CSharp
         m_MethodName: A_3MainMenu
         m_Mode: 1
@@ -774,18 +774,6 @@ PrefabInstance:
     - target: {fileID: 4863928273329505937, guid: 3747118900e3d744b8e92af0b2fce4ca, type: 3}
       propertyPath: btns.Array.data[3].bindAction.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4863928273329505937, guid: 3747118900e3d744b8e92af0b2fce4ca, type: 3}
-      propertyPath: btns.Array.data[1].bindAction.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: A_0Reload
-      objectReference: {fileID: 0}
-    - target: {fileID: 4863928273329505937, guid: 3747118900e3d744b8e92af0b2fce4ca, type: 3}
-      propertyPath: btns.Array.data[3].bindAction.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: SaveAll
-      objectReference: {fileID: 0}
-    - target: {fileID: 4863928273329505937, guid: 3747118900e3d744b8e92af0b2fce4ca, type: 3}
-      propertyPath: btns.Array.data[4].bindAction.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: A_9Exit
       objectReference: {fileID: 0}
     - target: {fileID: 4863928273329505937, guid: 3747118900e3d744b8e92af0b2fce4ca, type: 3}
       propertyPath: btns.Array.data[3].bindAction.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName

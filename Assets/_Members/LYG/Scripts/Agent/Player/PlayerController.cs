@@ -121,6 +121,8 @@ namespace _Members.LYG.Scripts.Agent.Player
                         Input.StartOnESkillHandled += Skill.UseESkill;
                         Input.OnRotateHandled += Skill.ChangeSkill;
                         Input.OnInteractHandled += Interact.Interact;
+
+                        Jump.SetCanJump(true);
                 }
 
                 public void ChangeState(PlayerState newState)
