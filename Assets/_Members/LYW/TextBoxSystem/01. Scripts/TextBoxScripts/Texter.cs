@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using _01._Scripts.TextBoxScripts.SO;
@@ -17,6 +17,11 @@ namespace _01._Scripts.TextBoxScripts
         [SerializeField] private CharacterTankSO characterTankSO;
         private List<TextData> textDatas = new();
         private int currentIndex = 0;
+        private TextAsset currentCsv;
+        private bool isPlaying;
+
+        // shortcut: CSV마다 선택지 한 묶음, 여러 묶음이 필요하면 선택지 ID 추가.
+        [SerializeField] private List<DialogueChoiceEvent> choiceEvents = new List<DialogueChoiceEvent>();
         
         [Header("Value")]
         [SerializeField] private float duration = 0.05f;
@@ -46,19 +51,29 @@ namespace _01._Scripts.TextBoxScripts
         /// <summary>
         /// 대화창 자체를 처음 시작할 때 호출합니다.
         /// </summary>
-        public async UniTask StartDialogue(List<TextData> TextDatas)
+        public async UniTask StartDialogue(TextAsset csv)
         {
-            textDatas = TextDatas;
+            if (isPlaying) return;
+
+            textDatas = CsvDataReader<TextData>.ReadData(csv, new TextDataMap());
+            currentCsv = csv;
+            currentIndex = 0;
+            isPlaying = true;
+            isFading = true;
             
             completeArrow.DisableArrow();
             
             await dialogueManager.Fade(FadeType.In);
+            if (textDatas[0].BackgroundImageType != BackgroundImageType.Maintain)
+                await dialogueManager.ChangeBackground(textDatas[0].BackgroundImageType);
+
             //대화창 활성화
             canvasGroup.alpha = 1f;
             canvasGroup.interactable = true;
             canvasGroup.blocksRaycasts = true;
             
             await dialogueManager.Fade(FadeType.Out);
+            isFading = false;
             
             UpdateTextBox(textDatas[currentIndex]).Forget();
             IncreaseCurrentIndex();
@@ -92,8 +107,26 @@ namespace _01._Scripts.TextBoxScripts
                     
                     await selectBox.Appear(textData.selectText);
                     var index = await selectBox.WaitSelectionAsync(this.destroyCancellationToken);
+                    await selectBox.Exit();
+
+                    foreach (var choice in choiceEvents)
+                    {
+                        if (choice.csv != currentCsv || choice.buttonIndex != index)
+                            continue;
+
+                        choice.onSelected.Invoke();
+
+                        if (choice.nextCsv != null)
+                        {
+                            await EndDialogue(fadeOut: false);
+                            await StartDialogue(choice.nextCsv);
+                            return;
+                        }
+
+                        break;
+                    }
+
                     textDatas.Insert(currentIndex, textData.selectionText[index]);
-                    selectBox.Exit().Forget();
                     isSelecting = false;
                     
                     var curTextData = textDatas[currentIndex];
@@ -131,9 +164,7 @@ namespace _01._Scripts.TextBoxScripts
                 // 끝나면? 빠져나온 뒤 인게임
                 // //CloseDialogue();
                 case (_, _, true):
-                    await dialogueManager.Fade(FadeType.In);
-                    CleanUp();
-                    await dialogueManager.Fade(FadeType.Out);
+                    await EndDialogue();
                     break;
                 
                 default:
@@ -142,6 +173,18 @@ namespace _01._Scripts.TextBoxScripts
             }
             
             // ㄴ 위에것들은 DialogueManager 로 컨트롤
+        }
+
+        private async UniTask EndDialogue(bool fadeOut = true)
+        {
+            isFading = true;
+            await dialogueManager.Fade(FadeType.In);
+            CleanUp();
+            if (fadeOut)
+                await dialogueManager.Fade(FadeType.Out);
+            isFading = false;
+            isSelecting = false;
+            isPlaying = false;
         }
 
         private void CleanUp()
@@ -156,6 +199,7 @@ namespace _01._Scripts.TextBoxScripts
         
         public void OnPointerClick(PointerEventData eventData)
         {
+            if (!isPlaying) return;
             if (isFading) return;
             if (isSelecting) return;
             

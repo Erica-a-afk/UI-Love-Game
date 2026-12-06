@@ -1,8 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using _01._Scripts.TextBoxScripts.SO;
 using _01._Scripts.TextBoxScripts.Structs;
+using _Members.LYG.Scripts.SaveSystem;
+using _Members.LYW._01.Scripts.NewGame;
 using Cysharp.Threading.Tasks;
+using DevLib.ServiceLocator;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -162,7 +166,10 @@ namespace _01._Scripts.TextBoxScripts
         public void ChangeTextBox(CharacterType characterType)
         {
             textBox.sprite = characterTank.GetItem(characterType).textBox;
-            text.SetText(characterTank.GetItem(characterType).characterName);
+            
+            text.SetText(characterTank.GetItem(characterType).characterName == "<Player>"
+                ? ServiceLocator.Get<SaveManager>().Load<ConstPlayerData>("ConstPlayerData").Name
+                : characterTank.GetItem(characterType).characterName);
         }
     }
 }

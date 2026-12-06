@@ -82,6 +82,7 @@ namespace _Members.LYW.TrojanMotionPolish
             }
         }
 
+#if UNITY_EDITOR
         private void OnDrawGizmos()
         {
             var boss = GetComponentInParent<TrojanBossMotionPolish>();
@@ -112,5 +113,6 @@ namespace _Members.LYW.TrojanMotionPolish
             UnityEditor.Handles.DrawWireArc(
                 b, Vector3.forward, -normal, 180f, radius);
         }
+#endif
     }
 }
