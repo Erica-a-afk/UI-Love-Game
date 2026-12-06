@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using _Members.LYW._01.Scripts.Boss;
 using DevLib.ModuleSystem;
 using DG.Tweening;
@@ -19,6 +19,7 @@ namespace _Members.LYW._01.Scripts.AgentParts
         public Animator anim { get; private set; }
         
         public event Action OnAnimationEnd;
+        [SerializeField] private UnityEngine.Events.UnityEvent onDeath = new();
         
         public event Func<ActionType, Collider2D> OnDamageCast;
 
@@ -111,6 +112,7 @@ namespace _Members.LYW._01.Scripts.AgentParts
 
         private void OnDeathTrigger(ActionType actionT)
         {
+            onDeath.Invoke();
             Destroy(Owner.gameObject);
         }
         

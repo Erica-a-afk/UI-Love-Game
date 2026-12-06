@@ -1,4 +1,5 @@
 using System;
+using _Members.LYG.Scripts.Agent.Player;
 using System.Collections.Generic;
 using System.Threading;
 using _01._Scripts.TextBoxScripts.SO;
@@ -19,6 +20,7 @@ namespace _01._Scripts.TextBoxScripts
         private int currentIndex = 0;
         private TextAsset currentCsv;
         private bool isPlaying;
+        public bool IsPlaying => isPlaying;
 
         // shortcut: CSV마다 선택지 한 묶음, 여러 묶음이 필요하면 선택지 ID 추가.
         [SerializeField] private List<DialogueChoiceEvent> choiceEvents = new List<DialogueChoiceEvent>();
@@ -59,6 +61,7 @@ namespace _01._Scripts.TextBoxScripts
             currentCsv = csv;
             currentIndex = 0;
             isPlaying = true;
+            PlayerManager.SetDialoguePlaying(true);
             isFading = true;
             
             completeArrow.DisableArrow();
@@ -177,6 +180,7 @@ namespace _01._Scripts.TextBoxScripts
 
         private async UniTask EndDialogue(bool fadeOut = true)
         {
+            completeArrow.DisableArrow();
             isFading = true;
             await dialogueManager.Fade(FadeType.In);
             CleanUp();
@@ -185,6 +189,12 @@ namespace _01._Scripts.TextBoxScripts
             isFading = false;
             isSelecting = false;
             isPlaying = false;
+            if (fadeOut) PlayerManager.SetDialoguePlaying(false);
+        }
+
+        private void OnDestroy()
+        {
+            if (isPlaying) PlayerManager.SetDialoguePlaying(false);
         }
 
         private void CleanUp()
