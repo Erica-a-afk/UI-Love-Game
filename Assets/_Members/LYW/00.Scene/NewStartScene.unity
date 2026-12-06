@@ -589,6 +589,7 @@ GameObject:
   - component: {fileID: 1068730928}
   - component: {fileID: 1068730930}
   - component: {fileID: 1068730929}
+  - component: {fileID: 1068730931}
   m_Layer: 5
   m_Name: T2
   m_TagString: Untagged
@@ -715,6 +716,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1068730927}
   m_CullTransparentMesh: 1
+--- !u!114 &1068730931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1068730927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3dbaab893c30b441ad7a835debe7221, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_01._Scripts.TextBoxScripts.TextPrinter
+  waveAmplitude: 5
+  waveSpeed: 3
+  waveSpacing: 0.5
+  rainbowSpeed: 0.3
+  rainbowSpacing: 0.08
 --- !u!1 &1165613813
 GameObject:
   m_ObjectHideFlags: 0
@@ -865,6 +883,7 @@ GameObject:
   - component: {fileID: 1216663042}
   - component: {fileID: 1216663044}
   - component: {fileID: 1216663043}
+  - component: {fileID: 1216663045}
   m_Layer: 5
   m_Name: T1
   m_TagString: Untagged
@@ -994,6 +1013,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1216663041}
   m_CullTransparentMesh: 1
+--- !u!114 &1216663045
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1216663041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3dbaab893c30b441ad7a835debe7221, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_01._Scripts.TextBoxScripts.TextPrinter
+  waveAmplitude: 5
+  waveSpeed: 3
+  waveSpacing: 0.5
+  rainbowSpeed: 0.3
+  rainbowSpacing: 0.08
 --- !u!1 &1283483972
 GameObject:
   m_ObjectHideFlags: 0
@@ -1303,6 +1339,7 @@ GameObject:
   - component: {fileID: 1754451287}
   - component: {fileID: 1754451289}
   - component: {fileID: 1754451288}
+  - component: {fileID: 1754451290}
   m_Layer: 5
   m_Name: AcceptToEnter
   m_TagString: Untagged
@@ -1429,6 +1466,23 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1754451286}
   m_CullTransparentMesh: 1
+--- !u!114 &1754451290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1754451286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3dbaab893c30b441ad7a835debe7221, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_01._Scripts.TextBoxScripts.TextPrinter
+  waveAmplitude: 5
+  waveSpeed: 3
+  waveSpacing: 0.5
+  rainbowSpeed: 0.3
+  rainbowSpacing: 0.08
 --- !u!1 &1756274785
 GameObject:
   m_ObjectHideFlags: 0
@@ -1533,6 +1587,7 @@ GameObject:
   - component: {fileID: 1899291636}
   - component: {fileID: 1899291635}
   - component: {fileID: 1899291634}
+  - component: {fileID: 1899291638}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1628,6 +1683,26 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1899291638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1899291633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21e019de651a73b4aa6eed707dd2bcad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.LYW._01.Scripts.NewGame.NewStartTextSequence
+  texts:
+  - {fileID: 1216663045}
+  - {fileID: 1068730931}
+  - {fileID: 1754451290}
+  nameInput: {fileID: 627492307}
+  acceptName: {fileID: 1283483973}
+  characterInterval: 0.04
+  textInterval: 0.3
 --- !u!1 &1936532550
 GameObject:
   m_ObjectHideFlags: 0
