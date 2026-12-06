@@ -108,7 +108,7 @@ RectTransform:
   m_Father: {fileID: 8978097457457889203}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -183,7 +183,7 @@ RectTransform:
   m_Father: {fileID: 7433360419676975591}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -408,7 +408,7 @@ RectTransform:
   m_Father: {fileID: 5400340618419767354}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -460,13 +460,15 @@ GameObject:
   m_Component:
   - component: {fileID: 7627372744723515778}
   - component: {fileID: 8308242820060011102}
+  - component: {fileID: 938076898243545811}
+  - component: {fileID: 5632800623053747971}
   m_Layer: 5
   m_Name: InvironmentSetting
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7627372744723515778
 RectTransform:
   m_ObjectHideFlags: 0
@@ -513,6 +515,39 @@ MonoBehaviour:
   - {fileID: 2310723685769976338}
   - {fileID: 5170265833225331558}
   - {fileID: 7327447493512454658}
+--- !u!225 &938076898243545811
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1684368020584122780}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &5632800623053747971
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1684368020584122780}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f923f574057c004e9e053d4a2a1b7ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.UI.UISlidePanel
+  slideTargets:
+  - {fileID: 7627372744723515778}
+  hiddenDirection: {x: 0, y: -1}
+  fadeGraphic: {fileID: 0}
+  openDuration: 0.35
+  closeDuration: 0.25
+  openEase: 9
+  closeEase: 8
+  offscreenPadding: 24
 --- !u!1 &1980443905585124198
 GameObject:
   m_ObjectHideFlags: 0
@@ -892,7 +927,7 @@ GameObject:
   - component: {fileID: 669352001601822829}
   - component: {fileID: 4950133769530404441}
   m_Layer: 5
-  m_Name: 2
+  m_Name: "\uB290\uB9AC\uAC8C"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1370,7 +1405,7 @@ GameObject:
   - component: {fileID: 6534591030302837680}
   - component: {fileID: 311852257509175148}
   m_Layer: 5
-  m_Name: 1
+  m_Name: "\uB9E4\uC6B0 \uB290\uB9AC\uAC8C"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1875,7 +1910,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8776345898764165164}
   m_Layer: 5
-  m_Name: TextSpeed
+  m_Name: TextSpeed--
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2186,7 +2221,7 @@ RectTransform:
   m_Father: {fileID: 7868826450091037284}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2553,7 +2588,7 @@ GameObject:
   - component: {fileID: 5736188886596739106}
   - component: {fileID: 5170265833225331558}
   m_Layer: 5
-  m_Name: 4
+  m_Name: "\uBE60\uB974\uAC8C"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2764,7 +2799,7 @@ RectTransform:
   m_Father: {fileID: 5346155175009012477}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2819,7 +2854,7 @@ GameObject:
   - component: {fileID: 5381509506979251798}
   - component: {fileID: 7327447493512454658}
   m_Layer: 5
-  m_Name: 5
+  m_Name: "\uC989\uC2DC"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2974,7 +3009,7 @@ GameObject:
   - component: {fileID: 106128060938065201}
   - component: {fileID: 2310723685769976338}
   m_Layer: 5
-  m_Name: 3
+  m_Name: "\uBCF4\uD1B5"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3149,7 +3184,7 @@ RectTransform:
   m_Father: {fileID: 2338005167380195911}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
