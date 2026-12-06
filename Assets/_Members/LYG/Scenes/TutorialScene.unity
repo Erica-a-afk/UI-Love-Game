@@ -301,7 +301,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1148ee5899e44d46a85834ebb694ff5b, type: 3}
+  m_Script: {fileID: 11500000, guid: f2fee57271b74059a28f55b6b3bf0ef0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.SceneChange.SceneChangeHelper
 --- !u!1 &140830314
@@ -1108,7 +1108,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2226613549645844643, guid: 30fd0c2abd59b764782123228ce7e2bb, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -15.99
+      value: 65
       objectReference: {fileID: 0}
     - target: {fileID: 2226613549645844643, guid: 30fd0c2abd59b764782123228ce7e2bb, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2422,6 +2422,7 @@ MonoBehaviour:
   targetTrm: {fileID: 1868151901}
   offset: {x: 0, y: 1.8}
   _stackPrefabs: {fileID: 9033265810836601113, guid: bd065e55eb58cad408489943ecd3a2fa, type: 3}
+  stackGainEffect: {fileID: 0}
   orbitRadius: 0.6
   rotationSpeed: 90
   startAngle: 90
@@ -3337,7 +3338,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1026102005839946184, guid: 42d6df549fc8df4418aff171817cdede, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -15.99
+      value: 65
       objectReference: {fileID: 0}
     - target: {fileID: 1026102005839946184, guid: 42d6df549fc8df4418aff171817cdede, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3389,7 +3390,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3139403197990589339, guid: 42d6df549fc8df4418aff171817cdede, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -15.99
+      value: 65
       objectReference: {fileID: 0}
     - target: {fileID: 3139403197990589339, guid: 42d6df549fc8df4418aff171817cdede, type: 3}
       propertyPath: m_LocalPosition.y
