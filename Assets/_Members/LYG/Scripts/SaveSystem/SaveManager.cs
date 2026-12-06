@@ -76,7 +76,7 @@ namespace _Members.LYG.Scripts.SaveSystem
                                 
                                 string path = Path.Combine(_savePath, name + ".json");
 
-                                if (!File.Exists(path) || !Directory.Exists(path))
+                                if (!File.Exists(path) || !Directory.Exists(_savePath))
                                         return false;
 
                                 return true;
