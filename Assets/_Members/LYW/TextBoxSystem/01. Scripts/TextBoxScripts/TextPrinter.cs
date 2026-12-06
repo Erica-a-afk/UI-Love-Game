@@ -5,6 +5,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using _01._Scripts.TextBoxScripts.Structs;
 using _Members.LYG.Scripts.SaveSystem;
+using _Members.LYG.Scripts.Settings;
 using _Members.LYW._01.Scripts.NewGame;
 using Cysharp.Threading.Tasks;
 using DevLib.ServiceLocator;
@@ -69,18 +70,66 @@ namespace _01._Scripts.TextBoxScripts
         public async UniTask Print(float duration, CancellationToken token)
         {
             token.ThrowIfCancellationRequested();
+            var saves = ServiceLocator.Get<SaveManager>();
+            var settings = ServiceLocator.Get<EnvironmentSettingsManager>();
+            string speed = settings ? settings.Data.textSpeed : null;
+            if (saves && saves.CanLoad<EnvironmentSettingsManager.SettingsData>("EnvironmentSettings"))
+            {
+                var saved = saves.Load<EnvironmentSettingsManager.SettingsData>("EnvironmentSettings");
+                if (saved.version == 1) speed = saved.textSpeed;
+            }
+
+            float interval = TextInterval(speed, duration);
+            void ChangeSpeed(EnvironmentSettingsManager.SettingsData data) => interval = TextInterval(data.textSpeed, duration);
+            if (settings) settings.SettingsChanged += ChangeSpeed;
+            text.ForceMeshUpdate();
+            int count = text.textInfo.characterCount;
+            int visible = 0;
+            float elapsed = 0f;
+            text.maxVisibleCharacters = 0;
             
             try
             {
-                for (int i = 0; i <= text.textInfo.characterCount; i++)
+                while (visible < count)
                 {
-                    text.maxVisibleCharacters = i;
-                    await UniTask.Delay(TimeSpan.FromSeconds(duration), cancellationToken: token);
+                    token.ThrowIfCancellationRequested();
+                    if (interval <= 0f)
+                    {
+                        text.maxVisibleCharacters = count;
+                        return;
+                    }
+
+                    elapsed += Time.deltaTime;
+                    int next = (int)(elapsed / interval);
+                    if (next > 0)
+                    {
+                        visible = Math.Min(visible + next, count);
+                        text.maxVisibleCharacters = visible;
+                        elapsed -= next * interval;
+                    }
+                    if (visible < count) await UniTask.Yield(cancellationToken: token);
                 }
             }
             catch (OperationCanceledException) when (token.IsCancellationRequested)
             {
                 text.maxVisibleCharacters = text.textInfo.characterCount;
+            }
+            finally
+            {
+                if (settings) settings.SettingsChanged -= ChangeSpeed;
+            }
+        }
+
+        private static float TextInterval(string speed, float fallback)
+        {
+            switch (speed?.Trim())
+            {
+                case "매우 느림": case "매우 느리게": return 0.1f;
+                case "느림": case "느리게": return 0.07f;
+                case "보통": return 0.04f;
+                case "빠름": case "빠르게": return 0.02f;
+                case "즉시": return 0f;
+                default: return fallback;
             }
         }
         

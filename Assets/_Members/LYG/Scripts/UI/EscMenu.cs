@@ -22,9 +22,7 @@ namespace _Members.LYG.Scripts.UI
 
                 [SerializeField] private bool isOpened;
 
-#if UNITY_EDITOR
-                
-                private void OnValidate()
+                private void Awake()
                 {
                         foreach (var btn in btns)
                         {
@@ -35,8 +33,6 @@ namespace _Members.LYG.Scripts.UI
                         }
                 }
                 
-#endif
-
                 private void Update()
                 {
                         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame
