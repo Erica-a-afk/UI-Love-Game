@@ -118,8 +118,11 @@ namespace _Members.LYG.Scripts.SaveSystem
 
                 private void OnDestroy()
                 {
-                        SceneManager.sceneLoaded -= SceneLoaded;
-                        ServiceLocator.Unregister<SaveManager>();
+                        if(ServiceLocator.Get<SaveManager>() == this)
+                        {
+                                SceneManager.sceneLoaded -= SceneLoaded;
+                                ServiceLocator.Unregister<SaveManager>();
+                        }
                 }
         }
 }
