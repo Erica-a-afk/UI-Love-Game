@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,6 +11,7 @@ namespace _Members.LYG.Scripts.Agent.Player
                 public Vector2 MoveDir { get; private set; }
                 public Vector2 LastMoveDir { get; private set; }
                 public Camera Cam { get; private set; }
+                public bool IsLookHeld { get; private set; }
                 
                 public void OnMove(InputAction.CallbackContext context)
                 {
@@ -28,11 +29,16 @@ namespace _Members.LYG.Scripts.Agent.Player
                 public void OnLook(InputAction.CallbackContext context)
                 {
                         if (context.started)
+                        {
+                                IsLookHeld = true;
                                 StartOnLookHandled?.Invoke();
+                        }
                         if (context.canceled)
+                        {
+                                IsLookHeld = false;
                                 EndOnLookHandled?.Invoke();
+                        }
                 }
-
                 public void OnInteract(InputAction.CallbackContext context)
                 {
                         if (context.started)
@@ -77,7 +83,7 @@ namespace _Members.LYG.Scripts.Agent.Player
                 {
                         ClearSubscription();
 
-                        if (Controls == null)
+                        if (Controls == null || Controls.asset == null)
                         {
                                 Controls = new Controls();
                                 Controls.Player.SetCallbacks(this);
@@ -101,6 +107,7 @@ namespace _Members.LYG.Scripts.Agent.Player
 
                 public void Stop()
                 {
+                        IsLookHeld = false;
                         Controls.Player.Disable();
                 }
 
@@ -111,6 +118,7 @@ namespace _Members.LYG.Scripts.Agent.Player
 
                 private void ClearSubscription()
                 {
+                        IsLookHeld = false;
                         OnMoveHandled = null;
 
                         OnAttackHandled = null;
@@ -136,18 +144,23 @@ namespace _Members.LYG.Scripts.Agent.Player
 
                 public Vector2 GetWorldMousePosition()
                 {
-                        if (Cam == null)
-                                Cam = Camera.main;
-
-                        if (Cam == null)
-                                return Vector2.zero;
-
-                        Vector2 mousePos = Cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-
-                        return mousePos;
+                        return TryGetWorldMousePosition(0f, out var position) ? (Vector2)position : Vector2.zero;
                 }
 
-
+                public bool TryGetWorldMousePosition(float worldZ, out Vector3 position)
+                {
+                        position = default;
+                        if (Cam == null)
+                                Cam = Camera.main;
+                        if (Cam == null || Mouse.current == null)
+                                return false;
+                        Ray ray = Cam.ScreenPointToRay(Mouse.current.position.ReadValue());
+                        var plane = new Plane(Vector3.forward, new Vector3(0f, 0f, worldZ));
+                        if (!plane.Raycast(ray, out float distance))
+                                return false;
+                        position = ray.GetPoint(distance);
+                        return true;
+                }
                 #region Event Region
 
                 public event Action OnMoveHandled;

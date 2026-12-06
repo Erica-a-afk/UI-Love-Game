@@ -25,6 +25,11 @@ namespace _Members.LYG.UI
                 [SerializeField] private CanvasGroup hologramContent;
                 [SerializeField] private Image skillIcon;
 
+                [Header("Window Opening")]
+                [SerializeField] private bool playStartupOnEnable;
+                [SerializeField] private bool useUnscaledTime;
+                [SerializeField] private bool blockContentDuringTransition;
+
                 private static readonly int OriginId = Shader.PropertyToID("_ProjectionOrigin");
                 private static readonly int HeightId = Shader.PropertyToID("_HologramHeight");
                 private static readonly int WidthId = Shader.PropertyToID("_HologramWidth");
@@ -41,6 +46,8 @@ namespace _Members.LYG.UI
                 private Vector3 _contentScale;
                 private Vector3 _contentPosition;
                 private float _contentAlpha;
+                private bool _contentInteractable;
+                private bool _contentBlocksRaycasts;
                 private float _elapsed;
                 private float _height = 1f;
                 private float _width = 1f;
@@ -60,6 +67,11 @@ namespace _Members.LYG.UI
                 {
                         EnsureMaterial();
                         Apply();
+                        if (playStartupOnEnable)
+                        {
+                                SetSnapshot(true, 1f);
+                                PlayStartup();
+                        }
                 }
 
                 private void OnDisable()
@@ -69,6 +81,11 @@ namespace _Members.LYG.UI
                                 hologramContent.transform.localScale = _contentScale;
                                 hologramContent.transform.localPosition = _contentPosition;
                                 hologramContent.alpha = _contentAlpha;
+                                if (blockContentDuringTransition)
+                                {
+                                        hologramContent.interactable = _contentInteractable;
+                                        hologramContent.blocksRaycasts = _contentBlocksRaycasts;
+                                }
                         }
                         
                         if (_frame != null && _instance != null && _frame.material == _instance)
@@ -147,7 +164,7 @@ namespace _Members.LYG.UI
                         if (State == DisplayState.Ready || State == DisplayState.Cooling)
                                 return;
 
-                        _elapsed += UDTime.Timer;
+                        _elapsed += useUnscaledTime ? Time.unscaledDeltaTime : UDTime.Timer;
 
                         switch (State)
                         {
@@ -318,6 +335,8 @@ namespace _Members.LYG.UI
                                 _contentScale = hologramContent.transform.localScale;
                                 _contentPosition = hologramContent.transform.localPosition;
                                 _contentAlpha = hologramContent.alpha;
+                                _contentInteractable = hologramContent.interactable;
+                                _contentBlocksRaycasts = hologramContent.blocksRaycasts;
                         }
                         return true;
                 }
@@ -356,6 +375,12 @@ namespace _Members.LYG.UI
                         content.localScale = Vector3.Scale(_contentScale, scale);
                         content.localPosition = origin + Vector3.Scale(_contentPosition - origin, scale);
                         hologramContent.alpha = _contentAlpha * _opacity * (1f - _line);
+                        if (blockContentDuringTransition)
+                        {
+                                bool ready = State == DisplayState.Ready;
+                                hologramContent.interactable = _contentInteractable && ready;
+                                hologramContent.blocksRaycasts = _contentBlocksRaycasts && ready;
+                        }
                 }
 
                 private void WriteProperties(Material material)

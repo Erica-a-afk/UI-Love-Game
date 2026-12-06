@@ -128,7 +128,14 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                         if (_isKb && Mathf.Approximately(MoveDir.x, 0f))
                                 return;
 
-                        if (!CanMove || IsDashing || IsApproaching) return;
+                        if (!CanMove)
+                        {
+                                if (!IsDashing && !IsApproaching && !_isKb)
+                                        Rigidbody.linearVelocityX = Mathf.MoveTowards(
+                                                Rigidbody.linearVelocityX, 0f, 20f * Time.fixedDeltaTime);
+                                return;
+                        }
+                        if (IsDashing || IsApproaching) return;
 
                         if (Mathf.Approximately(MoveDir.x, 0f))
                         {

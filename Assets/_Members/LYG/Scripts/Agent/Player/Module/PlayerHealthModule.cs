@@ -1,5 +1,6 @@
-﻿using System;
+using System;
 using _Members.All._GameModule;
+using _Members.LYG.Scripts.Weaks;
 using _Members.LYG.Scripts.Agent.Module;
 using DevLib.ModuleSystem;
 using DevLib.ServiceLocator;
@@ -19,6 +20,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 private float _paCooldown;
                 private bool _isInvincible;
+                private bool _parrySucceeded;
 
                 public bool IsInvincible => _isInvincible || InvincibleTime > 0f;
 
@@ -90,6 +92,8 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 public void SetParryTime(bool value)
                 {
+                        if (value && !IsParry)
+                                _parrySucceeded = false;
                         if (CanParry)
                         {
                                 _paCooldown = _parryCooldown;
@@ -103,6 +107,11 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                         TrierDamageData = damageData;
                         if (IsParry)
                         {
+                                // 같은 패링 동작의 중복 충돌은 성공 보상을 한 번만 지급합니다.
+                                if (_parrySucceeded)
+                                        return false;
+                                _parrySucceeded = true;
+                                ServiceLocator.Get<StackManager>()?.AddStack(damageData.Attacker ? damageData.Attacker.transform : null, 1);
                                 InvincibleTime = 0.1f;
                                 ServiceLocator.Get<IAudioService>().PlaySfx(_parrySoundClip);
                                 Owner.GetModule<IEffectModule>().Execute(PlayerEffectType.Parry);

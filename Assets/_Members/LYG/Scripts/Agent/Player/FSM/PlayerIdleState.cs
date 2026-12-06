@@ -1,4 +1,4 @@
-﻿using DevLib.FsmSystem.Runtime;
+using DevLib.FsmSystem.Runtime;
 using UnityEngine;
 
 namespace _Members.LYG.Scripts.Agent.Player.FSM
@@ -9,8 +9,13 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                 {
                 }
 
+                protected override bool CanChargeSeeing => true;
+
                 protected override bool OnUpdate()
                 {
+                        if (Player.Seeing && Player.Seeing.ShouldStopMoving)
+                                return true;
+
                         var inputDirection = Player.Input.MoveDir;
                         if (inputDirection.sqrMagnitude > MOVE_THRESHOLD)
                         {

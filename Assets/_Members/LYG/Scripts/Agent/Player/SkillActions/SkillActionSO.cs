@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 
 namespace _Members.LYG.Scripts.Agent.Player.SkillActions
@@ -7,18 +7,11 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
         {
                 [field: SerializeField] public string Name { get; private set; }
                 [field: SerializeField] public float Cooldown { get; private set; }
+                [field:SerializeField] public string Description { get; private set; }
                 [field: SerializeField] public Sprite Icon { get; private set; }
 
                 private float _cooldown;
 
-#if UNITY_EDITOR
-                [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-                private static void ResetLoadedCooldowns()
-                {
-                        foreach (var skill in Resources.FindObjectsOfTypeAll<SkillActionSO>())
-                                skill._cooldown = 0f;
-                }
-#endif
 
                 public virtual bool RequiresCastState => true;
                 public virtual bool IsUsing { get; protected set; }
@@ -55,6 +48,13 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                         SkillUsed?.Invoke();
                 }
                 public abstract void StopImmediately();
+
+                public void ResetRuntimeState()
+                {
+                        StopImmediately();
+                        _cooldown = 0f;
+                        IsUsing = false;
+                }
 
                 public void SkillEnd()
                 {

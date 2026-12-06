@@ -10,6 +10,8 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                 {
                 }
 
+                protected virtual bool CanChargeSeeing => false;
+
                 public override void Enter()
                 {
                         base.Enter();
@@ -19,6 +21,38 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                         Player.Input.StartOnQSkillHandled += HandleQSkill;
                         Player.Input.StartOnESkillHandled += HandleESkill;
                         Player.Input.OnAttackHandled += HandleAttack;
+                        if (CanChargeSeeing && Player.Seeing)
+                        {
+                                Player.Input.StartOnLookHandled += HandleLookStart;
+                                Player.Seeing.OnMovementLockRequested += HandleMovementLock;
+                                Player.Input.EndOnLookHandled += HandleLookEnd;
+                                if (Player.Input.IsLookHeld)
+                                        HandleLookStart();
+                                Player.Seeing.SetCanCharge(true);
+                                Player.Seeing.OnSeeingReady += HandleSeeing;
+                        }
+                }
+
+                private void HandleLookStart()
+                {
+                        Player.Seeing.RefreshFocusTarget();
+                        Player.Mover.SetCanMove(!Player.Seeing.ShouldStopMoving);
+                }
+
+                private void HandleMovementLock(bool locked)
+                {
+                        Player.Mover.SetCanMove(!locked);
+                }
+
+                private void HandleLookEnd()
+                {
+                        Player.Mover.SetCanMove(true);
+                }
+
+                private void HandleSeeing()
+                {
+                        if (Player.Seeing.CanSeeing())
+                                Player.ChangeState(PlayerState.SEEING);
                 }
 
                 private void HandleAttack()
@@ -36,6 +70,8 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
 
                 public void HandleESkill()
                 {
+                        if (Player.Skill.SkillSets.Count == 0)
+                                return;
                         var skill = Player.Skill.CurrentSkillSet.ESkill;
                         if (skill.IsUsing)
                                 Player.ChangeState(PlayerState.ESKILL);
@@ -43,6 +79,8 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
 
                 public void HandleDash()
                 {
+                        if (Player.Skill.SkillSets.Count == 0)
+                                return;
                         if (Player.Health.CanParry)
                                 Player.ChangeState(PlayerState.PARRY);
                 }
@@ -61,6 +99,16 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                         Player.Input.StartOnQSkillHandled -= HandleQSkill;
                         Player.Input.StartOnESkillHandled -= HandleESkill;
                         Player.Input.OnAttackHandled -= HandleAttack;
+                        if (CanChargeSeeing && Player.Seeing)
+                        {
+                                Player.Input.StartOnLookHandled -= HandleLookStart;
+                                Player.Seeing.OnMovementLockRequested -= HandleMovementLock;
+                                Player.Input.EndOnLookHandled -= HandleLookEnd;
+                                if (Player.Input.IsLookHeld)
+                                        HandleLookEnd();
+                                Player.Seeing.OnSeeingReady -= HandleSeeing;
+                                Player.Seeing.SetCanCharge(false);
+                        }
                 }
         }
 }

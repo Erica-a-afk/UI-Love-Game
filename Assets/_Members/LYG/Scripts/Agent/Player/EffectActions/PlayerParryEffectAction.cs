@@ -55,7 +55,7 @@ namespace _Members.LYG.Scripts.Agent.Player.EffectActions
                         foreach (var renderer in _particle.GetComponentsInChildren<ParticleSystemRenderer>())
                         {
                                 renderer.sortingLayerID = source.sortingLayerID;
-                                renderer.sortingOrder = source.sortingOrder + 2;
+                                renderer.sortingOrder = source.sortingOrder + 20 + renderer.sortingOrder;
                         }
                 }
 

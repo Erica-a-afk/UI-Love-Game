@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using _Members.LYG.Scripts.Agent.Player;
 using _Members.LYG.Scripts.Agent.Player.Module;
 using UnityEngine;
@@ -17,19 +17,20 @@ namespace _Members.LYG.Scripts.UI
                 {
                         skill = PlayerManager.Player.GetModule<PlayerSkillModule>();
                         skill.SkillSetChanged += ChangeSlot;
-                        (Sprite, Sprite) skillIcons = skill.CurrentSkillSet.GetSkillIcons();
-                        SetSlot(skillIcons.Item1, skillIcons.Item2);
+                        var current = skill ? skill.CurrentSkillSet : null;
+                        SetSlot(current?.QSkill?.Icon, current?.ESkill?.Icon);
                 }
 
                 private void OnDisable()
                 {
-                        skill.SkillSetChanged -= ChangeSlot;
+                        if (skill)
+                                skill.SkillSetChanged -= ChangeSlot;
                 }
 
                 public void ChangeSlot()
                 {
-                        (Sprite, Sprite) skillIcons = skill.CurrentSkillSet.GetSkillIcons();
-                        SetSlot(skillIcons.Item1, skillIcons.Item2);
+                        var current = skill ? skill.CurrentSkillSet : null;
+                        SetSlot(current?.QSkill?.Icon, current?.ESkill?.Icon);
                 }
 
                 public void SetSlot(Sprite first = null, Sprite second = null)

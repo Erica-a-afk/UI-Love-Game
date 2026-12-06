@@ -26,21 +26,53 @@ namespace _Members.LYG.Scripts.UI
 
         private int _currentSlot = 1;
         private Sequence _slotChange;
+        private bool _started;
 
         private void Start()
         {
+            _started = true;
             skill = PlayerManager.Player.GetModule<PlayerSkillModule>();
             List<SkillSetSO> skillSets = skill.SkillSets;
             SetSlot(
                 skillSets.Count > 0 ? skillSets[0]?.GetUIIcon() : null,
                 skillSets.Count > 1 ? skillSets[1]?.GetUIIcon() : null);
+            skill.UINumChanged -= ChangeSlot;
             skill.UINumChanged += ChangeSlot;
+            skill.SkillSetChanged -= RefreshSlots;
+            skill.SkillSetChanged += RefreshSlots;
+            ChangeSlot(skill.CurrentUINum);
+        }
+
+        private void OnEnable()
+        {
+            if (!_started || skill == null)
+                return;
+
+            skill.UINumChanged += ChangeSlot;
+            skill.SkillSetChanged += RefreshSlots;
+            RefreshSlots();
+            ChangeSlot(skill.CurrentUINum);
         }
 
         private void OnDisable()
         {
-            skill.UINumChanged -= ChangeSlot;
+            if (skill != null)
+            {
+                skill.UINumChanged -= ChangeSlot;
+                skill.SkillSetChanged -= RefreshSlots;
+            }
             StopSlotChange();
+        }
+
+        private void RefreshSlots()
+        {
+            List<SkillSetSO> skillSets = skill.SkillSets;
+            Sprite first = skillSets.Count > 0 ? skillSets[0]?.GetUIIcon() : null;
+            Sprite second = skillSets.Count > 1 ? skillSets[1]?.GetUIIcon() : null;
+            if (slot1.sprite != first || slot2.sprite != second
+                || slot1.gameObject.activeSelf != (first != null)
+                || slot2.gameObject.activeSelf != (second != null))
+                SetSlot(first, second);
         }
 
         private void StopSlotChange()
@@ -51,9 +83,17 @@ namespace _Members.LYG.Scripts.UI
 
         public void ChangeSlot(int curSlotNum)
         {
-            if (slot2.sprite == null)
+            if (!slot1.sprite || !slot2.sprite)
+            {
+                StopSlotChange();
+                var onlySlot = slot1.sprite ? slot1 : slot2;
+                if (onlySlot.sprite)
+                {
+                    onlySlot.transform.position = pos2.position;
+                    onlySlot.rectTransform.sizeDelta = selectSize;
+                }
                 return;
-
+            }
             if (curSlotNum != 1 && curSlotNum != 2)
                 return;
 
@@ -85,13 +125,17 @@ namespace _Members.LYG.Scripts.UI
 
             slot1.sprite = first;
             slot2.sprite = second;
+            slot1.gameObject.SetActive(first != null);
+            slot2.gameObject.SetActive(second != null);
             
             _currentSlot = 1;
             
             slot1.gameObject.transform.position = pos2.position;
             slot1.rectTransform.sizeDelta = selectSize;
             slot2.gameObject.transform.position = pos3.position;
-            slot2.rectTransform.sizeDelta = unselectSize;
+            slot2.rectTransform.sizeDelta = first ? unselectSize : selectSize;
+            if (!first && second)
+                slot2.transform.position = pos2.position;
         }
     }
 }

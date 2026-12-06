@@ -1,4 +1,4 @@
-﻿using DevLib.FsmSystem.Runtime;
+using DevLib.FsmSystem.Runtime;
 using UnityEngine;
 
 namespace _Members.LYG.Scripts.Agent.Player.FSM
@@ -9,23 +9,31 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                 {
                 }
 
+                public override void Enter()
+                {
+                        base.Enter();
+                        Player.Mover.SetCanMove(false);
+                        Player.Seeing?.Seeing();
+                }
+
                 protected override bool OnUpdate()
                 {
                         base.OnUpdate();
-                        
-                        if (isAnimationEnd && Player.Input.MoveDir.x >= MOVE_THRESHOLD)
-                        {
-                                Player.ChangeState(PlayerState.MOVE);
-                                return false;
-                        }
+                        if (!isAnimationEnd)
+                                return true;
 
-                        if (isAnimationEnd && Player.Input.MoveDir.x < MOVE_THRESHOLD)
-                        {
-                                Player.ChangeState(PlayerState.IDLE);
-                                return false;
-                        }
+                        bool looking = Player.Seeing && Player.Seeing.ShouldStopMoving;
+                        var nextState = !looking && Player.Input.MoveDir.sqrMagnitude > MOVE_THRESHOLD
+                                ? PlayerState.MOVE : PlayerState.IDLE;
+                        Player.ChangeState(nextState);
+                        return false;
+                }
 
-                        return true;
+                public override void Exit()
+                {
+                        Player.Seeing?.EndSeeing();
+                        Player.Mover.SetCanMove(true);
+                        base.Exit();
                 }
         }
 }

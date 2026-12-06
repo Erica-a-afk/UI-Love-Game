@@ -176,15 +176,15 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 128
   weaknessSlashRange: 6
-  weaknessSlashDamageMultiplier: 3
+  weaknessSlashDamageMultiplier: 1.5
   weaknessSlashWindup: 0.04
   weaknessSlashDashDuration: 0.12
   weaknessSlashRecovery: 0.22
-  weaknessSlashCooldown: 3
   weaknessSlashHitRange: 0.8
   weaknessSlashObstacles:
     serializedVersion: 2
     m_Bits: 0
+  stackManager: {fileID: 0}
 --- !u!1 &685299436163713724
 GameObject:
   m_ObjectHideFlags: 0
@@ -796,6 +796,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf5edf4237c541ec9a5e4a392db8047d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.Agent.Player.PlayerSkillModule
+  <SavesData>k__BackingField:
+  - ui: 0
+    skillSet: {fileID: 11400000, guid: 33bbddc56b1b72044bec27d5381082fd, type: 2}
+  - ui: 1
+    skillSet: {fileID: 11400000, guid: e7794c529c0710a4d85a0fedb66d4e4f, type: 2}
+  - ui: 2
+    skillSet: {fileID: 11400000, guid: 9ecf8077a1556d44db08c848ecc7b19c, type: 2}
+  - ui: 3
+    skillSet: {fileID: 11400000, guid: 5ea0e6ac9a797684e9ab8cefb586bb7a, type: 2}
   <SkillSets>k__BackingField:
   - {fileID: 11400000, guid: 5ea0e6ac9a797684e9ab8cefb586bb7a, type: 2}
   - {fileID: 11400000, guid: 9ecf8077a1556d44db08c848ecc7b19c, type: 2}
@@ -861,6 +870,8 @@ MonoBehaviour:
     action: {fileID: 11400000, guid: cc6616bbe78876a43b736f0e36f13e7d, type: 2}
   - efEnum: 8
     action: {fileID: 11400000, guid: 6d0213041f4ede2409c1733c08eff19b, type: 2}
+  - efEnum: 9
+    action: {fileID: 11400000, guid: 7706068563f225047b4e5b86fccfd678, type: 2}
   globalVolume: {fileID: 0}
   playerCamZoom: {fileID: 0}
   chromaticAberration: {fileID: 0}

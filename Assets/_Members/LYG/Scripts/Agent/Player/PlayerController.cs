@@ -1,4 +1,4 @@
-﻿using _Members.All._GameModule;
+using _Members.All._GameModule;
 using _Members.All._Interface;
 using _Members.LYG.Scripts.Agent.Player.FSM;
 using _Members.LYG.Scripts.Agent.Player.Module;
@@ -25,6 +25,7 @@ namespace _Members.LYG.Scripts.Agent.Player
                 public PlayerHealthModule Health { get; private set; }
                 public PlayerEffectModule Effecter { get; private set; }
                 public PlayerInteractModule Interact { get; private set; }
+                public PlayerSeeingModule Seeing { get; private set; }
 
                 private void Start()
                 {
@@ -95,6 +96,7 @@ namespace _Members.LYG.Scripts.Agent.Player
                         Health = GetModule<PlayerHealthModule>();
                         Effecter = GetModule<PlayerEffectModule>();
                         Interact = GetModule<PlayerInteractModule>();
+                        Seeing = GetModule<PlayerSeeingModule>();
 
                         Input.SetEnable();
                 }

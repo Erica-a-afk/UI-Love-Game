@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: HologramMapPanel
+  m_Shader: {fileID: 4800000, guid: acfc5575d7f9a2a438ddf94c5318d9fd, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ChargeAmount: 1
+    - _ColorMask: 15
+    - _ConnectorExtension: 1
+    - _FadeStrength: 1
+    - _FlashStrength: 0
+    - _HologramHeight: 1
+    - _HologramOpacity: 1
+    - _HologramWidth: 1
+    - _LineProgress: 1
+    - _LineWidth: 1
+    - _Opacity: 1
+    - _ScanCount: 100
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _TransitionLine: 0
+    - _UseUIAlphaClip: 0
+    m_Colors:
+    - _BottomColor: {r: 0.29999998, g: 0.62, b: 0.54999995, a: 0.36}
+    - _CornerCut: {r: 0.22, g: 0.46, b: 0, a: 0}
+    - _FadeSize: {r: 0.32, g: 0.55, b: 0, a: 0}
+    - _FillColor: {r: 0.15999997, g: 0.38999996, b: 0.34999996, a: 0.15}
+    - _FrameColor: {r: 0.47999996, g: 0.75, b: 0.69, a: 0.85}
+    - _ProjectionOrigin: {r: 0.5, g: 0.5, b: 0, a: 0}
+    - _ScanColor: {r: 0.54999995, g: 0.8, b: 0.73, a: 0.035}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

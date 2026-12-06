@@ -1,4 +1,4 @@
-﻿using DevLib.FsmSystem.Runtime;
+using DevLib.FsmSystem.Runtime;
 using UnityEngine;
 
 namespace _Members.LYG.Scripts.Agent.Player.FSM
@@ -9,10 +9,13 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                 {
                 }
 
+                protected override bool CanChargeSeeing => true;
+
                 protected override bool OnUpdate()
                 {
                         var inputDirection = Player.Input.MoveDir;
-                        if (inputDirection.sqrMagnitude < MOVE_THRESHOLD)
+                        if ((Player.Seeing && Player.Seeing.ShouldStopMoving)
+                            || inputDirection.sqrMagnitude < MOVE_THRESHOLD)
                         {
                                 Player.ChangeState(PlayerState.IDLE);
                                 return false;
@@ -26,7 +29,9 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
 
                 public override void Exit()
                 {
-                        Player.Mover.StopImmediately();
+                        // 주시로 Idle에 들어갈 때는 Mover의 감속을 유지합니다.
+                        if (!Player.Seeing || !Player.Seeing.ShouldStopMoving)
+                                Player.Mover.StopImmediately();
                         base.Exit();
                 }
         }

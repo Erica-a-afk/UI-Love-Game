@@ -2,7 +2,9 @@ using System.Collections;
 using _Members.All._GameModule;
 using _Members.All._Interface;
 using _Members.LYG.Scripts.Agent.Module;
+using _Members.LYG.Scripts.Weaks;
 using DevLib.ModuleSystem;
+using DevLib.ServiceLocator;
 using UnityEngine;
 
 namespace _Members.LYG.Scripts.Agent.Player.Module
@@ -19,13 +21,14 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 [Header("Weakness Slash")]
                 [SerializeField, Min(0.1f)] private float weaknessSlashRange = 6f;
-                [SerializeField, Min(1f)] private float weaknessSlashDamageMultiplier = 3f;
+                [SerializeField, Min(1f)] private float weaknessSlashDamageMultiplier = 1.5f;
                 [SerializeField, Min(0f)] private float weaknessSlashWindup = 0.04f;
                 [SerializeField, Min(0.02f)] private float weaknessSlashDashDuration = 0.12f;
                 [SerializeField, Min(0f)] private float weaknessSlashRecovery = 0.22f;
-                [SerializeField, Min(0f)] private float weaknessSlashCooldown = 3f;
                 [SerializeField, Min(0.1f)] private float weaknessSlashHitRange = 0.8f;
                 [SerializeField] private LayerMask weaknessSlashObstacles;
+
+                [SerializeField] private StackManager stackManager;
 
                 private bool _canAttack;
                 private Coroutine _co;
@@ -38,19 +41,24 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 private bool _isAttack;
                 private bool _isWeaknessSlash;
                 private bool _previousCanMove;
-                private float _weaknessCooldown;
                 private int _weaknessPreviousAnimation;
                 private static readonly int AttackAnimation = Animator.StringToHash("Attack");
 
                 public bool IsEnd { get; set; }
+                public bool IsWeaknessSlashing => _isWeaknessSlash;
                 public IRenderer Renderer { get; set; }
                 public Vector2 WeaknessSlashPoint { get; private set; }
                 public Vector2 WeaknessSlashDirection { get; private set; }
 
+                private void Start()
+                {
+                        if (!stackManager)
+                                stackManager = ServiceLocator.Get<StackManager>();
+                }
+
                 private void Update()
                 {
                         _cooldown = Mathf.Max(_cooldown - Time.deltaTime, 0f);
-                        _weaknessCooldown = Mathf.Max(_weaknessCooldown - Time.deltaTime, 0f);
                         _attackNumResetTime = Mathf.Max(_attackNumResetTime - Time.deltaTime, 0f);
                         if (_attackNumResetTime <= 0f)
                                 _curAttackNum = 0;
@@ -122,7 +130,8 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 public bool CanWeaknessSlash()
                 {
-                        return CanAttack() && _weaknessCooldown <= 0f && Time.timeScale > 0f;
+                        return CanAttack() && stackManager && Time.timeScale > 0f
+                                && FindWeaknessTarget(out _, out _);
                 }
 
                 public void WeaknessSlash()
@@ -135,7 +144,6 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                         _isWeaknessSlash = true;
                         _isAttack = true;
                         IsEnd = false;
-                        _weaknessCooldown = weaknessSlashCooldown;
                         _mover.SetCanMove(false);
                         _mover.StopImmediately();
                         _health.OnHealthChanged += OnWeaknessHealthChanged;
@@ -170,7 +178,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                                 
                                 float distance = (point - origin).sqrMagnitude;
                                 
-                                if (distance >= nearest || IsObstructed(origin, point))
+                                if (stackManager.GetStack(candidate) <= 0 || distance >= nearest || IsObstructed(origin, point))
                                         continue;
                                 
                                 nearest = distance;
@@ -215,11 +223,13 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                                         origin = _mover.Rigidbody.worldCenterOfMass;
                                         Vector2 point = target.ClosestPoint(origin);
                                         
-                                        if (Vector2.Distance(origin, point) <= support + weaknessSlashHitRange && !IsObstructed(origin, point))
+                                        if (stackManager && stackManager.GetStack(receiver) > 0
+                                            && Vector2.Distance(origin, point) <= support + weaknessSlashHitRange && !IsObstructed(origin, point))
                                         {
                                                 WeaknessSlashPoint = point;
                                                 int amount = Mathf.RoundToInt(PlayerManager.GetStat(StatType.Damage) * weaknessSlashDamageMultiplier);
                                                 damage.ApplyDamage(new DamageData(Owner.gameObject, amount, point));
+                                                stackManager.SpendStack(receiver, 1);
                                                 _effects.Execute(PlayerEffectType.WeaknessSlash);
                                         }
                                 }

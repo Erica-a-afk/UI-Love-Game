@@ -1,10 +1,11 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using _Members.LYG.Scripts.Agent.Player;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using _Members.LYG.Scripts.UISELECT;
 
 namespace _Members.LYG.Scripts.UI
 {
@@ -38,7 +39,8 @@ namespace _Members.LYG.Scripts.UI
 
                 private void Update()
                 {
-                        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+                        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame
+                            && !SelectingUI.TryCloseWithEscape())
                                 OpenClose();
                 }
 

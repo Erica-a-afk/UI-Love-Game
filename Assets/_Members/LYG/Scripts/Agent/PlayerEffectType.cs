@@ -11,5 +11,6 @@ namespace _Members.LYG.Scripts.Agent
                 Parry,
                 SettingQ,
                 SceneQ,
+                Seeing,
         }
 }
