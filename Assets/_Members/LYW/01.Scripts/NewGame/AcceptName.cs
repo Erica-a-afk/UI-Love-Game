@@ -66,7 +66,7 @@ namespace _Members.LYW._01.Scripts.NewGame
                 .AppendInterval(0.5f)
                 .Append(fadeImage.DOFade(1f, 1f))
                 .JoinCallback(() => { fadeImage.raycastTarget = true; })
-                .AppendCallback(() => { ServiceLocator.Get<ISceneLoader>().LoadScene(SceneType.GameScene); });
+                .AppendCallback(() => { ServiceLocator.Get<ISceneManager>().LoadScene(SceneType.GameScene); });
         }
     }
 }
