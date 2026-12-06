@@ -1,12 +1,13 @@
 ﻿characters,emotions,curCharacter,name,text,changeScene,isSelect,BackgroundImageType,selectText,selectionText,selectionText,selectionText,isEnd
-None,Maintain,NARRATOR,,"때는 10시라는 늦은 시각, 드디어 모든 할 일을 끝내고 돌아온 내가 컴퓨터를 켰을 때였다.",FALSE,FALSE,REAL_ROOM,,,,,
-Player,Maintain,Player,<Player>,드디어 숨 좀 돌리겠네… 조금 쉴 겸 게임이나 켜볼까.,FALSE,FALSE,REAL_ROOM,,,,,
-None,Maintain,NARRATOR,,"나는 내가 어렸을 적에 나왔던 RPG 게임을 지금까지 하고 있었다.<br>어렸을 때에는 공부에 치이고 살았기 때문에, 내가 쉴 곳은 이 게임밖에 없었다",FALSE,FALSE,REAL_ROOM,,,,,
-None,Maintain,NARRATOR,,"다들 나보고 언제까지 그 게임을 하고 있냐고, 유행에 너무 뒤쳐지는 거 아니냐고 했었지만<br>나는 추억이 담긴 이 게임을 버리기엔 너무나 애정이 컸었다.",FALSE,FALSE,REAL_ROOM,,,,,
-None,Maintain,NARRATOR,,"모두가 하나둘 떠나갈 때도 나는 이 게임을 붙잡고 있었다.<br>게임은 그런 나에게 보답하듯, 켤 때마다 귀여운 캐릭터들과 아름다운 풍경으로 나를 반겨주었다.<br>그곳에 있는 동안만큼은 그날 힘들었던 일들을 잊을 수 있었다.",FALSE,FALSE,REAL_ROOM,,,,,
-None,Maintain,NARRATOR,,그렇게 오늘도 익숙한 게임을 켰다. 그런데…,FALSE,FALSE,REAL_ROOM,,,,,
-Player,Maintain,Player,<Player>,.. 어?,FALSE,FALSE,REAL_ROOM,,,,,
-None,Maintain,NARRATOR,,게임을 키자마자 지직거리는 화면.<br>거기에는 조그만한 글씨와 버튼 하나가 당황한 나를 맞이했다.,FALSE,FALSE,REAL_ROOM,,,,,
-None,Maintain,NARRATOR,,"영문도 모른 채 나에게 게임이 구해달라고 메시지를 보내오는 것이었다.<br>마음 같아선 버튼을 누르고 싶었지만, 누르는 순간 어떤 일이 일어날 지 모르는 일이었다.",FALSE,FALSE,REAL_ROOM,,,,,
-None,Maintain,NARRATOR,,그냥 게임 이벤트일 수도 있다. 하지만 정말로 누군가 도움을 청하고 있는 거라면…?<br>이 게임을 그렇게 꺼버리고 싶지는 않았다.,FALSE,FALSE,REAL_ROOM,,,,,
-None,Maintain,NARRATOR,,나는…,FALSE,FALSE,REAL_ROOM,버튼을 누른다.|버튼을 누르지 않는다.,"버튼을 누르자, 속이 메스꺼워지기 시작했다.",나는 무언가 잘못 될 것 같은 싸한 느낌이 들어서 버튼을 누르지 않았다.,,TRUE
+Maintain,Maintain,10,,"때는 10시라는 늦은 시각, 드디어 모든 할 일을 끝내고 돌아온 내가 컴퓨터를 켰을 때였다.",FALSE,FALSE,15,,,,,
+Maintain,Maintain,11,<Player>,드디어 숨 좀 돌리겠네… 조금 쉴 겸 게임이나 켜볼까.,FALSE,FALSE,15,,,,,
+Maintain,Maintain,10,,"나는 내가 어렸을 적에 나왔던 RPG 게임을 지금까지 하고 있었다.<br>어렸을 때에는 공부에 치이고 살았기 때문에, 내가 쉴 곳은 이 게임밖에 없었다",FALSE,FALSE,15,,,,,
+Maintain,Maintain,10,,"다들 나보고 언제까지 그 게임을 하고 있냐고, 유행에 너무 뒤쳐지는 거 아니냐고 했었지만<br>나는 추억이 담긴 이 게임을 버리기엔 너무나 애정이 컸었다.",FALSE,FALSE,15,,,,,
+Maintain,Maintain,10,,"모두가 하나둘 떠나갈 때도 나는 이 게임을 붙잡고 있었다.<br>게임은 그런 나에게 보답하듯, 켤 때마다 귀여운 캐릭터들과 아름다운 풍경으로 나를 반겨주었다.<br>그곳에 있는 동안만큼은 그날 힘들었던 일들을 잊을 수 있었다.",FALSE,FALSE,15,,,,,
+Maintain,Maintain,10,,그렇게 오늘도 익숙한 게임을 켰다. 그런데…,FALSE,FALSE,15,,,,,
+Maintain,Maintain,11,<Player>,.. 어?,FALSE,FALSE,15,,,,,
+Maintain,Maintain,10,,게임을 키자마자 지직거리는 화면.<br>거기에는 조그만한 글씨와 버튼 하나가 당황한 나를 맞이했다.,FALSE,FALSE,15,,,,,
+Maintain,Maintain,10,,"영문도 모른 채 나에게 게임이 구해달라고 메시지를 보내오는 것이었다.<br>마음 같아선 버튼을 누르고 싶었지만, 누르는 순간 어떤 일이 일어날 지 모르는 일이었다.",FALSE,FALSE,15,,,,,
+Maintain,Maintain,10,,그냥 게임 이벤트일 수도 있다. 하지만 정말로 누군가 도움을 청하고 있는 거라면…?<br>이 게임을 그렇게 꺼버리고 싶지는 않았다.,FALSE,FALSE,15,,,,,
+Maintain,Maintain,10,,나는…,FALSE,TRUE,15,버튼을 누른다.|버튼을 누르지 않는다.|,"버튼을 누르자, 속이 메스꺼워지기 시작했다.",나는 무언가 잘못 될 것 같은 싸한 느낌이 들어서 버튼을 누르지 않았다.,,FALSE
+Maintain,Maintain,10,,,FALSE,FALSE,15,,,,,TRUE

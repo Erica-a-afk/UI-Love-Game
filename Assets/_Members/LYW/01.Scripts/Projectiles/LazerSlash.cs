@@ -118,14 +118,17 @@ public class LazerSlash : MonoBehaviour
                     tr.gameObject.SetActive(true);
                 }
             }
-
+            
             var contacts = new List<Collider2D>();
             rb.GetContacts(contacts);
+
             foreach (var c in contacts)
-                if(c.TryGetComponent(out IDamageable damageable) && c.CompareTag("Player"))
-                    damageable.ApplyDamage(new DamageData(gameObject, 10, c.ClosestPoint(transform.position)));
-            
-            IS.GenerateImpulse(0.3f);
+            {
+                c.TryGetComponent(out IDamageable damageable);
+                if (damageable != null && c.CompareTag("Player"))
+                    damageable.ApplyDamage(
+                        new DamageData(gameObject, 10, c.ClosestPoint(transform.position)));
+            }
             
         });
         seq.JoinCallback(() =>

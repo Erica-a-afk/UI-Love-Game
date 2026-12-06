@@ -536,7 +536,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<size=110%>\uC57C\uCE58\uC694</size>"
+  m_text: ""
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b871b25e1cc1a9a40be7beeb4e0e63d0, type: 2}
   m_sharedMaterial: {fileID: -4510998506627080327, guid: b871b25e1cc1a9a40be7beeb4e0e63d0, type: 2}
@@ -2544,7 +2544,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -8829503319273756246, guid: 7bbc3a4b4242c9f4ba17d8b60f543368, type: 3}
+  m_Sprite: {fileID: -8829503319273756246, guid: eee67ad8769b57a69521e574191b9888, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -2600,6 +2600,31 @@ MonoBehaviour:
   completeArrow: {fileID: 9025561121825633046}
   selectBox: {fileID: 4601304617527954150}
   dialogueManager: {fileID: 0}
+  choiceEvents:
+  - csv: {fileID: 4900000, guid: 78e708fed13eb734ab14fa9626a9f44a, type: 3}
+    buttonIndex: 0
+    nextCsv: {fileID: 4900000, guid: 84afc03255765c3d84f5c872e2a7ced6, type: 3}
+    onSelected:
+      m_PersistentCalls:
+        m_Calls: []
+  - csv: {fileID: 4900000, guid: 78e708fed13eb734ab14fa9626a9f44a, type: 3}
+    buttonIndex: 1
+    nextCsv: {fileID: 4900000, guid: 125ce08cc0495b6685a48f3484b75e65, type: 3}
+    onSelected:
+      m_PersistentCalls:
+        m_Calls: []
+  - csv: {fileID: 4900000, guid: ccf6eb95e71a5e12885b6f9520f33ecf, type: 3}
+    buttonIndex: 0
+    nextCsv: {fileID: 4900000, guid: 161c8f3385e35cd8b27b3c0c3e8a8658, type: 3}
+    onSelected:
+      m_PersistentCalls:
+        m_Calls: []
+  - csv: {fileID: 4900000, guid: ccf6eb95e71a5e12885b6f9520f33ecf, type: 3}
+    buttonIndex: 1
+    nextCsv: {fileID: 4900000, guid: 165718be40e256de868fd773c84fa86d, type: 3}
+    onSelected:
+      m_PersistentCalls:
+        m_Calls: []
 --- !u!1 &8374395223775804956
 GameObject:
   m_ObjectHideFlags: 0

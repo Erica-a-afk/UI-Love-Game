@@ -1,0 +1,964 @@
+{
+  "speakers": {
+    "NARRATOR": 10,
+    "Player": 11,
+    "UI_SETTING": 12,
+    "UI_SCENE": 13,
+    "UI_INFO": 14,
+    "UI_MAIN": 15,
+    "CIH": 16,
+    "UNKNOWN": 17
+  },
+  "backgrounds": {
+    "BLACK": 10,
+    "CIH_ARENA": 11,
+    "FOREST": 12,
+    "FOREST_HUB": 13,
+    "GLITCH_ROOM": 14,
+    "REAL_ROOM": 15,
+    "RESTORED_SCENE": 16,
+    "SPYWARE_ADWARE_ARENA": 17,
+    "TROJAN_ARENA": 18
+  },
+  "files": [
+    {
+      "file": "01_Start/GAME_CRISIS.csv",
+      "background": "REAL_ROOM",
+      "rows_original": 11,
+      "rows_ready": 12,
+      "choice": true
+    },
+    {
+      "file": "01_Start/GLITCH_INTRO.csv",
+      "background": "GLITCH_ROOM",
+      "rows_original": 3,
+      "rows_ready": 3,
+      "choice": false
+    },
+    {
+      "file": "01_Start/GLITCH_MEMORY.csv",
+      "background": "BLACK",
+      "rows_original": 2,
+      "rows_ready": 2,
+      "choice": false
+    },
+    {
+      "file": "01_Start/HELP_ACCEPT.csv",
+      "background": "REAL_ROOM",
+      "rows_original": 6,
+      "rows_ready": 6,
+      "choice": false
+    },
+    {
+      "file": "01_Start/HELP_REFUSE.csv",
+      "background": "REAL_ROOM",
+      "rows_original": 7,
+      "rows_ready": 7,
+      "choice": false
+    },
+    {
+      "file": "01_Start/IDENTITY_DISCOVERY.csv",
+      "background": "RESTORED_SCENE",
+      "rows_original": 7,
+      "rows_ready": 7,
+      "choice": false
+    },
+    {
+      "file": "01_Start/PROLOGUE.csv",
+      "background": "BLACK",
+      "rows_original": 3,
+      "rows_ready": 3,
+      "choice": false
+    },
+    {
+      "file": "01_Start/SHARED_ACCESS.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 8,
+      "rows_ready": 8,
+      "choice": false
+    },
+    {
+      "file": "01_Start/SPY_AD_ENTRY.csv",
+      "background": "SPYWARE_ADWARE_ARENA",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "01_Start/STORY_01.csv",
+      "background": "FOREST",
+      "rows_original": 7,
+      "rows_ready": 7,
+      "choice": false
+    },
+    {
+      "file": "01_Start/STORY_02.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 10,
+      "rows_ready": 10,
+      "choice": false
+    },
+    {
+      "file": "01_Start/STORY_03.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 8,
+      "rows_ready": 8,
+      "choice": false
+    },
+    {
+      "file": "01_Start/STORY_04.csv",
+      "background": "CIH_ARENA",
+      "rows_original": 6,
+      "rows_ready": 6,
+      "choice": false
+    },
+    {
+      "file": "01_Start/STORY_05.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 15,
+      "rows_ready": 15,
+      "choice": false
+    },
+    {
+      "file": "01_Start/SUMMON.csv",
+      "background": "FOREST",
+      "rows_original": 24,
+      "rows_ready": 24,
+      "choice": false
+    },
+    {
+      "file": "01_Start/TROJAN_ENTRY.csv",
+      "background": "TROJAN_ARENA",
+      "rows_original": 3,
+      "rows_ready": 3,
+      "choice": false
+    },
+    {
+      "file": "02_First/INFO_FIRST_TALK.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 5,
+      "rows_ready": 5,
+      "choice": false
+    },
+    {
+      "file": "02_First/MAIN_FIRST_TALK.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 5,
+      "rows_ready": 5,
+      "choice": false
+    },
+    {
+      "file": "02_First/SCENE_FIRST_TALK.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 6,
+      "rows_ready": 6,
+      "choice": false
+    },
+    {
+      "file": "02_First/SETTING_FIRST_TALK.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 13,
+      "rows_ready": 13,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/INFO_D01.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 2,
+      "choice": true
+    },
+    {
+      "file": "03_기본_대화와_선택지/INFO_D01_A.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/INFO_D01_B.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/INFO_D01_END.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/INFO_D02.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 2,
+      "choice": true
+    },
+    {
+      "file": "03_기본_대화와_선택지/INFO_D02_A.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/INFO_D02_B.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/INFO_D02_END.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/INFO_D03.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 2,
+      "choice": true
+    },
+    {
+      "file": "03_기본_대화와_선택지/INFO_D03_A.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/INFO_D03_B.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/INFO_D03_END.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/MAIN_D01.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 2,
+      "choice": true
+    },
+    {
+      "file": "03_기본_대화와_선택지/MAIN_D01_A.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/MAIN_D01_B.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/MAIN_D01_END.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/MAIN_D02.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 2,
+      "choice": true
+    },
+    {
+      "file": "03_기본_대화와_선택지/MAIN_D02_A.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/MAIN_D02_B.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/MAIN_D02_END.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/MAIN_D03.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 2,
+      "choice": true
+    },
+    {
+      "file": "03_기본_대화와_선택지/MAIN_D03_A.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/MAIN_D03_B.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/MAIN_D03_END.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/SCENE_D01.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 2,
+      "choice": true
+    },
+    {
+      "file": "03_기본_대화와_선택지/SCENE_D01_A.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/SCENE_D01_B.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/SCENE_D01_END.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/SCENE_D02.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 2,
+      "choice": true
+    },
+    {
+      "file": "03_기본_대화와_선택지/SCENE_D02_A.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/SCENE_D02_B.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/SCENE_D02_END.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/SCENE_D03.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 2,
+      "choice": true
+    },
+    {
+      "file": "03_기본_대화와_선택지/SCENE_D03_A.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/SCENE_D03_B.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/SCENE_D03_END.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/SETTING_D01.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 2,
+      "choice": true
+    },
+    {
+      "file": "03_기본_대화와_선택지/SETTING_D01_A.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/SETTING_D01_B.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/SETTING_D01_END.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/SETTING_D02.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 2,
+      "choice": true
+    },
+    {
+      "file": "03_기본_대화와_선택지/SETTING_D02_A.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/SETTING_D02_B.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/SETTING_D02_END.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/SETTING_D03.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 2,
+      "choice": true
+    },
+    {
+      "file": "03_기본_대화와_선택지/SETTING_D03_A.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/SETTING_D03_B.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "03_기본_대화와_선택지/SETTING_D03_END.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "04_관계_이벤트/INFO_EVENT_1.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 8,
+      "rows_ready": 8,
+      "choice": false
+    },
+    {
+      "file": "04_관계_이벤트/INFO_EVENT_2.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 8,
+      "rows_ready": 8,
+      "choice": false
+    },
+    {
+      "file": "04_관계_이벤트/INFO_EVENT_3.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 8,
+      "rows_ready": 8,
+      "choice": false
+    },
+    {
+      "file": "04_관계_이벤트/INFO_EVENT_4.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 8,
+      "rows_ready": 8,
+      "choice": false
+    },
+    {
+      "file": "04_관계_이벤트/MAIN_EVENT_1.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 8,
+      "rows_ready": 8,
+      "choice": false
+    },
+    {
+      "file": "04_관계_이벤트/MAIN_EVENT_2.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 8,
+      "rows_ready": 8,
+      "choice": false
+    },
+    {
+      "file": "04_관계_이벤트/MAIN_EVENT_3.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 9,
+      "rows_ready": 9,
+      "choice": false
+    },
+    {
+      "file": "04_관계_이벤트/MAIN_EVENT_4.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 8,
+      "rows_ready": 8,
+      "choice": false
+    },
+    {
+      "file": "04_관계_이벤트/SCENE_EVENT_1.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 8,
+      "rows_ready": 8,
+      "choice": false
+    },
+    {
+      "file": "04_관계_이벤트/SCENE_EVENT_2.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 8,
+      "rows_ready": 8,
+      "choice": false
+    },
+    {
+      "file": "04_관계_이벤트/SCENE_EVENT_3.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 8,
+      "rows_ready": 8,
+      "choice": false
+    },
+    {
+      "file": "04_관계_이벤트/SCENE_EVENT_4.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 8,
+      "rows_ready": 8,
+      "choice": false
+    },
+    {
+      "file": "04_관계_이벤트/SETTING_EVENT_1.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 7,
+      "rows_ready": 7,
+      "choice": false
+    },
+    {
+      "file": "04_관계_이벤트/SETTING_EVENT_2.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 8,
+      "rows_ready": 8,
+      "choice": false
+    },
+    {
+      "file": "04_관계_이벤트/SETTING_EVENT_3.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 9,
+      "rows_ready": 9,
+      "choice": false
+    },
+    {
+      "file": "04_관계_이벤트/SETTING_EVENT_4.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 8,
+      "rows_ready": 8,
+      "choice": false
+    },
+    {
+      "file": "05_선물_반응/INFO_GIFT_1.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "05_선물_반응/INFO_GIFT_2.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "05_선물_반응/INFO_GIFT_3.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "05_선물_반응/INFO_GIFT_4.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "05_선물_반응/MAIN_GIFT_1.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "05_선물_반응/MAIN_GIFT_2.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "05_선물_반응/MAIN_GIFT_3.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "05_선물_반응/MAIN_GIFT_4.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "05_선물_반응/SCENE_GIFT_1.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "05_선물_반응/SCENE_GIFT_2.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "05_선물_반응/SCENE_GIFT_3.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "05_선물_반응/SCENE_GIFT_4.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "05_선물_반응/SETTING_GIFT_1.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "05_선물_반응/SETTING_GIFT_2.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "05_선물_반응/SETTING_GIFT_3.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "05_선물_반응/SETTING_GIFT_4.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "06_호감도_상승/AFFINITY_INFO_100.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "06_호감도_상승/AFFINITY_INFO_25.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "06_호감도_상승/AFFINITY_INFO_50.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "06_호감도_상승/AFFINITY_INFO_75.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "06_호감도_상승/AFFINITY_MAIN_100.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "06_호감도_상승/AFFINITY_MAIN_25.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "06_호감도_상승/AFFINITY_MAIN_50.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "06_호감도_상승/AFFINITY_MAIN_75.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "06_호감도_상승/AFFINITY_SCENE_100.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "06_호감도_상승/AFFINITY_SCENE_25.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "06_호감도_상승/AFFINITY_SCENE_50.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "06_호감도_상승/AFFINITY_SCENE_75.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "06_호감도_상승/AFFINITY_SETTING_100.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "06_호감도_상승/AFFINITY_SETTING_25.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "06_호감도_상승/AFFINITY_SETTING_50.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    },
+    {
+      "file": "06_호감도_상승/AFFINITY_SETTING_75.csv",
+      "background": "FOREST_HUB",
+      "rows_original": 1,
+      "rows_ready": 1,
+      "choice": false
+    }
+  ],
+  "source_sha256": {
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\01_Start\\GAME_CRISIS.csv": "aaa44cc6760621b9b4b7313ddae7883f00fac7d3667cd3956c06558c3fb0c4e2",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\01_Start\\GLITCH_INTRO.csv": "974bd473292ffc5e8fe627daf49df5ac0b88bef3788213d50abd9703341db1d8",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\01_Start\\GLITCH_MEMORY.csv": "c43ea7cdc38f3b20bd068c4786f324888829b3d939247013b91c4df28a9f9f77",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\01_Start\\HELP_ACCEPT.csv": "2e7f8a1c9e78743083bb3f0855c0a8ec216486ac0796ff695ee4544a9cb19c48",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\01_Start\\HELP_REFUSE.csv": "751f3df508a62947244dda63539b6227923895993840fffe078103ca74b399cc",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\01_Start\\IDENTITY_DISCOVERY.csv": "1b6cc7cb122e17e770fd9ad491013ac84fa14ab36330795fbc760dc2eb89ba24",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\01_Start\\PROLOGUE.csv": "1647d1427ef7e6b16c270d2743be34e84d9016f68d2e197d006d18beb49dd5dc",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\01_Start\\SHARED_ACCESS.csv": "c0af766b14e9f9e6752c6677a88e5ba353c48e274ba51620e5ac8c429314effb",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\01_Start\\SPY_AD_ENTRY.csv": "8c9f9c7685abb6a00a4b8db0772a2c3996ca867b2fdefde2c716656b7fe6a494",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\01_Start\\STORY_01.csv": "1af91711c3c1ccb4ccd45443225651a7b17e61447b6e5e73162308c80217c145",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\01_Start\\STORY_02.csv": "2995b5bb0753749f3479cac07b1ca55e106b7d3cba5cf55fe174bc0d8955afaf",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\01_Start\\STORY_03.csv": "23140310d22b36882846df6f4ee6fd38d2bf0e6c21ff37514a047f9d538f3882",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\01_Start\\STORY_04.csv": "311a227516d00036c6063ae2b15e09539f4d36e42501bbc2fbfbff811a8c8677",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\01_Start\\STORY_05.csv": "9a9af86252fea7df443268cbfb14464025da9ec9636c76d099e3cf30720694e4",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\01_Start\\SUMMON.csv": "58160cfecbef49a044f21d2bbef5c158bee54e6ecca9ea81b21e9e4cc84e0674",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\01_Start\\TROJAN_ENTRY.csv": "a64b9f397aa21cefe573c99a98fd5afd24d7af7d1de4abd770ca49a4eba85a67",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\02_First\\INFO_FIRST_TALK.csv": "7d5a45c8b5dc84b2232946da9cde2af7255e35e2df98b00353080622282cf5c5",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\02_First\\MAIN_FIRST_TALK.csv": "44ae39550b32658b65d44f5f4ef7193c44bc3756473b0e3fd9852b9137acef40",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\02_First\\SCENE_FIRST_TALK.csv": "36601a3b791ff5b7ed737b5c81c32d2192616099e37870c2bf9494980588b588",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\02_First\\SETTING_FIRST_TALK.csv": "75779d838d4c2c392329b3757e4cf4465e1e8e768d2cdf631d6f4abdbcacb092",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\INFO_D01.csv": "ec87b3cec238ee082cebeb8416dfd28fbebd5f0cbac056f738672020429aec63",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\INFO_D01_A.csv": "8cb4833e945a1be18c50f7ce275381d12619c5bcb775885c2e9bdcb219068e74",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\INFO_D01_B.csv": "1e9e0f2d85bf78069aadc4959119243693529bdc1a669c1673ccd23e1344c334",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\INFO_D01_END.csv": "d41fe54133cb62835bcc5d8823b61068d97aa3a1d1eea1fc87cb0cebbcb18d89",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\INFO_D02.csv": "bfb71149d88cc4d6b807cf86e35d6b9962a34436e450843680323527e5fa3f14",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\INFO_D02_A.csv": "ce1023e407c05dfbece1003dd59d39500b5e64195a20585edb564cb992829982",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\INFO_D02_B.csv": "c710644c0e65c0fd952fb818d973c334d39cdaa031ab9406623762c1534eb007",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\INFO_D02_END.csv": "b9d9d7d679967218c94263148faf502bf8570900e1bcfc5704e4d56f85b3dc59",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\INFO_D03.csv": "c19f56abe36f03c3f7c18ef01f8b594a3bc6634cc9ef9d99ffc50f26a30d2514",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\INFO_D03_A.csv": "aeb2151f3a33e7fec14b1308af4c8ac88ac174ad2100f198f6b0d7b9143d8a18",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\INFO_D03_B.csv": "72c335a01964841db6d0d90c22b3ead64a57677424d997ecdb4da2dfa0c19922",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\INFO_D03_END.csv": "ede3c37017e4e413334fb36b5bfba256f5e0e1a378cfedb184b48b0d51f8a747",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\MAIN_D01.csv": "94e1b6c70e73b61e46150de640bfd41217faf6e2888845f05c73cf060704c6d3",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\MAIN_D01_A.csv": "f02bd0f18d8736e22b7e55902ae7d3d1fd67d6b4a2fb2e9bc595d4dc6f278da1",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\MAIN_D01_B.csv": "cdc0961271afa8d719f7038976c4f7d4dc77f21f868dcc1b053add17330f705e",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\MAIN_D01_END.csv": "b198a6a67fbb0fbdbaf8aa517a7195c8d2555b4035675760cd8f6805b0bc9b5a",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\MAIN_D02.csv": "bfafbae1cf36925a3500f6bf153a0fcfb73a255dd6c9253aa2b24bf16a9f221e",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\MAIN_D02_A.csv": "e57520dbb1c63f0ef45f91a1996b0c5f7e0e7cc82c9155f03d62271640e8548a",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\MAIN_D02_B.csv": "632c7dc23f2f11eac0451e86cf2c37fc9b559f144e7a0ed341bb42d673b5e83a",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\MAIN_D02_END.csv": "933ea947afd8565082f85ce2599e5e1eafd8bf407cb17abd54a6edd52d2301c6",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\MAIN_D03.csv": "34edae302c8c28176cf85933c770c9f357071e96e3af874816f5a463e58c4ec5",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\MAIN_D03_A.csv": "fa4883712b5fad7ffcd0fe8507b2c4073518ee88958a661a393bb6519069c617",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\MAIN_D03_B.csv": "3893a682f63f88425e5d42cc2d1502e149f3b55d26d6c6a22aecaec7027d6c1e",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\MAIN_D03_END.csv": "d5de25e9a72e775c168bbd691b7b7935af0afc4309c7e83cf4a056f0e9e6686c",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SCENE_D01.csv": "fda9a3a8140868b403d3ded294a60efd9c4af723d449eeedab251912f0f4a617",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SCENE_D01_A.csv": "d7743a781037659d873eced699954ab13d941db49b42fb345e053115a67313db",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SCENE_D01_B.csv": "00e2b932759fba261b99da96f6f5d29f76bd94d8210833ca934c58c444020b7b",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SCENE_D01_END.csv": "d84b6e4bfcd8b65d221a491fe15d50ce3863bc5ee7ac301bca192be93df5f284",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SCENE_D02.csv": "c902050dba203268f360f721f5dc86110f017fd1ac5d1ec736f5fa7bd7a97a45",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SCENE_D02_A.csv": "34e60ae2762829fc9573569d383c662cc408a75a5adef609303437080ea4cad1",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SCENE_D02_B.csv": "6fb18157fdac06c2bf1ad4430f9a524f77a93935fd4d95babfebcc51de972e0f",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SCENE_D02_END.csv": "596fe7286b9e1bd2d7693b2d4f960fa45dcfbd9197a154721d519747f327891d",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SCENE_D03.csv": "d542f0de8920327020d2b6dae9be01d7e9fc9e1c1b7b4652f25ceb640eac39f5",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SCENE_D03_A.csv": "6653f34fb160b253aff50c6946e4c371719db9c49f9c8673e7dfe1f10d6cd990",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SCENE_D03_B.csv": "c918291f31bdd289bf6aaf6c2f51a09fd439bd3af7fe86d7a5148995bbeb7293",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SCENE_D03_END.csv": "e98aafb66b456c4ed318e8fa1b81557e0cac369be4e9832005efd3a378cf9475",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SETTING_D01.csv": "5aa2b3642fa9d2c085c186f62b8afeb6fe153a3c108cd714c50c92f6a83336e1",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SETTING_D01_A.csv": "a8d2cb78d04f634599ff6164e70ac469168f3b3035325561455679c7bcfb55d9",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SETTING_D01_B.csv": "4f4c4f7e0f06da9f510ab03f206108f2b1b241a90f57c3b870cbd0c2acf3241d",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SETTING_D01_END.csv": "8aee5c170f288bbf2191a6f699e0920984c82b15b48dd77091ab0ed8a4785045",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SETTING_D02.csv": "1bc32f09b0dc3ac1f52ec06615576bc044007908e051730c726bcfadd9614471",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SETTING_D02_A.csv": "cd2a2ef7939fba0b87a67a4813ab0c0e4102b3dff03e54f0934ab3d3a9d88789",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SETTING_D02_B.csv": "49eef016ed621f64ae96478950ff31196deec58c1d5a152f0632f40fee15cf48",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SETTING_D02_END.csv": "32294ce7ec20d0fe982effab7f5d55a3925e7296a9720d78ebe724c9a338fda2",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SETTING_D03.csv": "f5d61f658ac5f3a37c8d2c991f1c9e01e0bb52824a22c4ac2844e6eefa68951a",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SETTING_D03_A.csv": "e50c2f36523fb488f9eeebf050d56c512890dcf40842957c952e57ce2fa3503d",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SETTING_D03_B.csv": "6084dce2690553a96ed1169b3b42c21b852233f3a0cd1f71ae8c62b2f7ddf901",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\03_기본_대화와_선택지\\SETTING_D03_END.csv": "cf9be51fa5f357149c37148898fd0f5c6e42ad56424a30a0f989214c46ccc40a",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\04_관계_이벤트\\INFO_EVENT_1.csv": "41827966f1b049a63da885c30d1f5a649531d24eb9cfd919f86e18f693174bce",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\04_관계_이벤트\\INFO_EVENT_2.csv": "8502b82fd6e21fa80bb7cf9c1701cad442a91acbe85fc2a4fe49f18bff389321",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\04_관계_이벤트\\INFO_EVENT_3.csv": "dcb6cce864be70e8719655bc328101a9670adbb2b4695f66e09170fdffbc8f83",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\04_관계_이벤트\\INFO_EVENT_4.csv": "8fc0744aed932af7689f1ec4b8d082058ed6532b75b769e80a38004c128f4d62",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\04_관계_이벤트\\MAIN_EVENT_1.csv": "929269c244434a0419108dab4c8543ca16e26b4514d57850e8cb1c65094d7598",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\04_관계_이벤트\\MAIN_EVENT_2.csv": "ca69e733b3162c0968d52c8787c437853a59b978e30abb2a3428349adbc3f3e1",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\04_관계_이벤트\\MAIN_EVENT_3.csv": "0f6b118bc05616be3bc4a273fcad999b0a84c8d88890d2d8b6dac2340c6aff21",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\04_관계_이벤트\\MAIN_EVENT_4.csv": "9ab057c6e9cdd9a64f5b3d3a124823d626f44903e5b627563792fab34a5bb2d6",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\04_관계_이벤트\\SCENE_EVENT_1.csv": "c81826b5f410546878e4939ea55dcf9e143a07f8f31849389c88fa0c2c19f3b4",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\04_관계_이벤트\\SCENE_EVENT_2.csv": "08120a86abadd006ad293429f805a8055700ab8f1ff225165273ee5c88da0a8c",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\04_관계_이벤트\\SCENE_EVENT_3.csv": "7a9b9c0638202af03d04c5a90289b1d99f9fb31ae30b37880e6c8525a3acb5c9",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\04_관계_이벤트\\SCENE_EVENT_4.csv": "5c789e08f62947e0a35f5f5d5e0e54403adbdc6a76b7eafe364d8f343f448e28",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\04_관계_이벤트\\SETTING_EVENT_1.csv": "7957166140e9aeb6690dc0fe98abdd74ac5829277cf3fa913159874a1a7f2db4",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\04_관계_이벤트\\SETTING_EVENT_2.csv": "9d1c1e6f4327bed1a2dce6f3b2cb9b18d6f9fba05fbbc3c597cc7a2136ef5a7e",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\04_관계_이벤트\\SETTING_EVENT_3.csv": "f93c09cee9b2c3df64b6c6c7dbb2a6a939e7e2bdb369e61827ded13c796a617a",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\04_관계_이벤트\\SETTING_EVENT_4.csv": "8a268d56aaea92cdddbc89e34544242b039efdfc470c5b0b6c602e09bb52980f",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\05_선물_반응\\INFO_GIFT_1.csv": "0a2b81644dbeb546d85678af9aba72b3564315e40946b20cc213cdc03c5f3492",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\05_선물_반응\\INFO_GIFT_2.csv": "5f0377652c7a7d78a4d90b64acd720a9644cad533e148fc1b3285e14bb0b4e96",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\05_선물_반응\\INFO_GIFT_3.csv": "334ff3832d7f2aaf898857784b2d4862fc4768804378ac2fea1e68df4a032dc3",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\05_선물_반응\\INFO_GIFT_4.csv": "1ac1e1ab94a7d7c50f1384283afc9671b8128a05655064fc38842ccde0184b90",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\05_선물_반응\\MAIN_GIFT_1.csv": "03951331fdb3d3212ea1e732d408a1462eaa83cf9157118bbfeca014c74de83a",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\05_선물_반응\\MAIN_GIFT_2.csv": "e309d387eda463929a6ef91ee1e81905d3436c136cc4c032d562a1d614e862b6",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\05_선물_반응\\MAIN_GIFT_3.csv": "d126f47c5286e78c2bb7dfbe2e8c490aab2d7f27d5dfa6969ea48667ee239395",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\05_선물_반응\\MAIN_GIFT_4.csv": "75909a74ba863cc07ceeee3712806c2c16ab6d2a7dad56bd2c533c383c9fc96a",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\05_선물_반응\\SCENE_GIFT_1.csv": "0fe39613b72f9a070a929e1b903bebc53e5b5ec1c89ddf543fae07db93af1a43",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\05_선물_반응\\SCENE_GIFT_2.csv": "219db130b74f9d2b1491a3eaf2f035588346b1c6381544c53240dca533b7b6c6",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\05_선물_반응\\SCENE_GIFT_3.csv": "66d21bd028528c0a76e73d78614f129d677bbea8dd286c3f0f047b5ac8d81e86",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\05_선물_반응\\SCENE_GIFT_4.csv": "6757bb1181369f7314219c9ee752762df2b72298330757843af98cd86ed81392",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\05_선물_반응\\SETTING_GIFT_1.csv": "c7e188fb57251ae7830701a16bba8ae7f15fdacd4d6f65918b500f42a6b433ad",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\05_선물_반응\\SETTING_GIFT_2.csv": "4a26b419a146535cf7b499a7a824e6ea0fdb79ce3a2fb07efb8164bba05e3b59",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\05_선물_반응\\SETTING_GIFT_3.csv": "2f8dfc0c71207c96474ba6ab2a8ac3d8be72b55d26f1c3c759178264c91eb7df",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\05_선물_반응\\SETTING_GIFT_4.csv": "8ff6be66b85e56239a807a0eeefb50eb169fd75d78d7d850c007aa50fcc315f3",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\06_호감도_상승\\AFFINITY_INFO_100.csv": "7cc61a1e98bfa9fbc411577ecd77a8f2afeffba45a9f0b37cd4feb8a185b3fdb",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\06_호감도_상승\\AFFINITY_INFO_25.csv": "6eb31b7bbf5611e2c553691235af51b2bf7d2c96b2d4312d08ecf1f4d25bf824",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\06_호감도_상승\\AFFINITY_INFO_50.csv": "9ec5c4a62d15034af1390613fc4011028af4b1f6bab8b78e2957170e15117edb",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\06_호감도_상승\\AFFINITY_INFO_75.csv": "8295b0f48c7c63b8149987e4083fd828a4e58387afddb5aca6b756baed0d9287",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\06_호감도_상승\\AFFINITY_MAIN_100.csv": "b19d1b504e908a62be55db99b163ada373ef5c88efd9e4e5cbaa0ad9788d300d",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\06_호감도_상승\\AFFINITY_MAIN_25.csv": "5ac4993a0a3f184a13384067d03020b40c94de232829febb49f7acad9276459d",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\06_호감도_상승\\AFFINITY_MAIN_50.csv": "524a20ed0680fec5644d0936c130984aab8d798971a4b08fa2d7fea27a021cc5",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\06_호감도_상승\\AFFINITY_MAIN_75.csv": "845b7571275bbf75d5765d9ed31109e89c0dee61191ff10eb4824952d17fe0f1",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\06_호감도_상승\\AFFINITY_SCENE_100.csv": "d874ba5319ce90fa4a478be47ab3fee2850ef23067ffa5afa41c231541e5aea2",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\06_호감도_상승\\AFFINITY_SCENE_25.csv": "7f6b2a07b3a8cd90102b205dbb645726d9a6884f21ed1be565b629862d0feb63",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\06_호감도_상승\\AFFINITY_SCENE_50.csv": "0abe458a968e4e1f033a397a94062c997586b8d33c6d6f9a47a6f6582e8406ae",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\06_호감도_상승\\AFFINITY_SCENE_75.csv": "ef5f1de96585f2f6fe1a92ecc05fa1db01fd8fc17d1ade7dee610e5ecdafc3a9",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\06_호감도_상승\\AFFINITY_SETTING_100.csv": "f50e29617c6c5f011896f8d9d6d588410008a868351a151522641a360d81034d",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\06_호감도_상승\\AFFINITY_SETTING_25.csv": "ce5dc53056e6cc1ae6774222ace2425748faeb27b3fda8d8131b1e8924624a17",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\06_호감도_상승\\AFFINITY_SETTING_50.csv": "1bb8a5d6be36d55a36253bf6d565ad398006346c965982324367a60bbc13bf31",
+    "C:\\Users\\user\\Downloads\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\UI쨩_전체_대사_모음집_최최최최최종본_모음집\\06_호감도_상승\\AFFINITY_SETTING_75.csv": "a38bac4c03ab7ed78ef9e7886f7fa3ed62ea21da9a8d17d7712e5c81809d43d5",
+    "C:\\Users\\user\\Downloads\\UI쨩_대사_배경_전체\\BLACK.png": "c64c2af922b6924a0b58fc2ee8ec900286e8daf04b9255b4ff5c0e996fc73a15",
+    "C:\\Users\\user\\Downloads\\UI쨩_대사_배경_전체\\CIH_ARENA.png": "f4fa7a0412ccebe2ad6eee6707afc0dde76bd7f113d61cdc3ac9faa37be4089c",
+    "C:\\Users\\user\\Downloads\\UI쨩_대사_배경_전체\\FOREST.png": "3e11b5e003fb444e6f3023c8f216ad325a930c45f68942759f78f6d0f40bd8f5",
+    "C:\\Users\\user\\Downloads\\UI쨩_대사_배경_전체\\FOREST_HUB.png": "1bc1e2fdf61618a91310902aba08e90a0830f07a9adff13f79ddbbf06fa51c04",
+    "C:\\Users\\user\\Downloads\\UI쨩_대사_배경_전체\\GLITCH_ROOM.png": "996ee6079222d4780c81a4195d975db8990d8bd7db2bd3c8e6287773daa6f334",
+    "C:\\Users\\user\\Downloads\\UI쨩_대사_배경_전체\\REAL_ROOM.png": "2e76e3bc09828b35ba14cb7e580621f9bd2e8dfe1fd213541fb9d8d8e03ce299",
+    "C:\\Users\\user\\Downloads\\UI쨩_대사_배경_전체\\RESTORED_SCENE.png": "8e237b4bfc7625a5d15b20ac8ea2aea6cea84ccf5e5fc98624c1fd530d2e63e3",
+    "C:\\Users\\user\\Downloads\\UI쨩_대사_배경_전체\\SPYWARE_ADWARE_ARENA.png": "25f2582d182a489d62deb8a6788baee2c1dc5f801d7eec408067fd51f5cb05ab",
+    "C:\\Users\\user\\Downloads\\UI쨩_대사_배경_전체\\TROJAN_ARENA.png": "1d5dfe43ef64109b5fcc2687a75774b407d03850a50c7287f0a4fe60ce7b7fa1"
+  }
+}

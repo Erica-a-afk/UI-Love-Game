@@ -4,7 +4,10 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using System.Threading;
 using _01._Scripts.TextBoxScripts.Structs;
+using _Members.LYG.Scripts.SaveSystem;
+using _Members.LYW._01.Scripts.NewGame;
 using Cysharp.Threading.Tasks;
+using DevLib.ServiceLocator;
 using TMPro;
 using UnityEngine;
 
@@ -104,6 +107,7 @@ namespace _01._Scripts.TextBoxScripts
             });
 
             text.richText = true;
+            parsed = parsed.Replace("<Player>", ServiceLocator.Get<SaveManager>().Load<ConstPlayerData>("ConstPlayerData").Name);
             text.text = parsed;
             // 실제 재생성은 다음 TMP 갱신이나 호출자의 ForceMeshUpdate에서 수행.
         }
