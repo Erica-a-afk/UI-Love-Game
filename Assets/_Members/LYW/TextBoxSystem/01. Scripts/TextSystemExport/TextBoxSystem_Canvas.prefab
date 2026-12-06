@@ -536,7 +536,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ""
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b871b25e1cc1a9a40be7beeb4e0e63d0, type: 2}
   m_sharedMaterial: {fileID: -4510998506627080327, guid: b871b25e1cc1a9a40be7beeb4e0e63d0, type: 2}
@@ -1307,8 +1307,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1452, y: -319}
-  m_SizeDelta: {x: 900, y: 1800}
+  m_AnchoredPosition: {x: 1452, y: 0}
+  m_SizeDelta: {x: 1100, y: 1100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8774089147840683444
 CanvasRenderer:
@@ -1440,8 +1440,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1452, y: -319}
-  m_SizeDelta: {x: 900, y: 1800}
+  m_AnchoredPosition: {x: 1452, y: 0}
+  m_SizeDelta: {x: 1100, y: 1100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4700995950914116179
 CanvasRenderer:
@@ -1672,8 +1672,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 1452, y: -319}
-  m_SizeDelta: {x: 900, y: 1800}
+  m_AnchoredPosition: {x: 1452, y: 0}
+  m_SizeDelta: {x: 1100, y: 1100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5277392620134221415
 CanvasRenderer:
@@ -2592,14 +2592,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_01._Scripts.TextBoxScripts.Texter
   TMP: {fileID: 7086566683870251245}
   characterTankSO: {fileID: 11400000, guid: 961f6bbdb0eee1c44a244dfe30f835ee, type: 2}
-  duration: 0.05
-  canvasGroup: {fileID: 320506604953259404}
-  textPrinter: {fileID: 7831823800587251154}
-  textBox: {fileID: 6485855423670547609}
-  textBoxEffector: {fileID: 2554731065332474007}
-  completeArrow: {fileID: 9025561121825633046}
-  selectBox: {fileID: 4601304617527954150}
-  dialogueManager: {fileID: 0}
   choiceEvents:
   - csv: {fileID: 4900000, guid: 78e708fed13eb734ab14fa9626a9f44a, type: 3}
     buttonIndex: 0
@@ -2625,6 +2617,14 @@ MonoBehaviour:
     onSelected:
       m_PersistentCalls:
         m_Calls: []
+  duration: 0.05
+  canvasGroup: {fileID: 320506604953259404}
+  textPrinter: {fileID: 7831823800587251154}
+  textBox: {fileID: 6485855423670547609}
+  textBoxEffector: {fileID: 2554731065332474007}
+  completeArrow: {fileID: 9025561121825633046}
+  selectBox: {fileID: 4601304617527954150}
+  dialogueManager: {fileID: 0}
 --- !u!1 &8374395223775804956
 GameObject:
   m_ObjectHideFlags: 0
