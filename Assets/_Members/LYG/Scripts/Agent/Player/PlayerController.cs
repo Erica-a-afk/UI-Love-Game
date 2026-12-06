@@ -24,6 +24,7 @@ namespace _Members.LYG.Scripts.Agent.Player
                 public PlayerAttackModule Attack { get; private set; }
                 public PlayerHealthModule Health { get; private set; }
                 public PlayerEffectModule Effecter { get; private set; }
+                public PlayerInteractModule Interact { get; private set; }
 
                 private void Start()
                 {
@@ -93,6 +94,7 @@ namespace _Members.LYG.Scripts.Agent.Player
                         Attack = GetModule<PlayerAttackModule>();
                         Health = GetModule<PlayerHealthModule>();
                         Effecter = GetModule<PlayerEffectModule>();
+                        Interact = GetModule<PlayerInteractModule>();
 
                         Input.SetEnable();
                 }
@@ -113,10 +115,12 @@ namespace _Members.LYG.Scripts.Agent.Player
                         Input.StartOnQSkillHandled -= Skill.UseQSkill;
                         Input.StartOnESkillHandled -= Skill.UseESkill;
                         Input.OnRotateHandled -= Skill.ChangeSkill;
+                        Input.OnInteractHandled -= Interact.Interact;
 
                         Input.StartOnQSkillHandled += Skill.UseQSkill;
                         Input.StartOnESkillHandled += Skill.UseESkill;
                         Input.OnRotateHandled += Skill.ChangeSkill;
+                        Input.OnInteractHandled += Interact.Interact;
                 }
 
                 public void ChangeState(PlayerState newState)

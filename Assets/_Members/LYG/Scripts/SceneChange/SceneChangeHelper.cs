@@ -4,12 +4,12 @@ using UnityEngine;
 
 namespace _Members.LYG.Scripts.SceneChange
 {
-        public class SceneChanger : MonoBehaviour
+        public class SceneChangeHelper : MonoBehaviour
         {
                 public void ChangeScene(SceneType type)
                 {
                         Time.timeScale = 1f;
-                        ServiceLocator.Get<ISceneLoader>().LoadScene(type);
+                        ServiceLocator.Get<ISceneManager>().LoadScene(type);
                 }
                 
                 private void Exit()

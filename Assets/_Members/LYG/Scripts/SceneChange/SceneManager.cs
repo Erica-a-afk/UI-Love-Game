@@ -15,7 +15,7 @@ namespace _Members.LYG.Scripts.SceneChange
                 public string sceneName;
         }
 
-        public class SceneLoader : MonoBehaviour, ISceneLoader
+        public class SceneManager : MonoBehaviour, ISceneManager
         {
                 [SerializeField] private List<SceneStruct> _sceneList = new();
                 [SerializeField] private string _loadingSceneName = "LoadingScene";
@@ -28,13 +28,13 @@ namespace _Members.LYG.Scripts.SceneChange
                 
                 private void Awake()
                 {
-                        if (ServiceLocator.Get<ISceneLoader>() != null) 
+                        if (ServiceLocator.Get<ISceneManager>() != null) 
                         {
                                 Destroy(this);
                         }
                         else
                         {
-                                ServiceLocator.Register<ISceneLoader>(this);
+                                ServiceLocator.Register<ISceneManager>(this);
                                 DontDestroyOnLoad(gameObject);
                         }
                 }
@@ -57,11 +57,11 @@ namespace _Members.LYG.Scripts.SceneChange
                         
                         try
                         {
-                                await SceneManager.LoadSceneAsync(_loadingSceneName).ToUniTask();
+                                await UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(_loadingSceneName).ToUniTask();
                                 
                                 _loadedTime = 0f;
                                 
-                                AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
+                                AsyncOperation operation = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(sceneName);
 
                                 operation.allowSceneActivation = false;
 
@@ -85,13 +85,14 @@ namespace _Members.LYG.Scripts.SceneChange
 
                 private void OnDestroy()
                 {
-                        ServiceLocator.Unregister<ISceneLoader>();
+                        if ((SceneManager)ServiceLocator.Get<ISceneManager>() == this)
+                                ServiceLocator.Unregister<ISceneManager>();
                 }
 
                 public void LoadScene(SceneType type)
                 {
                         if (type == SceneType.This)
-                                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+                                UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
                         else
                         {
                                 if (_useLoadingScene)
@@ -100,7 +101,7 @@ namespace _Members.LYG.Scripts.SceneChange
                                 }
                                 else
                                 {
-                                        SceneManager.LoadScene(GetSceneName(type));
+                                        UnityEngine.SceneManagement.SceneManager.LoadScene(GetSceneName(type));
                                 }
                         }
                 }
