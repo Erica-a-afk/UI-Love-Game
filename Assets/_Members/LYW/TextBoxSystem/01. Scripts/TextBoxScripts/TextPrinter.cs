@@ -107,7 +107,7 @@ namespace _01._Scripts.TextBoxScripts
             });
 
             text.richText = true;
-            parsed = parsed.Replace("<Player>", ServiceLocator.Get<SaveManager>().Load<ConstPlayerData>("ConstPlayerData").Name);
+            parsed = parsed.Replace("<Player>", ServiceLocator.Get<SaveManager>().CanLoad<ConstPlayerData>("ConstPlayerData") ? ServiceLocator.Get<SaveManager>().Load<ConstPlayerData>("ConstPlayerData").Name : "씨벌NULL");
             text.text = parsed;
             // 실제 재생성은 다음 TMP 갱신이나 호출자의 ForceMeshUpdate에서 수행.
         }
