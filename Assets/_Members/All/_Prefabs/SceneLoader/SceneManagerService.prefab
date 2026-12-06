@@ -48,15 +48,15 @@ MonoBehaviour:
   - sceneType: 0
     sceneName: 
   - sceneType: 1
-    sceneName: StartScene
+    sceneName: House
   - sceneType: 2
     sceneName: NewStartScene
   - sceneType: 4
-    sceneName: MainScene
+    sceneName: StartScene
   - sceneType: 5
     sceneName: House
   - sceneType: 6
-    sceneName: BTScene
+    sceneName: House
   - sceneType: 7
     sceneName: BTScene
   - sceneType: 8
@@ -66,7 +66,7 @@ MonoBehaviour:
   - sceneType: 10
     sceneName: CIHFight
   - sceneType: 3
-    sceneName: GameScene
+    sceneName: TutorialScene
   _loadingSceneName: LoadingScene
   minLoadingTime: 1
   _useLoadingScene: 0

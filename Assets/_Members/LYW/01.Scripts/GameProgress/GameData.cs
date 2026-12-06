@@ -5,11 +5,45 @@ using DevLib.ServiceLocator;
 
 namespace _Members.LYW.GameProgress
 {
+    public enum HouseCharacter { Setting, Info, Scene, Main }
+
     [Serializable]
     public struct GameData
     {
         public bool SettingRescued, InfoRescued, SceneRescued, MainRescued;
         public bool GlitchDefeated, TrojanDefeated, CIHDefeated;
+        public int SettingTalkStep, InfoTalkStep, SceneTalkStep, MainTalkStep;
+        public bool SharedAccessDone;
+
+        public bool CanPrepareCIH => TrojanDefeated
+            && MainTalkStep > 0 && InfoTalkStep > 0 && SceneTalkStep > 0
+            && !CIHDefeated;
+
+        public int GetTalkStep(HouseCharacter character)
+        {
+            switch (character)
+            {
+                case HouseCharacter.Setting: return SettingTalkStep;
+                case HouseCharacter.Info: return InfoTalkStep;
+                case HouseCharacter.Scene: return SceneTalkStep;
+                case HouseCharacter.Main: return MainTalkStep;
+                default: return 0;
+            }
+        }
+
+        public static void CompleteTalk(HouseCharacter character, int count)
+        {
+            var data = Load();
+            int next = Math.Min(data.GetTalkStep(character) + 1, count);
+            switch (character)
+            {
+                case HouseCharacter.Setting: data.SettingTalkStep = next; break;
+                case HouseCharacter.Info: data.InfoTalkStep = next; break;
+                case HouseCharacter.Scene: data.SceneTalkStep = next; break;
+                case HouseCharacter.Main: data.MainTalkStep = next; break;
+            }
+            data.Save();
+        }
 
         public static GameData Load()
         {
