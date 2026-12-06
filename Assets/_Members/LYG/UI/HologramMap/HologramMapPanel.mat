@@ -38,9 +38,9 @@ Material:
     - _HologramOpacity: 1
     - _HologramWidth: 1
     - _LineProgress: 1
-    - _LineWidth: 1
+    - _LineWidth: 4
     - _Opacity: 1
-    - _ScanCount: 100
+    - _ScanCount: 200
     - _Stencil: 0
     - _StencilComp: 8
     - _StencilOp: 0
@@ -49,12 +49,12 @@ Material:
     - _TransitionLine: 0
     - _UseUIAlphaClip: 0
     m_Colors:
-    - _BottomColor: {r: 0.29999998, g: 0.62, b: 0.54999995, a: 0.36}
-    - _CornerCut: {r: 0.22, g: 0.46, b: 0, a: 0}
-    - _FadeSize: {r: 0.32, g: 0.55, b: 0, a: 0}
-    - _FillColor: {r: 0.15999997, g: 0.38999996, b: 0.34999996, a: 0.15}
-    - _FrameColor: {r: 0.47999996, g: 0.75, b: 0.69, a: 0.85}
+    - _BottomColor: {r: 0.37112844, g: 0.8490566, b: 0.7441455, a: 0.8901961}
+    - _CornerCut: {r: 0.19, g: 0.43, b: 0, a: 0}
+    - _FadeSize: {r: 0.83, g: 0.24, b: 0, a: 0}
+    - _FillColor: {r: 0.37573662, g: 0.74213827, b: 0.67896557, a: 0.8901961}
+    - _FrameColor: {r: 0, g: 0, b: 0, a: 0.85}
     - _ProjectionOrigin: {r: 0.5, g: 0.5, b: 0, a: 0}
-    - _ScanColor: {r: 0.54999995, g: 0.8, b: 0.73, a: 0.035}
+    - _ScanColor: {r: 0, g: 0, b: 0, a: 0.035}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
