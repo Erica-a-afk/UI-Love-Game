@@ -1,5 +1,6 @@
 using System;
 using _Members.LYG.Scripts.SaveSystem;
+using _Members.LYG.Scripts.SceneChange;
 using Cysharp.Threading.Tasks;
 using DevLib.ServiceLocator;
 using DG.Tweening;
@@ -58,13 +59,14 @@ namespace _Members.LYW._01.Scripts.NewGame
 
             rect.localScale = Vector3.one;
             backText.alpha = 1f;
-
+            
             DOTween.Sequence()
                 .Append(rect.DOScale(1.3f, 1f))
                 .Join(backText.DOFade(0f, 1f))
                 .AppendInterval(0.5f)
                 .Append(fadeImage.DOFade(1f, 1f))
-                .JoinCallback(() => { fadeImage.raycastTarget = true; });
+                .JoinCallback(() => { fadeImage.raycastTarget = true; })
+                .AppendCallback(() => { ServiceLocator.Get<ISceneLoader>().LoadScene(SceneType.GameScene); });
         }
     }
 }

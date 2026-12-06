@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/_Members/LYW/00.Scene/NewStartScene.unity
     guid: e2873f27dd5c2454aa49d0c4398ac312
   - enabled: 1
+    path: Assets/_Members/LYW/00.Scene/GameScene.unity
+    guid: 0183d69b635f58d47bb783582d985375
+  - enabled: 1
     path: Assets/_Members/LYW/00.Scene/BTScene.unity
     guid: 05064b7d28d820248a672d6cb98d287f
   - enabled: 1
@@ -23,6 +26,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Members/LYW/00.Scene/TalkBoxSystem.unity
     guid: f03b148de319b9242b3798d5464775a2
+  - enabled: 1
+    path: Assets/_Members/MegaLYW/House/House.unity
+    guid: ddc07e10763ebbc4c8d2b515e0c78321
+  - enabled: 1
+    path: Assets/_Members/MegaLYW/TrojanFight/TrojanFight.unity
+    guid: 8a015b0330b1fbd489db81961a27ff66
+  - enabled: 1
+    path: Assets/_Members/MegaLYW/CIHFight/CIHFight.unity
+    guid: c910725ececa4e84389ed61f47d799ad
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 99f9c9493070a9d4c979a8fec7c5a8d3, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
