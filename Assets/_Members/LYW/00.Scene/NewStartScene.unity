@@ -1011,11 +1011,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5988964636585917612, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 19.74342
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5988964636585917612, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.96268
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5988964636585917612, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1048,6 +1048,78 @@ PrefabInstance:
     - target: {fileID: 5988964636585917612, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
+      propertyPath: minLoadingTime
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
+      propertyPath: _useLoadingScene
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
+      propertyPath: _sceneList.Array.size
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
+      propertyPath: _sceneList.Array.data[3].sceneType
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
+      propertyPath: _sceneList.Array.data[4].sceneName
+      value: House
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
+      propertyPath: _sceneList.Array.data[4].sceneType
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
+      propertyPath: _sceneList.Array.data[5].sceneName
+      value: BTScene
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
+      propertyPath: _sceneList.Array.data[5].sceneType
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
+      propertyPath: _sceneList.Array.data[6].sceneName
+      value: BTScene
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
+      propertyPath: _sceneList.Array.data[6].sceneType
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
+      propertyPath: _sceneList.Array.data[7].sceneName
+      value: GlitchFight
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
+      propertyPath: _sceneList.Array.data[7].sceneType
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
+      propertyPath: _sceneList.Array.data[8].sceneName
+      value: TrojanFight
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
+      propertyPath: _sceneList.Array.data[8].sceneType
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
+      propertyPath: _sceneList.Array.data[9].sceneName
+      value: CIHFight
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
+      propertyPath: _sceneList.Array.data[9].sceneType
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
+      propertyPath: _sceneList.Array.data[10].sceneName
+      value: GameScene
+      objectReference: {fileID: 0}
+    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
+      propertyPath: _sceneList.Array.data[10].sceneType
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
