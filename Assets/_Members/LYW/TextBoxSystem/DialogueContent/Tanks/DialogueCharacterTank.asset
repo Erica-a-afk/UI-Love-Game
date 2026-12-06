@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92724caf464b4311b884f956ef4070ff, type: 3}
+  m_Name: DialogueCharacterTank
+  m_EditorClassIdentifier: Assembly-CSharp::_01._Scripts.TextBoxScripts.SO.CharacterTankSO
+  characterCount: 9
+  characterName: 0a0000000b0000000c0000000d0000000e0000000f000000100000001100000012000000
+  characterSO:
+  - {fileID: 11400000, guid: 18080e35088959408618c07164baa765, type: 2}
+  - {fileID: 11400000, guid: df66d6c7b7405bf98747e9d6ce868e58, type: 2}
+  - {fileID: 11400000, guid: 93661d9c1b3a505ca256c525795d38c6, type: 2}
+  - {fileID: 11400000, guid: dcb3fd5019585fa08e57d283178a128b, type: 2}
+  - {fileID: 11400000, guid: d8b3d34f4d9a5be9a23198e63e704969, type: 2}
+  - {fileID: 11400000, guid: b652ba8f33325034959805eb2b0fc471, type: 2}
+  - {fileID: 11400000, guid: e7768246fbdf527a9c80774037737b3c, type: 2}
+  - {fileID: 11400000, guid: 68c27aa762b7598b84abe374a0213c77, type: 2}
+  - {fileID: 11400000, guid: 246cf2556dab505bbd53a09c492521c9, type: 2}
