@@ -51,18 +51,22 @@ MonoBehaviour:
     sceneName: StartScene
   - sceneType: 2
     sceneName: NewStartScene
-  - sceneType: 3
-    sceneName: MainScene
   - sceneType: 4
-    sceneName: TalkBoxSystem
+    sceneName: MainScene
   - sceneType: 5
-    sceneName: BTScene
+    sceneName: House
   - sceneType: 6
     sceneName: BTScene
   - sceneType: 7
     sceneName: BTScene
   - sceneType: 8
-    sceneName: BTScene
+    sceneName: GlitchFight
+  - sceneType: 9
+    sceneName: TrojanFight
+  - sceneType: 10
+    sceneName: CIHFight
+  - sceneType: 3
+    sceneName: GameScene
   _loadingSceneName: LoadingScene
   minLoadingTime: 1
-  _useLoadingScene: 1
+  _useLoadingScene: 0

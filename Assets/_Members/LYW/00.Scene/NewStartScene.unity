@@ -534,6 +534,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 627492305}
   m_CullTransparentMesh: 1
+--- !u!1 &958765547
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 958765549}
+  - component: {fileID: 958765548}
+  m_Layer: 0
+  m_Name: NewGameProgress
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &958765548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 958765547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b77ba338a042479f9a368b57ec8e8805, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.LYW.GameProgress.NewGameProgress
+--- !u!4 &958765549
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 958765547}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1068730927
 GameObject:
   m_ObjectHideFlags: 0
@@ -1048,78 +1092,6 @@ PrefabInstance:
     - target: {fileID: 5988964636585917612, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
-      propertyPath: minLoadingTime
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
-      propertyPath: _useLoadingScene
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
-      propertyPath: _sceneList.Array.size
-      value: 11
-      objectReference: {fileID: 0}
-    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
-      propertyPath: _sceneList.Array.data[3].sceneType
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
-      propertyPath: _sceneList.Array.data[4].sceneName
-      value: House
-      objectReference: {fileID: 0}
-    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
-      propertyPath: _sceneList.Array.data[4].sceneType
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
-      propertyPath: _sceneList.Array.data[5].sceneName
-      value: BTScene
-      objectReference: {fileID: 0}
-    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
-      propertyPath: _sceneList.Array.data[5].sceneType
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
-      propertyPath: _sceneList.Array.data[6].sceneName
-      value: BTScene
-      objectReference: {fileID: 0}
-    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
-      propertyPath: _sceneList.Array.data[6].sceneType
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
-      propertyPath: _sceneList.Array.data[7].sceneName
-      value: GlitchFight
-      objectReference: {fileID: 0}
-    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
-      propertyPath: _sceneList.Array.data[7].sceneType
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
-      propertyPath: _sceneList.Array.data[8].sceneName
-      value: TrojanFight
-      objectReference: {fileID: 0}
-    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
-      propertyPath: _sceneList.Array.data[8].sceneType
-      value: 9
-      objectReference: {fileID: 0}
-    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
-      propertyPath: _sceneList.Array.data[9].sceneName
-      value: CIHFight
-      objectReference: {fileID: 0}
-    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
-      propertyPath: _sceneList.Array.data[9].sceneType
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
-      propertyPath: _sceneList.Array.data[10].sceneName
-      value: GameScene
-      objectReference: {fileID: 0}
-    - target: {fileID: 6090922961251230674, guid: 5128f43604a209d40a931fd0935d2314, type: 3}
-      propertyPath: _sceneList.Array.data[10].sceneType
-      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1856,3 +1828,4 @@ SceneRoots:
   - {fileID: 1604389274}
   - {fileID: 1283483974}
   - {fileID: 1564840718}
+  - {fileID: 958765549}
