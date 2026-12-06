@@ -6,17 +6,23 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/_BuildFolders/_Scenes/MainScene.unity
-    guid: 89f5f646edf856d4f8474da478a7c58d
+    path: Assets/_Members/LYW/00.Scene/StartScene.unity
+    guid: 9f822d0f816cf0348ad74592db727596
+  - enabled: 1
+    path: Assets/_Members/LYW/00.Scene/NewStartScene.unity
+    guid: e2873f27dd5c2454aa49d0c4398ac312
+  - enabled: 1
+    path: Assets/_Members/LYW/00.Scene/BTScene.unity
+    guid: 05064b7d28d820248a672d6cb98d287f
   - enabled: 1
     path: Assets/_Members/LYG/Scenes/LoadingScene.unity
     guid: 1a3eebf9cee521247880d7b0e7d2370a
   - enabled: 1
-    path: Assets/_Members/LYG/Scenes/MainMenuScene.unity
-    guid: acd48faa1214f184ea574b13469e9c6b
-  - enabled: 1
     path: Assets/_Members/LYG/Scenes/PlayerScene.unity
-    guid: 75fb5cb951621ba40b52a6096281fd06
+    guid: f75f26b5b6bdbf84781d31c058dd0c2a
+  - enabled: 1
+    path: Assets/_Members/LYW/00.Scene/TalkBoxSystem.unity
+    guid: f03b148de319b9242b3798d5464775a2
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 99f9c9493070a9d4c979a8fec7c5a8d3, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

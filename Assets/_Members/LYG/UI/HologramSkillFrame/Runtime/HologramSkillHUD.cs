@@ -31,26 +31,19 @@ namespace _Members.LYG.UI
 
                 private void LateUpdate()
                 {
-                        ResolveSource();
-                        
                         _qBinding?.RefreshCharge();
                         _eBinding?.RefreshCharge();
                 }
 
                 private void ResolveSource()
                 {
-                        PlayerSkillModule source = skillModule;
-
-                        if (source == null && PlayerManager.Player != null)
-                                source = PlayerManager.Player.Skill;
-
-                        if (ReferenceEquals(source, _boundModule))
-                                return;
+                        if (skillModule == null)
+                                skillModule = PlayerManager.Player.Skill;
 
                         if (_boundModule != null)
                                 _boundModule.SkillSetChanged -= RefreshSkillSet;
 
-                        _boundModule = source;
+                        _boundModule = skillModule;
 
                         if (_boundModule != null)
                                 _boundModule.SkillSetChanged += RefreshSkillSet;

@@ -35,7 +35,7 @@ namespace _Members.LYG.Scripts.SceneChange
                         else
                         {
                                 ServiceLocator.Register<ISceneLoader>(this);
-                                DontDestroyOnLoad(this);
+                                DontDestroyOnLoad(gameObject);
                         }
                 }
 

@@ -33,6 +33,11 @@ namespace _Members.LYG.Scripts.Agent.Module
                         Animator?.Play(animHash);
                 }
 
+                public void PlayAnimation(int animHash, int layerNum, float startPos)
+                {
+                        Animator?.Play(animHash, layerNum, startPos);
+                }
+
                 public virtual void OnAnimationEnd()
                 {
                         OnAnimationEndHandled?.Invoke();

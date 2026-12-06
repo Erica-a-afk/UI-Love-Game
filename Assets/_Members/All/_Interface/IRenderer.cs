@@ -16,6 +16,7 @@ namespace _Members.All._Interface
                 public void SetParam(string param);
 
                 public void PlayAnimation(int animHash);
+                public void PlayAnimation(int animHash, int layerNum, float startPos);
 
                 public void OnAnimationEnd();
 

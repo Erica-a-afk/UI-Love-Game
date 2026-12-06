@@ -52,16 +52,12 @@ namespace _Members.LYG.UI
 
                 private void Bind()
                 {
-                        PlayerHealthModule source = healthModule != null ? healthModule : PlayerManager.HealthModule;
-                        if (source == null || healthFill == null || pedestal == null || projection == null)
-                        {
-                                Debug.LogError("HologramHealthHUD의 체력 모듈, 채움 이미지, 받침대와 투사 애니메이션을 확인하세요.", this);
-                                return;
-                        }
+                        if (healthModule == null)
+                                healthModule = PlayerManager.Player.Health;
 
                         if (_boundModule != null)
                                 _boundModule.OnHealthChanged -= RefreshHealth;
-                        _boundModule = source;
+                        _boundModule = healthModule;
                         _boundModule.OnHealthChanged += RefreshHealth;
                         ConfigureFill(healthFill);
                         if (damageFill != null)

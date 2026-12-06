@@ -12,6 +12,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 4310479072394943984, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+      propertyPath: _parryCooldown
+      value: 2.25
+      objectReference: {fileID: 0}
     - target: {fileID: 4997067125381614720, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -18.58
@@ -52,6 +56,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7408672031058167252, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+      propertyPath: '<SkillSets>k__BackingField.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 9ecf8077a1556d44db08c848ecc7b19c, type: 2}
+    - target: {fileID: 7408672031058167252, guid: bc1bb516f81f3d549a50c7cbbbd02f3b, type: 3}
+      propertyPath: '<SkillSets>k__BackingField.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e7794c529c0710a4d85a0fedb66d4e4f, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -3,8 +3,13 @@
         public enum SceneType
         {
                 This,
-                MainMenu,
                 Lobby,
-                Battle
+                NewStart,
+                MainMenu,
+                Talk,
+                Tutorial,
+                Glitch,
+                Troi,
+                Cih
         }
 }

@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 3560553863003967786}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 923.05774, y: 500.85394, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -47,10 +47,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.SceneChanger.SceneLoader
   _sceneList:
   - sceneType: 0
-    sceneName: MainMenuScene
+    sceneName: 
   - sceneType: 1
-    sceneName: PlayerScene
+    sceneName: StartScene
   - sceneType: 2
+    sceneName: NewStartScene
+  - sceneType: 3
+    sceneName: MainScene
+  - sceneType: 4
+    sceneName: TalkBoxSystem
+  - sceneType: 5
+    sceneName: BTScene
+  - sceneType: 6
+    sceneName: BTScene
+  - sceneType: 7
+    sceneName: BTScene
+  - sceneType: 8
     sceneName: BTScene
   _loadingSceneName: LoadingScene
   minLoadingTime: 1

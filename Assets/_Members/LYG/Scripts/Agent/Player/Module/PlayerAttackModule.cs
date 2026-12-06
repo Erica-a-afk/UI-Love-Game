@@ -25,7 +25,6 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 [SerializeField, Min(0f)] private float weaknessSlashRecovery = 0.22f;
                 [SerializeField, Min(0f)] private float weaknessSlashCooldown = 3f;
                 [SerializeField, Min(0.1f)] private float weaknessSlashHitRange = 0.8f;
-                [Tooltip("벽과 바닥 레이어. 비어 있으면 Initialize에서 Ground를 사용합니다.")]
                 [SerializeField] private LayerMask weaknessSlashObstacles;
 
                 private bool _canAttack;
