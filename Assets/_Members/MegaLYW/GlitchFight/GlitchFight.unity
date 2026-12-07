@@ -234,13 +234,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3886719861440199673, guid: 30fd0c2abd59b764782123228ce7e2bb, type: 3}
+      propertyPath: stats.Array.data[5].value
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3886719861440199673, guid: 30fd0c2abd59b764782123228ce7e2bb, type: 3}
+      propertyPath: stats.Array.data[6].value
+      value: 120
+      objectReference: {fileID: 0}
     - target: {fileID: 6604344001867690458, guid: 30fd0c2abd59b764782123228ce7e2bb, type: 3}
       propertyPath: m_Name
       value: Player Variant
       objectReference: {fileID: 0}
     - target: {fileID: 6948569109018313171, guid: 30fd0c2abd59b764782123228ce7e2bb, type: 3}
       propertyPath: _parryCooldown
-      value: 1
+      value: 0.8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2857,7 +2865,7 @@ PrefabInstance:
       objectReference: {fileID: 126051445}
     - target: {fileID: 5655624411842349437, guid: 4d3b3fc7e388e9041a3b61d05862ef00, type: 3}
       propertyPath: MaxHealth
-      value: 100
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 5655624411842349437, guid: 4d3b3fc7e388e9041a3b61d05862ef00, type: 3}
       propertyPath: deathHash

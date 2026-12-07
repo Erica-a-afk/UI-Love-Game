@@ -4,7 +4,6 @@ using _Members.LYG.Scripts.Agent.Player.FSM;
 using _Members.LYG.Scripts.Agent.Player.Module;
 using DevLib.FsmSystem.Runtime;
 using DevLib.ModuleSystem;
-using Unity.Cinemachine;
 using UnityEngine;
 
 namespace _Members.LYG.Scripts.Agent.Player
