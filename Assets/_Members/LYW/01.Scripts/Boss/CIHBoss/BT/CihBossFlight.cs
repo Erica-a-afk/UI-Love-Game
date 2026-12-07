@@ -1,6 +1,8 @@
 using _Members.LYW._01.Scripts;
 using _Members.LYW._01.Scripts.AgentParts;
 using DevLib.HashDataSystem;
+using Unity.Behavior;
+using _Members.LYW._01.Scripts.Boss;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -28,6 +30,8 @@ public class CihBossFlight : MonoBehaviour
     private float originalGravity, nextPointTime;
     private Vector2 airPosition, airVelocity, nextPoint, landingPosition;
     private int facing = 1;
+    private BehaviorGraphAgent graph;
+    private bool phaseTwo;
     public bool Landed => mode == FlightMode.Grounded;
 
     private void Awake()
@@ -36,6 +40,7 @@ public class CihBossFlight : MonoBehaviour
         renderer = GetComponentInChildren<AgentRenderer>();
         image = renderer.GetComponent<SpriteRenderer>();
         health = GetComponentInChildren<AgentHealth>();
+        graph = GetComponentInChildren<BehaviorGraphAgent>();
         foreach (var collider in GetComponentsInChildren<Collider2D>())
         {
             if (collider.isTrigger || collider.attachedRigidbody != body) continue;
@@ -54,6 +59,23 @@ public class CihBossFlight : MonoBehaviour
             return;
         }
         FaceTarget();
+        if (!phaseTwo && graph.isActiveAndEnabled && health.health.Value <= health.MaxHealth * 0.5f
+            && graph.GetVariable<BehaviorGraph>("Phase2Graph", out var next) && next.Value)
+        {
+            var phaseTwoGraph = next.Value;
+            graph.GetVariable<GameObject>("Target", out var player);
+            var playerObject = player.Value;
+            phaseTwo = true;
+            Hold();
+            graph.End();
+            graph.Graph = phaseTwoGraph;
+            graph.SetVariableValue("Self", graph.gameObject);
+            graph.SetVariableValue<BossController>("BossController", GetComponent<BossController>());
+            graph.SetVariableValue("Target", playerObject);
+            graph.SetVariableValue("Agent Health", health);
+            graph.SetVariableValue("BossState", BossState.Idle);
+            graph.SetVariableValue("AlreadyChanged", true);
+        }
     }
 
     private void FaceTarget()
