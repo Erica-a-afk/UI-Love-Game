@@ -23,12 +23,12 @@ namespace _Members.LYG.Scripts.Agent.Player
 
                 public static void StopPlayer()
                 {
-                        Player.StopInput();
+                        if (Player) Player.StopInput();
                 }
 
                 public static void MovePlayer()
                 {
-                        if (dialoguePlaying) return;
+                        if (dialoguePlaying || !Player || Player.Health == null || Player.Health.IsDead) return;
                         Player.PlayInput();
                 }
 

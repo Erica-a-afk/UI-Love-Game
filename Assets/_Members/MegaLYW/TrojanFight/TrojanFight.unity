@@ -269,6 +269,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Canvases Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 1913249774193853145, guid: e68de0e820fe1a2439ae47167eea7000, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1913249774193853145, guid: e68de0e820fe1a2439ae47167eea7000, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 796093020}
+    - target: {fileID: 1913249774193853145, guid: e68de0e820fe1a2439ae47167eea7000, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1913249774193853145, guid: e68de0e820fe1a2439ae47167eea7000, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 2998057279546345547, guid: e68de0e820fe1a2439ae47167eea7000, type: 3}
       propertyPath: m_LocalPosition.x
       value: 917.124
@@ -316,6 +332,22 @@ PrefabInstance:
     - target: {fileID: 4981209664659542917, guid: e68de0e820fe1a2439ae47167eea7000, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5103123340452582214, guid: e68de0e820fe1a2439ae47167eea7000, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5103123340452582214, guid: e68de0e820fe1a2439ae47167eea7000, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 796093020}
+    - target: {fileID: 5103123340452582214, guid: e68de0e820fe1a2439ae47167eea7000, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: _Members.LYG.Scripts.SceneChange.SceneChangeHelper, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5103123340452582214, guid: e68de0e820fe1a2439ae47167eea7000, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8166536285591232962, guid: e68de0e820fe1a2439ae47167eea7000, type: 3}
       propertyPath: btns.Array.data[2].bindAction.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -799,6 +831,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 6948569109018313171, guid: 30fd0c2abd59b764782123228ce7e2bb, type: 3}
+      propertyPath: _parryCooldown
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1151,6 +1187,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8f8b7621047e40b4595aae195da8986d, type: 3}
+--- !u!1001 &402452238
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2672756827472711787, guid: 8def5813865bee74b8dadcdffee43855, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2672756827472711787, guid: 8def5813865bee74b8dadcdffee43855, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2672756827472711787, guid: 8def5813865bee74b8dadcdffee43855, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2672756827472711787, guid: 8def5813865bee74b8dadcdffee43855, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2672756827472711787, guid: 8def5813865bee74b8dadcdffee43855, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2672756827472711787, guid: 8def5813865bee74b8dadcdffee43855, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2672756827472711787, guid: 8def5813865bee74b8dadcdffee43855, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2672756827472711787, guid: 8def5813865bee74b8dadcdffee43855, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2672756827472711787, guid: 8def5813865bee74b8dadcdffee43855, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2672756827472711787, guid: 8def5813865bee74b8dadcdffee43855, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3714610051287557490, guid: 8def5813865bee74b8dadcdffee43855, type: 3}
+      propertyPath: m_Name
+      value: AudioService
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8def5813865bee74b8dadcdffee43855, type: 3}
 --- !u!1 &422798836
 GameObject:
   m_ObjectHideFlags: 0
@@ -2113,6 +2206,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80106732c36c48df9f8eeca6c3e7f90d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYW._01.Scripts.SoundManager
+  sceneBgm: {fileID: 11400000, guid: 19add67dcbecb4e40a4a052b05caec78, type: 2}
 --- !u!114 &634186885
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4129,6 +4223,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2315290488241769447, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2401870970679391501, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -4168,6 +4266,26 @@ PrefabInstance:
     - target: {fileID: 5536792272461972859, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6138692414736143831, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6138692414736143831, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 796093020}
+    - target: {fileID: 6138692414736143831, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: A_9Exit
+      objectReference: {fileID: 0}
+    - target: {fileID: 6138692414736143831, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: _Members.LYG.Scripts.SceneChange.SceneChangeHelper, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6138692414736143831, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7440219776877279997, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
       propertyPath: m_AnchorMax.y
@@ -6157,3 +6275,4 @@ SceneRoots:
   - {fileID: 796093018}
   - {fileID: 564745620}
   - {fileID: 480656069}
+  - {fileID: 402452238}

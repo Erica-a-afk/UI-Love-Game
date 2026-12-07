@@ -40,8 +40,8 @@ namespace _Members.LYW.HouseTalk
 
         public void Interact()
         {
-            if (!selected || texter.IsPlaying || talking || skillPanel.activeInHierarchy) return;
-            prompt.SetActive(false);
+            if (!selected || !texter || texter.IsPlaying || talking || (skillPanel && skillPanel.activeInHierarchy)) return;
+            if (prompt) prompt.SetActive(false);
             Talk().Forget();
         }
 
@@ -51,6 +51,8 @@ namespace _Members.LYW.HouseTalk
             equip = false;
             try
             {
+                if (!greeting || dialogues == null || dialogues.Length == 0)
+                    throw new InvalidOperationException($"{name}: 인사 대화와 잡담 CSV 연결을 확인하세요.");
                 await texter.StartDialogue(greeting);
                 await UniTask.WaitUntil(() => !texter.IsPlaying, cancellationToken: destroyCancellationToken);
                 if (equip)
@@ -70,9 +72,15 @@ namespace _Members.LYW.HouseTalk
                     GameData.CompleteTalk(character, dialogues.Length);
                 }
             }
+            catch (OperationCanceledException) when (destroyCancellationToken.IsCancellationRequested) { }
+            catch (Exception exception)
+            {
+                Debug.LogException(exception, this);
+            }
             finally
             {
                 talking = false;
+                if (!texter || !texter.IsPlaying) PlayerManager.SetDialoguePlaying(false);
             }
         }
 
@@ -81,14 +89,14 @@ namespace _Members.LYW.HouseTalk
 
         private void UpdatePrompt()
         {
-            bool visible = selected && !texter.IsPlaying && !talking && !skillPanel.activeInHierarchy;
-            if (prompt.activeSelf != visible) prompt.SetActive(visible);
+            bool visible = selected && texter && !texter.IsPlaying && !talking && (!skillPanel || !skillPanel.activeInHierarchy);
+            if (prompt && prompt.activeSelf != visible) prompt.SetActive(visible);
         }
 
         private void OnDisable()
         {
             selected = false;
-            prompt.SetActive(false);
+            if (prompt) prompt.SetActive(false);
         }
     }
 }

@@ -64,7 +64,7 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                 public void HandleQSkill()
                 {
                         var skill = Player.Skill.CurrentSkillSet.QSkill;
-                        if (skill.IsUsing)
+                        if (Player.Skill.QSkillUsedThisFrame && skill.IsUsing)
                                 Player.ChangeState(PlayerState.QSKILL);
                 }
 
@@ -73,7 +73,7 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                         if (Player.Skill.SkillSets.Count == 0)
                                 return;
                         var skill = Player.Skill.CurrentSkillSet.ESkill;
-                        if (skill.IsUsing)
+                        if (Player.Skill.ESkillUsedThisFrame && skill.IsUsing)
                                 Player.ChangeState(PlayerState.ESKILL);
                 }
 

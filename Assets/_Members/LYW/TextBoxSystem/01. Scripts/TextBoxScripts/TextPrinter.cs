@@ -156,7 +156,11 @@ namespace _01._Scripts.TextBoxScripts
             });
 
             text.richText = true;
-            parsed = parsed.Replace("<Player>", ServiceLocator.Get<SaveManager>().CanLoad<ConstPlayerData>("ConstPlayerData") ? ServiceLocator.Get<SaveManager>().Load<ConstPlayerData>("ConstPlayerData").Name : "씨벌NULL");
+            var saves = ServiceLocator.Get<SaveManager>();
+            string playerName = saves && saves.CanLoad<ConstPlayerData>("ConstPlayerData")
+                ? saves.Load<ConstPlayerData>("ConstPlayerData").Name : "플레이어";
+            if (string.IsNullOrWhiteSpace(playerName)) playerName = "플레이어";
+            parsed = parsed.Replace("<Player>", playerName);
             text.text = parsed;
             // 실제 재생성은 다음 TMP 갱신이나 호출자의 ForceMeshUpdate에서 수행.
         }

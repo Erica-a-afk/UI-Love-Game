@@ -1,5 +1,7 @@
-﻿using Cysharp.Threading.Tasks;
-using Unity.Mathematics;
+using System;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using _Members.LYG.Scripts.Agent.Player.Module;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Random = UnityEngine.Random;
@@ -13,41 +15,70 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                 [SerializeField] private GameObject _bulletPrefab;
                 [SerializeField] private float shootDelay;
 
-                public override bool CanExecute()
-                {
-                        return _bulletPrefab != null&& !IsCooldown;
-                }
+                private CancellationTokenSource _shootCancellation;
+                private GameObject _activeOwner;
+                private PlayerHealthModule _activeHealth;
+
+                // 발사 중복만 막고, 기존처럼 이동을 막는 시전 상태에는 진입하지 않습니다.
+                public override bool CanExecute() => _bulletPrefab && !IsCooldown && _shootCancellation == null;
 
                 public override void Execute(GameObject owner)
                 {
+                        if (!CanExecute() || !owner || !owner.activeInHierarchy || !Camera.main || Mouse.current == null) return;
+                        var player = owner.GetComponent<PlayerController>();
+                        if (player && player.Health.IsDead) return;
+
+                        Vector3 mousePos = Mouse.current.position.value;
+                        mousePos.z = -Camera.main.transform.position.z;
+                        Vector3 worldPos = Camera.main.ScreenToWorldPoint(mousePos);
                         base.Execute(owner);
-                        Debug.Log("Scene E skill used");
 
-                        ShootTask(owner).Forget();
-
-                        Debug.Log("Scene E skill used safely");
+                        _activeOwner = owner;
+                        _activeHealth = player ? player.Health : null;
+                        _shootCancellation = CancellationTokenSource.CreateLinkedTokenSource(owner.GetCancellationTokenOnDestroy());
+                        if (_activeHealth) _activeHealth.OnHealthZero += StopImmediately;
+                        ShootTask(worldPos, _shootCancellation).Forget();
                 }
 
-                private async UniTask ShootTask(GameObject owner)
+                private async UniTask ShootTask(Vector3 position, CancellationTokenSource cancellation)
                 {
-                        Vector3 mousePos = Mouse.current.position.value;
-                        mousePos.z = 0f - Camera.main.transform.position.z;
-                        Vector3 worldPos = Camera.main.ScreenToWorldPoint(mousePos);
-                        
-                        for(int i =0; i < loopTime; ++i)
+                        var token = cancellation.Token;
+                        try
                         {
-                                float degree = Random.Range(0f, 360f);
-                                Quaternion rotation = Quaternion.Euler(0f, 0f, degree);
-
-                                GameObject go = Instantiate(_bulletPrefab, worldPos, rotation);
-                                go.transform.position = worldPos;
-                                await UniTask.WaitForSeconds(shootDelay);
+                                for (int i = 0; i < loopTime; i++)
+                                {
+                                        token.ThrowIfCancellationRequested();
+                                        if (!_activeOwner || !_activeOwner.activeInHierarchy || (_activeHealth && _activeHealth.IsDead)) break;
+                                        Quaternion rotation = Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));
+                                        Instantiate(_bulletPrefab, position, rotation);
+                                        await UniTask.Delay(TimeSpan.FromSeconds(Mathf.Max(0f, shootDelay)), cancellationToken: token);
+                                }
                         }
+                        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+                        finally
+                        {
+                                if (_activeHealth) _activeHealth.OnHealthZero -= StopImmediately;
+                                _activeHealth = null;
+                                _activeOwner = null;
+                                _shootCancellation = null;
+                                cancellation.Dispose();
+                                SkillEnd();
+                        }
+                }
+
+                public override void OnUpdate()
+                {
+                        base.OnUpdate();
+                        if (_shootCancellation != null && (!_activeOwner || !_activeOwner.activeInHierarchy))
+                                StopImmediately();
                 }
 
                 public override void StopImmediately()
                 {
+                        _shootCancellation?.Cancel();
                         IsUsing = false;
                 }
+
+                private void OnDisable() => StopImmediately();
         }
 }

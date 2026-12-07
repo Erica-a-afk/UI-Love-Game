@@ -139,6 +139,7 @@ namespace _Members.LYG.Scripts.Agent.Player
 
                 public void PlayInput()
                 {
+                        if (Health == null || Health.IsDead) return;
                         Input.Play();
                 }
         }

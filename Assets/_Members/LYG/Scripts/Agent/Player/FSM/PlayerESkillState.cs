@@ -1,4 +1,5 @@
-﻿using DevLib.FsmSystem.Runtime;
+using DevLib.FsmSystem.Runtime;
+using _Members.LYG.Scripts.Agent.Player.SkillActions;
 using UnityEngine;
 
 namespace _Members.LYG.Scripts.Agent.Player.FSM
@@ -6,6 +7,7 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
         public class PlayerESkillState : AbstractPlayerState
         {
                 private bool _isEnd;
+                private SkillActionSO _castingSkill;
 
                 public PlayerESkillState(GameObject owner, StateSO stateData) : base(owner, stateData)
                 {
@@ -16,7 +18,8 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                         base.Enter();
                         _isEnd = false;
                         Player.Input.EndOnESkillHandled += IsEnd;
-                        Player.Skill.CurrentSkillSet.ESkill.SkillEndHandled += IsEnd;
+                        _castingSkill = Player.Skill.CurrentSkillSet.ESkill;
+                        if (_castingSkill) _castingSkill.SkillEndHandled += IsEnd;
                 }
 
                 protected override bool OnUpdate()
@@ -47,7 +50,8 @@ namespace _Members.LYG.Scripts.Agent.Player.FSM
                 {
                         base.Exit();
                         Player.Input.EndOnESkillHandled -= IsEnd;
-                        Player.Skill.CurrentSkillSet.ESkill.SkillEndHandled -= IsEnd;
+                        if (_castingSkill) _castingSkill.SkillEndHandled -= IsEnd;
+                        _castingSkill = null;
                 }
         }
 }

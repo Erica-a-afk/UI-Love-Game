@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using _Members.LYG.Scripts.Agent.Player.Interactable;
 using DevLib.ModuleSystem;
@@ -19,6 +19,7 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 public void Interact()
                 {
+                        FindInteractable();
                         _interactable?.Interact();
                 }
 
@@ -32,10 +33,11 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                         foreach (var h in hits)
                         {
-                                if (!h.TryGetComponent<IInteractable>(out var interactable))
+                                var interactable = h.GetComponentInParent<IInteractable>();
+                                if (interactable == null)
                                         continue;
 
-                                float currentDis = ((Vector2)h.transform.position - origin).sqrMagnitude;
+                                float currentDis = (h.ClosestPoint(origin) - origin).sqrMagnitude;
 
                                 if (currentDis < dis)
                                 {
@@ -52,6 +54,12 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                         _interactable?.Show();
                 }
                 
+                private void OnDisable()
+                {
+                        _interactable?.Hide();
+                        _interactable = null;
+                }
+
                 #if UNITY_EDITOR
                 private void OnDrawGizmos()
                 {

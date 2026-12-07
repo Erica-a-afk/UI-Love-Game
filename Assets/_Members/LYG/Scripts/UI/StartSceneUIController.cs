@@ -1,3 +1,4 @@
+using _Members.LYG.Scripts.SceneChange;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -14,8 +15,10 @@ namespace _Members.LYG.Scripts.UI
                 [SerializeField] private Button returnButton;
                 [SerializeField] private bool listenForEscape = true;
 
-                private Button.ButtonClickedEvent _originalReturnClick;
-                private Button.ButtonClickedEvent _animatedReturnClick;
+                [SerializeField] private Button continueButton;
+                [SerializeField] private SceneChangeHelper sceneChangeHelper;
+                private bool _started;
+
                 public bool EscapeInputEnabled => listenForEscape;
 
                 private void OnEnable()
@@ -24,14 +27,9 @@ namespace _Members.LYG.Scripts.UI
                                 foreach (var button in environmentButtons)
                                         if (button) button.onClick.AddListener(ToggleEnvironmentSettings);
                         if (mainMenuButton) mainMenuButton.onClick.AddListener(CloseFrontUI);
-                        if (returnButton)
-                        {
-                                // 기존 씬 전환 동작을 보관하고 닫기 연출이 끝난 뒤 실행합니다.
-                                _originalReturnClick = returnButton.onClick;
-                                _animatedReturnClick = new Button.ButtonClickedEvent();
-                                _animatedReturnClick.AddListener(ReturnAfterClose);
-                                returnButton.onClick = _animatedReturnClick;
-                        }
+                        if (returnButton) returnButton.onClick.AddListener(CloseFrontUI);
+                        if (continueButton) continueButton.onClick.AddListener(ContinueGame);
+                        if (_started) RefreshContinueButton();
                 }
 
                 private void Update()
@@ -68,24 +66,30 @@ namespace _Members.LYG.Scripts.UI
                         if (frontUI) frontUI.Close();
                 }
 
-                private void ReturnAfterClose()
+                private void Start()
                 {
-                        var action = _originalReturnClick;
-                        CloseEnvironmentSettings();
-                        if (frontUI) frontUI.Close(() => action?.Invoke());
-                        else action?.Invoke();
+                        _started = true;
+                        RefreshContinueButton();
                 }
 
+                private void RefreshContinueButton()
+                {
+                        if (continueButton)
+                                continueButton.interactable = sceneChangeHelper && sceneChangeHelper.CanContinueGame;
+                }
+
+                private void ContinueGame()
+                {
+                        if (sceneChangeHelper) sceneChangeHelper.ContinueGame();
+                }
                 private void OnDisable()
                 {
                         if (environmentButtons != null)
                                 foreach (var button in environmentButtons)
                                         if (button) button.onClick.RemoveListener(ToggleEnvironmentSettings);
                         if (mainMenuButton) mainMenuButton.onClick.RemoveListener(CloseFrontUI);
-                        if (returnButton && returnButton.onClick == _animatedReturnClick)
-                                returnButton.onClick = _originalReturnClick;
-                        _originalReturnClick = null;
-                        _animatedReturnClick = null;
+                        if (returnButton) returnButton.onClick.RemoveListener(CloseFrontUI);
+                        if (continueButton) continueButton.onClick.RemoveListener(ContinueGame);
                 }
         }
 }

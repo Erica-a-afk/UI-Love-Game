@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -59,6 +59,23 @@ namespace _Members.LYG.Scripts.SaveSystem
                         }
                 }
 
+                public bool DeleteAll()
+                {
+                        try
+                        {
+                                if (string.IsNullOrWhiteSpace(_savePath))
+                                        throw new InvalidOperationException("저장 경로가 초기화되지 않았습니다.");
+                                if (!Directory.Exists(_savePath)) return true;
+                                foreach (string file in Directory.EnumerateFiles(_savePath, "*.json", SearchOption.TopDirectoryOnly))
+                                        File.Delete(file);
+                                return true;
+                        }
+                        catch (Exception exception)
+                        {
+                                Debug.LogError($"저장 데이터 초기화 실패: {exception.Message}", this);
+                                return false;
+                        }
+                }
                 public void SaveAll()
                 {
                         foreach (var s in _saves)

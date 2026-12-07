@@ -20,7 +20,7 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
 
                 public override bool CanExecute()
                 {
-                        return !IsCooldown;
+                        return !IsCooldown && !IsUsing;
                 }
 
                 public override void Execute(GameObject owner)
@@ -36,7 +36,7 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                         {
                                 0 => new StatData[] { new(StatType.Damage, 0.2f) },
                                 1 => new StatData[] { new(StatType.DamageReduction, 0.2f) },
-                                2 => new StatData[] { new(StatType.DashCooldown, 0.2f) },
+                                2 => new StatData[] { new(StatType.DashCooldown, -0.2f) },
                                 _ => throw new ArgumentOutOfRangeException()
                         };
                         
@@ -59,10 +59,12 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
                         
                         _timer -= Time.deltaTime;
 
-                        if (_timer <= 0f)
+                        if (_timer <= 0f && IsUsing)
                         {
                                 if(_go != null)
                                         Destroy(_go);
+                                _go = null;
+                                SkillEnd();
                         }
                 }
 

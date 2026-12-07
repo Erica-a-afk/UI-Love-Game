@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using _01._Scripts.TextBoxScripts.SO;
@@ -41,10 +41,10 @@ namespace _01._Scripts.TextBoxScripts
         // 캐릭터 늘어나거나 줄어들면 입장 / 퇴장하는 기능 구현 | 캐릭터 표정 변경
         public async UniTask SetCharacter(CharacterType[] characters, EmotionType[] emotions)
         {
-            if (characters.Length <= 1 && characters[0] == CharacterType.Maintain)
+            if (characters.Length == 1 && characters[0] == CharacterType.Maintain)
                 return;
 
-            if (characters.Length <= 1 && characters[0] == CharacterType.None)
+            if (characters.Length == 1 && characters[0] == CharacterType.None)
             {
                 // 가리기
                 await BackFade(FadeType.In);
@@ -70,7 +70,7 @@ namespace _01._Scripts.TextBoxScripts
                 
                 for (int i = 0; i < characters.Length; i++) // 요청 들어온 캐릭터들 전부 확인 // ---------------- 표정 변화 로직 ----------------
                 {
-                    if (emotions.Length <= 1 && emotions[0] == EmotionType.Maintain)
+                    if (emotions.Length == 1 && emotions[0] == EmotionType.Maintain)
                         return;
                     
                     var character = characters[i];
@@ -167,9 +167,15 @@ namespace _01._Scripts.TextBoxScripts
         {
             textBox.sprite = characterTank.GetItem(characterType).textBox;
             
-            text.SetText(characterTank.GetItem(characterType).characterName == "<Player>"
-                ? ServiceLocator.Get<SaveManager>().Load<ConstPlayerData>("ConstPlayerData").Name
-                : characterTank.GetItem(characterType).characterName);
+            string speaker = characterTank.GetItem(characterType).characterName;
+            if (speaker == "<Player>")
+            {
+                var saves = ServiceLocator.Get<SaveManager>();
+                speaker = saves && saves.CanLoad<ConstPlayerData>("ConstPlayerData")
+                    ? saves.Load<ConstPlayerData>("ConstPlayerData").Name : "플레이어";
+                if (string.IsNullOrWhiteSpace(speaker)) speaker = "플레이어";
+            }
+            text.SetText(speaker);
         }
     }
 }

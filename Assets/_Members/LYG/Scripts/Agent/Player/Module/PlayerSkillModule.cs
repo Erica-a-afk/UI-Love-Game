@@ -29,6 +29,10 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                 [field: SerializeField] public List<SkillSetSO> SkillSets { get; private set; }
 
                 private int _skillIndex;
+                private int _qSkillUsedFrame = -1;
+                private int _eSkillUsedFrame = -1;
+                public bool QSkillUsedThisFrame => _qSkillUsedFrame == Time.frameCount;
+                public bool ESkillUsedThisFrame => _eSkillUsedFrame == Time.frameCount;
                 public SkillSetSO CurrentSkillSet { get; private set; }
                 public event Action SkillSetChanged;
                 public event Action<int> UINumChanged;
@@ -97,14 +101,24 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
 
                 public void UseQSkill()
                 {
-                        if (CurrentSkillSet?.TryUseSkill(InputType.Q, Owner.gameObject) ?? false) 
+                        _qSkillUsedFrame = -1;
+                        if (Owner is PlayerController player && player.Health.IsDead) return;
+                        if (CurrentSkillSet?.TryUseSkill(InputType.Q, Owner.gameObject) ?? false)
+                        {
+                                _qSkillUsedFrame = Time.frameCount;
                                 OnSkillUsed?.Invoke();
+                        }
                 }
 
                 public void UseESkill()
                 {
+                        _eSkillUsedFrame = -1;
+                        if (Owner is PlayerController player && player.Health.IsDead) return;
                         if (CurrentSkillSet?.TryUseSkill(InputType.E, Owner.gameObject) ?? false)
+                        {
+                                _eSkillUsedFrame = Time.frameCount;
                                 OnSkillUsed?.Invoke();
+                        }
                 }
 
                 public void Save() { }

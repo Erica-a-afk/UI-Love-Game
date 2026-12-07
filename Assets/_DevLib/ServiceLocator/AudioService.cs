@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using DevLib.SoundSystem.Runtime;
 using UnityEngine;
 
@@ -7,62 +7,54 @@ namespace DevLib.ServiceLocator
         public class AudioService : MonoBehaviour, IAudioService
         {
                 [SerializeField] private GameObject soundPlayerPrefab;
-
-                private Dictionary<int, SoundPlayer> _playerDict = new();
-
+                private readonly Dictionary<int, SoundPlayer> _playerDict = new();
                 private SoundPlayer _bgmPlayer;
-                
+
                 private void Awake()
                 {
                         ServiceLocator.Register<IAudioService>(this);
-                        GameObject bgmObject = Instantiate(soundPlayerPrefab, transform);
-                        _bgmPlayer = bgmObject.GetComponent<SoundPlayer>();
+                        _bgmPlayer = Instantiate(soundPlayerPrefab, transform).GetComponent<SoundPlayer>();
                 }
 
                 private void OnDestroy()
                 {
-                        ServiceLocator.Unregister<IAudioService>();
+                        _playerDict.Clear();
+                        if (ReferenceEquals(ServiceLocator.Get<IAudioService>(), this))
+                                ServiceLocator.Unregister<IAudioService>();
                 }
 
                 public void PlaySfx(SoundClipSO clipData, int channel = 0)
                 {
-                        GameObject playerObj = Instantiate(soundPlayerPrefab, transform);
-                        SoundPlayer player = playerObj.GetComponent<SoundPlayer>();
-                        player.PlaySound(clipData);
-
+                        if (channel > 0) StopSfx(channel);
+                        var player = Instantiate(soundPlayerPrefab, transform).GetComponent<SoundPlayer>();
                         player.OnSoundFinished += HandleSoundFinish;
-
-                        if (channel > 0)
-                        {
-                                if (_playerDict.TryGetValue(channel, out SoundPlayer oldPlayer))
-                                {
-                                        oldPlayer.ForceStopSound();
-                                        SetDisableSoundPlayer(oldPlayer);
-                                        _playerDict.Remove(channel);
-                                }
-                                
-                                _playerDict[channel] = player;
-                        }
+                        if (channel > 0) _playerDict[channel] = player;
+                        player.PlaySound(clipData);
                 }
 
-                private void HandleSoundFinish(SoundPlayer player)
-                {
-                        player.OnSoundFinished -= HandleSoundFinish;
-                        SetDisableSoundPlayer(player);
-                }
+                private void HandleSoundFinish(SoundPlayer player) => SetDisableSoundPlayer(player);
 
                 private void SetDisableSoundPlayer(SoundPlayer player)
                 {
+                        // 자연 종료·중단·교체 모두 같은 경로로 채널과 플레이어를 정리합니다.
+                        int channel = 0;
+                        foreach (var pair in _playerDict)
+                        {
+                                if (!ReferenceEquals(pair.Value, player)) continue;
+                                channel = pair.Key;
+                                break;
+                        }
+                        if (channel > 0) _playerDict.Remove(channel);
+                        if (!player) return;
+                        player.OnSoundFinished -= HandleSoundFinish;
+                        player.ForceStopSound();
                         Destroy(player.gameObject);
                 }
 
                 public void StopSfx(int channel)
                 {
-                        if (_playerDict.TryGetValue(channel, out SoundPlayer player))
-                        {
-                                player.ForceStopSound();
+                        if (_playerDict.TryGetValue(channel, out var player))
                                 SetDisableSoundPlayer(player);
-                        }
                 }
 
                 public void PlayBgm(SoundClipSO bgmSound)
@@ -71,9 +63,6 @@ namespace DevLib.ServiceLocator
                         _bgmPlayer.PlaySound(bgmSound);
                 }
 
-                public void StopBgm()
-                {
-                        _bgmPlayer.ForceStopSound();
-                }
+                public void StopBgm() => _bgmPlayer.ForceStopSound();
         }
 }

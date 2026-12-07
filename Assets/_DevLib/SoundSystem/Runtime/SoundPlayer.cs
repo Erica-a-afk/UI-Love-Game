@@ -1,5 +1,6 @@
-﻿using System;
+using System;
 using System.Threading.Tasks;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.Audio;
 using Random = UnityEngine.Random;
@@ -13,6 +14,7 @@ namespace DevLib.SoundSystem.Runtime
                 [SerializeField] private AudioMixerGroup musicGroup;
                 
                 private AudioSource _audioSource;
+                private CancellationTokenSource _playbackCancellation;
                 
                 public event Action<SoundPlayer> OnSoundFinished;
 
@@ -23,6 +25,7 @@ namespace DevLib.SoundSystem.Runtime
 
                 public void PlaySound(SoundClipSO clipData)
                 {
+                        ForceStopSound();
                         if (clipData.audioType == AudioType.Sfx)
                         {
                                 _audioSource.outputAudioMixerGroup = sfxGroup;
@@ -51,21 +54,40 @@ namespace DevLib.SoundSystem.Runtime
 
                         if (!clipData.isLoop)
                         {
-                                float duration = endTime - startTime / Mathf.Abs(_audioSource.pitch);
-                                _ = DisableSoundTimer(duration+0.2f);
+                                float duration = (endTime - startTime) / Mathf.Max(0.01f, Mathf.Abs(_audioSource.pitch));
+                                _playbackCancellation = new CancellationTokenSource();
+                        _ = DisableSoundTimer(Mathf.Max(0f, duration) + 0.2f, _playbackCancellation.Token);
                         }
                 }
 
-                private async Task  DisableSoundTimer(float time)
+                private async Task DisableSoundTimer(float time, CancellationToken token)
                 {
-                        await Awaitable.WaitForSecondsAsync(time);
-                        _audioSource.Stop();
-                        OnSoundFinished?.Invoke(this);
+                        try
+                        {
+                                await Awaitable.WaitForSecondsAsync(time, token);
+                                if (!this || !_audioSource) return;
+                                _audioSource.Stop();
+                                OnSoundFinished?.Invoke(this);
+                        }
+                        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
                 }
 
                 public void ForceStopSound()
                 {
-                        _audioSource.Stop();
+                        CancelPlaybackTimer();
+                        if (_audioSource) _audioSource.Stop();
                 }
+
+                private void CancelPlaybackTimer()
+                {
+                        var cancellation = _playbackCancellation;
+                        _playbackCancellation = null;
+                        if (cancellation == null) return;
+                        cancellation.Cancel();
+                        cancellation.Dispose();
+                }
+
+                private void OnDisable() => ForceStopSound();
+                private void OnDestroy() => CancelPlaybackTimer();
         }
 }
