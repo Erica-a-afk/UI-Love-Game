@@ -5,12 +5,13 @@ namespace _Members.LYG.Scripts.lyw
 {
         public class LaserSlashToMe : MonoBehaviour
         {
-                [SerializeField] private List<LazerSlash> lazerSlashes = new();
+                [SerializeField] private List<LazerSlashForMe> lazerSlashes = new();
 
                 private void Awake()
                 {
-                        lazerSlashes.AddRange(GetComponentsInChildren<LazerSlash>());
+                        lazerSlashes.AddRange(GetComponentsInChildren<LazerSlashForMe>());
 
+                        
                         lazerSlashes[0].isEnd.OnValueChanged += EndSkill;
                 }
 

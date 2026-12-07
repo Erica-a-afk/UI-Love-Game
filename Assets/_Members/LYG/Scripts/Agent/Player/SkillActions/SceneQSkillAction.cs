@@ -85,6 +85,10 @@ namespace _Members.LYG.Scripts.Agent.Player.SkillActions
 
                                 if (effect.CanRender)
                                 {
+                                        // 슬로우 도중 텔레포트해도 느린 값을 복구 기준으로 남기지 않습니다.
+                                        effects.EndEffect(PlayerEffectType.WeaknessSlash);
+                                        effects.EndEffect(PlayerEffectType.Hit);
+                                        effects.EndEffect(PlayerEffectType.Parry);
                                         _previousTimeScale = Time.timeScale;
                                         _ownsTimeScale = true;
                                         Time.timeScale = 0f;

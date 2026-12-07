@@ -839,9 +839,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 6724085062253707980, guid: 30fd0c2abd59b764782123228ce7e2bb, type: 3}
+      propertyPath: weaknessSlashDamageMultiplier
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 6948569109018313171, guid: 30fd0c2abd59b764782123228ce7e2bb, type: 3}
       propertyPath: _parryCooldown
-      value: 0.8
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4276,9 +4280,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4437841889354381190, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: continueButton
+      value: 
+      objectReference: {fileID: 1297342568}
+    - target: {fileID: 4437841889354381190, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
       propertyPath: listenForEscape
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4437841889354381190, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: sceneChangeHelper
+      value: 
+      objectReference: {fileID: 796093020}
     - target: {fileID: 5536792272461972859, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -4344,6 +4356,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff549b4b87741f44db624e95eb44a193, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.UI.StartSceneUIController
+--- !u!114 &1297342568 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2315290488241769447, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+  m_PrefabInstance: {fileID: 1297342565}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1 &1301535748
 GameObject:
   m_ObjectHideFlags: 0

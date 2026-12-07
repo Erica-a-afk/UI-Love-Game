@@ -1,3 +1,4 @@
+using _Members.All._GameModule;
 using System;
 using System.Collections.Generic;
 using _Members.LYW._01.Scripts.AgentParts;
@@ -62,7 +63,7 @@ public partial class SinglePathMultiSlashAction : Action
     {
         float depth = view.WorldToViewportPoint(Boss.Value.transform.position).z;
         Vector3 position = view.ViewportToWorldPoint(new Vector3(Random.Range(0.1f, 0.9f), Random.Range(0.1f, 0.9f), depth));
-        spawned.Add(UnityEngine.Object.Instantiate(SlashPrefab.Value, position, Quaternion.identity));
+        spawned.Add(AttackSource.Spawn(SlashPrefab.Value, position, Quaternion.identity, Boss.Value.gameObject));
         remaining--;
         animator.Play(Animation.Value.HashValue, 0, 0f);
         animator.Update(0f);

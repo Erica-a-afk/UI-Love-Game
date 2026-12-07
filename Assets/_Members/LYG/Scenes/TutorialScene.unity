@@ -236,6 +236,142 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 7
+--- !u!1001 &63944565
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1135962011}
+    m_Modifications:
+    - target: {fileID: 511597882625795122, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 511597882625795122, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 511597882625795122, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 511597882625795122, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 511597882625795122, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 511597882625795122, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 511597882625795122, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 1970
+      objectReference: {fileID: 0}
+    - target: {fileID: 511597882625795122, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 1130
+      objectReference: {fileID: 0}
+    - target: {fileID: 511597882625795122, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 511597882625795122, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 511597882625795122, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 511597882625795122, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 511597882625795122, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 511597882625795122, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 511597882625795122, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 511597882625795122, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 511597882625795122, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 511597882625795122, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 511597882625795122, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 511597882625795122, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4437841889354381190, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: continueButton
+      value: 
+      objectReference: {fileID: 63944568}
+    - target: {fileID: 4437841889354381190, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: listenForEscape
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4437841889354381190, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: sceneChangeHelper
+      value: 
+      objectReference: {fileID: 117923889}
+    - target: {fileID: 8408381925078608505, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: m_Name
+      value: Setting Menu Controller
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+--- !u!224 &63944566 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 511597882625795122, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+  m_PrefabInstance: {fileID: 63944565}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &63944567 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4437841889354381190, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+  m_PrefabInstance: {fileID: 63944565}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff549b4b87741f44db624e95eb44a193, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.UI.StartSceneUIController
+--- !u!114 &63944568 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2315290488241769447, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+  m_PrefabInstance: {fileID: 63944565}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1001 &72853172
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -935,7 +1071,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: asd
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8c6be5d325b99f8488efc7898cca8c55, type: 2}
   m_sharedMaterial: {fileID: -4510998506627080327, guid: 8c6be5d325b99f8488efc7898cca8c55, type: 2}
@@ -1136,9 +1272,17 @@ PrefabInstance:
       value: _Members.LYG.Scripts.SceneChange.SceneChangeHelper, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 8166536285591232962, guid: e68de0e820fe1a2439ae47167eea7000, type: 3}
+      propertyPath: btns.Array.data[2].bindAction.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8166536285591232962, guid: e68de0e820fe1a2439ae47167eea7000, type: 3}
       propertyPath: btns.Array.data[1].bindAction.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 117923889}
+    - target: {fileID: 8166536285591232962, guid: e68de0e820fe1a2439ae47167eea7000, type: 3}
+      propertyPath: btns.Array.data[2].bindAction.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 63944567}
     - target: {fileID: 8166536285591232962, guid: e68de0e820fe1a2439ae47167eea7000, type: 3}
       propertyPath: btns.Array.data[3].bindAction.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -1147,10 +1291,25 @@ PrefabInstance:
       propertyPath: btns.Array.data[4].bindAction.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 117923889}
+    - target: {fileID: 8166536285591232962, guid: e68de0e820fe1a2439ae47167eea7000, type: 3}
+      propertyPath: btns.Array.data[2].bindAction.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OpenFrontUI
+      objectReference: {fileID: 0}
+    - target: {fileID: 8166536285591232962, guid: e68de0e820fe1a2439ae47167eea7000, type: 3}
+      propertyPath: btns.Array.data[2].bindAction.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: _Members.LYG.Scripts.UI.StartSceneUIController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8166536285591232962, guid: e68de0e820fe1a2439ae47167eea7000, type: 3}
+      propertyPath: btns.Array.data[2].bindAction.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 8285788118886024292, guid: e68de0e820fe1a2439ae47167eea7000, type: 3}
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2998057279546345547, guid: e68de0e820fe1a2439ae47167eea7000, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 63944566}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e68de0e820fe1a2439ae47167eea7000, type: 3}
 --- !u!1001 &343829960
@@ -1208,6 +1367,10 @@ PrefabInstance:
     - target: {fileID: 6604344001867690458, guid: 30fd0c2abd59b764782123228ce7e2bb, type: 3}
       propertyPath: m_Name
       value: Player Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 6724085062253707980, guid: 30fd0c2abd59b764782123228ce7e2bb, type: 3}
+      propertyPath: weaknessSlashDamageMultiplier
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6948569109018313171, guid: 30fd0c2abd59b764782123228ce7e2bb, type: 3}
       propertyPath: _parryCooldown
@@ -3753,6 +3916,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1226399426}
   m_SourcePrefab: {fileID: 100100000, guid: 26509fa6fc4cd714aa2c2e1e21f7a2b4, type: 3}
+--- !u!4 &1135962011 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2998057279546345547, guid: e68de0e820fe1a2439ae47167eea7000, type: 3}
+  m_PrefabInstance: {fileID: 256345968}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1140293325
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3848,9 +4016,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 117923889}
-        m_TargetAssemblyTypeName: _Members.LYG.Scripts.SceneChange.SceneChangeHelper,
+        m_TargetAssemblyTypeName: _Members.LYW.GameProgress.BossSceneChangeHelper,
           Assembly-CSharp
-        m_MethodName: A_1Lobby
+        m_MethodName: A_6GlitchBoss
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

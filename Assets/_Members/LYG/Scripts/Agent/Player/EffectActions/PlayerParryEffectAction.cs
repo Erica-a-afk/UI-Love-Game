@@ -29,6 +29,8 @@ namespace _Members.LYG.Scripts.Agent.Player.EffectActions
                                 return;
 
                         EndEffect();
+                        // 이전 슬로우를 복구한 뒤 새 연출의 기준 시간을 저장합니다.
+                        playerEffect.EndEffect(PlayerEffectType.WeaknessSlash);
                         playerEffect.EndEffect(PlayerEffectType.Hit);
                         StartSlowMotion();
                         if (!particle)

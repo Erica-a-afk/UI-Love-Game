@@ -107,9 +107,9 @@ namespace _Members.LYG.Scripts.Agent.Player.Module
                         TrierDamageData = damageData;
                         if (IsParry)
                         {
-                                // 같은 패링 동작의 중복 충돌은 성공 보상을 한 번만 지급합니다.
                                 if (_parrySucceeded)
                                         return false;
+                                _paCooldown = 0;
                                 _parrySucceeded = true;
                                 ServiceLocator.Get<StackManager>()?.AddStack(damageData.Attacker ? damageData.Attacker.transform : null, 1);
                                 InvincibleTime = 0.1f;

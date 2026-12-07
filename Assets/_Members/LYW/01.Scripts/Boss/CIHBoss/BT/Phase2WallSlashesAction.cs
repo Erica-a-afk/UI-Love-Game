@@ -1,3 +1,4 @@
+using _Members.All._GameModule;
 using System;
 using System.Collections.Generic;
 using _Members.LYW._01.Scripts.AgentParts;
@@ -50,8 +51,8 @@ public partial class Phase2WallSlashesAction : Action
         float depth = view.WorldToViewportPoint(Target.Value.transform.position).z;
         float floor = view.ViewportToWorldPoint(new Vector3(0.5f, -0.1f, depth)).y;
         float height = view.ViewportToWorldPoint(new Vector3(0.5f, 1.2f, depth)).y - floor;
-        left = UnityEngine.Object.Instantiate(WallPrefab.Value, new Vector3(startLeft, floor, 0), Quaternion.identity).GetComponent<Phase2ParticleWall>();
-        right = UnityEngine.Object.Instantiate(WallPrefab.Value, new Vector3(startRight, floor, 0), Quaternion.identity).GetComponent<Phase2ParticleWall>();
+        left = AttackSource.Spawn(WallPrefab.Value, new Vector3(startLeft, floor, 0), Quaternion.identity, Boss.Value.gameObject).GetComponent<Phase2ParticleWall>();
+        right = AttackSource.Spawn(WallPrefab.Value, new Vector3(startRight, floor, 0), Quaternion.identity, Boss.Value.gameObject).GetComponent<Phase2ParticleWall>();
         left.Init(Target.Value.transform, 0.7f, height);
         right.Init(Target.Value.transform, 0.7f, height);
         remaining = Random.Range(20, 26);
@@ -86,7 +87,7 @@ public partial class Phase2WallSlashesAction : Action
         float min = left.transform.position.x + 0.5f;
         float max = right.transform.position.x - 0.5f;
         position.x = Mathf.Clamp(position.x, min, max);
-        spawned.Add(UnityEngine.Object.Instantiate(SlashPrefab.Value, position, Quaternion.identity));
+        spawned.Add(AttackSource.Spawn(SlashPrefab.Value, position, Quaternion.identity, Boss.Value.gameObject));
         remaining--;
         animator.Play(Animation.Value.HashValue, 0, 0f);
         animator.Update(0f);

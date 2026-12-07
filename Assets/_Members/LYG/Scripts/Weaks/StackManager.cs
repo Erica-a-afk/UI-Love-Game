@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using _Members.All._Interface;
+using _Members.All._GameModule;
 using DevLib.ModuleSystem;
 using DevLib.ServiceLocator;
 using UnityEngine;
@@ -51,6 +52,9 @@ namespace _Members.LYG.Scripts.Weaks
                 {
                         if (!source)
                                 return null;
+                        var attackSource = source.GetComponentInParent<AttackSource>();
+                        if (attackSource && attackSource.Attacker)
+                                source = attackSource.Attacker.transform;
                         var receiver = source.GetComponentInParent<IDamageable>() as Component;
                         if (receiver)
                                 return receiver;

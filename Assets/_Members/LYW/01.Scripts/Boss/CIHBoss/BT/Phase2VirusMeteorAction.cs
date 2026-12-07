@@ -1,3 +1,4 @@
+using _Members.All._GameModule;
 using System;
 using System.Collections.Generic;
 using _Members.LYW._01.Scripts.AgentParts;
@@ -79,7 +80,7 @@ public partial class Phase2VirusMeteorAction : Action
         float depth = playerPoint.z;
         float stopHeight = Random.Range(Mathf.Clamp01(playerPoint.y), 1f);
         Vector3 position = view.ViewportToWorldPoint(new Vector3(Random.Range(0.03f, 0.97f), 1.15f, depth));
-        var meteor = UnityEngine.Object.Instantiate(MeteorPrefab.Value, position, Quaternion.identity).GetComponent<Phase2VirusMeteor>();
+        var meteor = AttackSource.Spawn(MeteorPrefab.Value, position, Quaternion.identity, Boss.Value.gameObject).GetComponent<Phase2VirusMeteor>();
         meteor.Init(view, Target.Value.transform, Vector2.down * Mathf.Max(0.1f, Speed.Value), true,
             stopHeight, spawned);
     }

@@ -336,6 +336,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2119909766154892249, guid: 30fd0c2abd59b764782123228ce7e2bb, type: 3}
+      propertyPath: stackManager
+      value: 
+      objectReference: {fileID: 1929233609}
     - target: {fileID: 2226613549645844643, guid: 30fd0c2abd59b764782123228ce7e2bb, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -380,9 +384,17 @@ PrefabInstance:
       propertyPath: stats.Array.data[5].value
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 3886719861440199673, guid: 30fd0c2abd59b764782123228ce7e2bb, type: 3}
+      propertyPath: stats.Array.data[6].value
+      value: 120
+      objectReference: {fileID: 0}
     - target: {fileID: 6604344001867690458, guid: 30fd0c2abd59b764782123228ce7e2bb, type: 3}
       propertyPath: m_Name
       value: Player Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 6724085062253707980, guid: 30fd0c2abd59b764782123228ce7e2bb, type: 3}
+      propertyPath: weaknessSlashDamageMultiplier
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6948569109018313171, guid: 30fd0c2abd59b764782123228ce7e2bb, type: 3}
       propertyPath: _parryCooldown
@@ -396,6 +408,11 @@ PrefabInstance:
 --- !u!1 &14584915 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6604344001867690458, guid: 30fd0c2abd59b764782123228ce7e2bb, type: 3}
+  m_PrefabInstance: {fileID: 14584914}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &14584916 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8623354586079103095, guid: 30fd0c2abd59b764782123228ce7e2bb, type: 3}
   m_PrefabInstance: {fileID: 14584914}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &205779337
@@ -2652,9 +2669,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4437841889354381190, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: continueButton
+      value: 
+      objectReference: {fileID: 1051724522}
+    - target: {fileID: 4437841889354381190, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
       propertyPath: listenForEscape
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4437841889354381190, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+      propertyPath: sceneChangeHelper
+      value: 
+      objectReference: {fileID: 1207200312}
     - target: {fileID: 5536792272461972859, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -2704,6 +2729,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+--- !u!114 &1051724522 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2315290488241769447, guid: 3f43b7c9143b1264ebaa452fc9458ecd, type: 3}
+  m_PrefabInstance: {fileID: 1051724521}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1 &1073461610
 GameObject:
   m_ObjectHideFlags: 0
@@ -4016,7 +4052,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_Members.LYG.Scripts.Weaks.StackManager
   stackLimit: 5
   orbitCenter: {fileID: 721903075}
-  targetTrm: {fileID: 0}
+  targetTrm: {fileID: 14584916}
   offset: {x: 0, y: 2}
   _stackPrefabs: {fileID: 9033265810836601113, guid: bd065e55eb58cad408489943ecd3a2fa, type: 3}
   stackGainEffect: {fileID: 142485238804243966, guid: a0477b43e78a76a429eb132b930977ed, type: 3}

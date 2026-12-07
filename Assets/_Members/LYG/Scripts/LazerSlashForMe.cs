@@ -68,7 +68,7 @@ public class LazerSlashForMe : MonoBehaviour
             {
                 if (sr.CompareTag("Red"))
                 {
-                    sr.DOColor(Color.red, 0.6f) .SetLink(sr.gameObject);;
+                    sr.DOColor(Color.white, 0.6f) .SetLink(sr.gameObject);;
                 }
             }
         });

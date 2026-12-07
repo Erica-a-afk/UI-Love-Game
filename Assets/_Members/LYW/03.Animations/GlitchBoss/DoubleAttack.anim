@@ -24,35 +24,35 @@ AnimationClip:
       value: {fileID: 8334395620388331065, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
     - time: 0.083333336
       value: {fileID: 6449182296102138214, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
-    - time: 0.16666667
-      value: {fileID: 6485542239141608747, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
-    - time: 0.25
-      value: {fileID: 271748143357354389, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
     - time: 0.33333334
-      value: {fileID: 458108381976022907, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
+      value: {fileID: 6485542239141608747, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
     - time: 0.41666666
-      value: {fileID: -4787102881071719112, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
-    - time: 0.5
-      value: {fileID: -2421197555757986020, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
-    - time: 0.5833333
-      value: {fileID: 5205922117091835870, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
+      value: {fileID: 271748143357354389, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
     - time: 0.6666667
-      value: {fileID: 4665008943324296732, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
+      value: {fileID: 458108381976022907, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
     - time: 0.75
-      value: {fileID: 3255491626707338902, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
+      value: {fileID: -4787102881071719112, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
     - time: 0.8333333
-      value: {fileID: -7745346544491462915, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
+      value: {fileID: -2421197555757986020, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
     - time: 0.9166667
-      value: {fileID: -3869861743367050927, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
+      value: {fileID: 5205922117091835870, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
     - time: 1
-      value: {fileID: 4104270706842350867, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
+      value: {fileID: 4665008943324296732, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
     - time: 1.0833334
-      value: {fileID: 8614369735627181286, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
+      value: {fileID: 3255491626707338902, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
     - time: 1.1666666
-      value: {fileID: 6617746531326119361, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
+      value: {fileID: -7745346544491462915, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
     - time: 1.25
-      value: {fileID: 1178617135589568343, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
+      value: {fileID: -3869861743367050927, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
     - time: 1.3333334
+      value: {fileID: 4104270706842350867, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
+    - time: 1.4166666
+      value: {fileID: 8614369735627181286, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
+    - time: 1.5
+      value: {fileID: 6617746531326119361, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
+    - time: 1.5833334
+      value: {fileID: 1178617135589568343, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
+    - time: 1.6666666
       value: {fileID: -6946222522603407576, guid: c123ae2c257bf494fb76c2591d8adfec, type: 3}
     attribute: m_Sprite
     path: 
@@ -98,7 +98,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 1.4166667
+    m_StopTime: 1.75
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -118,14 +118,7 @@ AnimationClip:
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
   m_Events:
-  - time: 0.5833333
-    functionName: OnDamageCastTrigger
-    data: 
-    objectReferenceParameter: {fileID: 0}
-    floatParameter: 0
-    intParameter: 3
-    messageOptions: 0
-  - time: 1
+  - time: 0.9166667
     functionName: OnDamageCastTrigger
     data: 
     objectReferenceParameter: {fileID: 0}
@@ -133,6 +126,13 @@ AnimationClip:
     intParameter: 3
     messageOptions: 0
   - time: 1.3333334
+    functionName: OnDamageCastTrigger
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 3
+    messageOptions: 0
+  - time: 1.6666666
     functionName: OnAnimationEndTrigger
     data: 
     objectReferenceParameter: {fileID: 0}

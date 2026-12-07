@@ -1,3 +1,4 @@
+using _Members.All._GameModule;
 using System;
 using System.Collections.Generic;
 using _Members.LYW._01.Scripts.AgentParts;
@@ -75,7 +76,7 @@ public partial class VirusMeteorAction : Action
         viewport.x = Mathf.Clamp01(viewport.x + Random.Range(-0.1f, 0.1f));
         viewport.y = 1.15f;
         Vector3 position = view.ViewportToWorldPoint(viewport);
-        var item = UnityEngine.Object.Instantiate(MeteorPrefab.Value, position, Quaternion.identity);
+        var item = AttackSource.Spawn(MeteorPrefab.Value, position, Quaternion.identity, Boss.Value.gameObject);
         // Continue past the aim point until the meteor is below the camera.
         Vector3 direction = view.WorldToViewportPoint(landing) - viewport;
         direction.y = Mathf.Min(direction.y, -0.01f);
