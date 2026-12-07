@@ -25,41 +25,46 @@ public partial class SpaceStrikeAction : Action
 
     private Camera view;
     private bool started, hit;
+    private ScreenSlashEffect effect;
+    private bool ownsEffect;
     private readonly List<Collider2D> contacts = new();
     private readonly HashSet<IDamageable> damaged = new();
 
     protected override Status OnStart()
     {
         view = ViewCamera.Value ? ViewCamera.Value.GetComponent<Camera>() : Camera.main;
-        if (!Boss.Value || !Target.Value || !ScreenSlash.Value || !view || !ScreenSlash.Value.isActiveAndEnabled)
+        if (!Boss.Value || !Target.Value || !ScreenSlash.Value || !view)
         {
             Debug.LogError("SpaceStrike: Boss, Target, ScreenSlash, Camera를확인하세요.");
             return Status.Failure;
         }
+        effect = ScreenSlash.Value;
+        ownsEffect = !effect.gameObject.scene.IsValid();
+        if (ownsEffect) effect = UnityEngine.Object.Instantiate(effect.gameObject).GetComponent<ScreenSlashEffect>();
+        if (!effect.isActiveAndEnabled) return Status.Failure;
         var collider = Target.Value.GetComponent<Collider2D>();
         if (!collider) collider = Target.Value.GetComponentInChildren<Collider2D>();
         Vector3 center = collider ? collider.bounds.center : Target.Value.transform.position;
         Vector3 screen = view.WorldToScreenPoint(center);
-        ScreenSlash.Value.cutPosition = new Vector2(screen.x / Screen.width, screen.y / Screen.height);
+        effect.cutPosition = new Vector2(screen.x / Screen.width, screen.y / Screen.height);
         started = hit = false;
         damaged.Clear();
-        ScreenSlash.Value.OnImpact += Hit;
-        ScreenSlash.Value.PlaySlash();
+        effect.OnImpact += Hit;
+        effect.PlaySlash();
         return Status.Running;
     }
 
     protected override Status OnUpdate()
     {
-        if (!ScreenSlash.Value || !ScreenSlash.Value.isActiveAndEnabled) return Status.Failure;
-        if (ScreenSlash.Value.IsPlaying) started = true;
-        return started && !ScreenSlash.Value.IsPlaying ? Status.Success : Status.Running;
+        if (!effect || !effect.isActiveAndEnabled) return Status.Failure;
+        if (effect.IsPlaying) started = true;
+        return started && !effect.IsPlaying ? Status.Success : Status.Running;
     }
 
     private void Hit()
     {
         if (hit || !Target.Value) return;
         hit = true;
-        var effect = ScreenSlash.Value;
         Vector2 center = new Vector2(effect.cutPosition.x * Screen.width, effect.cutPosition.y * Screen.height);
         float radians = effect.angle * Mathf.Deg2Rad;
         Vector2 direction = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
@@ -92,10 +97,12 @@ public partial class SpaceStrikeAction : Action
 
     protected override void OnEnd()
     {
-        if (ScreenSlash.Value)
+        if (effect)
         {
-            ScreenSlash.Value.OnImpact -= Hit;
-            if (!started || ScreenSlash.Value.IsPlaying) ScreenSlash.Value.Stop();
+            effect.OnImpact -= Hit;
+            effect.Stop();
+            if (ownsEffect) UnityEngine.Object.Destroy(effect.gameObject);
         }
+        effect = null;
     }
 }
