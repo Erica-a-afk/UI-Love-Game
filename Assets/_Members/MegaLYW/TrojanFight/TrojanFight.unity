@@ -3757,7 +3757,7 @@ PrefabInstance:
     - target: {fileID: 2097192451734117863, guid: 0b7d5d9cf1051ee448f6f391c5c941fa, type: 3}
       propertyPath: managedReferences[5207656896605193160].m_Value
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2045417543}
     - target: {fileID: 2172307427852142330, guid: 0b7d5d9cf1051ee448f6f391c5c941fa, type: 3}
       propertyPath: m_Name
       value: TrojanHorseBoss
@@ -5506,6 +5506,11 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &2045417543 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6604344001867690458, guid: 30fd0c2abd59b764782123228ce7e2bb, type: 3}
+  m_PrefabInstance: {fileID: 303630882}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2068730009
 GameObject:
   m_ObjectHideFlags: 0
